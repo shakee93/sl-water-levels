@@ -1,8 +1,8 @@
 {
  "version": 1,
  "kpiSpec": 3,
- "generatedAt": "2026-11-28T20:11:45.582Z",
- "nowUsed": "2026-11-28T20:11:45.582Z",
+ "generatedAt": "2026-11-29T20:11:45.954Z",
+ "nowUsed": "2026-11-29T20:11:45.954Z",
  "codeSha": "e896af7e11c76a24462d7c8857284a49d20e1ea6",
  "versionsHash": "16c87e3fa8acc553",
  "daysRequested": 30,
@@ -10,20 +10,19 @@
  "daysMissing": [
   "2026-11-22"
  ],
- "asOf": "2026-11-28",
+ "asOf": "2026-11-29",
  "note": "Spec 3, side by side with kpi/latest.json (spec 1) and kpi/v2/latest.json (spec 2); not read by the page. window = the days of this run that are final (24 h outcomes read) and complete; rolling = the day files of the last 365 days.",
  "window": {
-  "from": "2026-10-30",
-  "to": "2026-11-27",
+  "from": "2026-10-31",
+  "to": "2026-11-28",
   "days": 28,
   "requested": 30,
   "notFinal": [
-   "2026-11-28"
+   "2026-11-29"
   ],
   "edge": []
  },
  "days": [
-  "2026-10-30",
   "2026-10-31",
   "2026-11-01",
   "2026-11-02",
@@ -50,22 +49,23 @@
   "2026-11-24",
   "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28"
  ],
  "spanDays": 29,
  "calendarDays": 28,
  "sources": {
-  "runs": 17319,
-  "shownArchive": 24336,
-  "shownRecomputed": 26148,
-  "chancePModel": 24336,
-  "chanceProbability": 26148
+  "runs": 17330,
+  "shownArchive": 26282,
+  "shownRecomputed": 24237,
+  "chancePModel": 26282,
+  "chanceProbability": 24237
  },
  "lab": {
   "notice": {
    "big": {
     "leadH": 12,
-    "value": 15,
+    "value": 20,
     "floods": 25,
     "scored": 17,
     "missed": 3,
@@ -74,7 +74,7 @@
    },
    "fast": {
     "leadH": 6,
-    "value": 18.5,
+    "value": 19.4,
     "floods": 31,
     "scored": 31,
     "missed": 0,
@@ -89,7 +89,7 @@
    "cls": "big",
    "leadH": 12,
    "target": 45,
-   "value": 15,
+   "value": 20,
    "floods": 25,
    "scored": 17,
    "missed": 3,
@@ -107,7 +107,7 @@
    "cls": "fast",
    "leadH": 6,
    "target": 37,
-   "value": 18.5,
+   "value": 19.4,
    "floods": 31,
    "scored": 31,
    "missed": 0,
@@ -474,32 +474,32 @@
    "big": {
     "gauges": 17,
     "days": 28,
-    "warningHours": 741,
-    "notComeTrue": 611,
+    "warningHours": 760,
+    "notComeTrue": 630,
     "unknownOutcome": 15,
-    "perGaugePer30Days": 38.5,
-    "shareNotComeTrue": 84.2,
+    "perGaugePer30Days": 39.7,
+    "shareNotComeTrue": 84.6,
     "coverage": 98
    },
    "fast": {
     "gauges": 9,
     "days": 28,
-    "warningHours": 442,
-    "notComeTrue": 307,
+    "warningHours": 430,
+    "notComeTrue": 295,
     "unknownOutcome": 2,
-    "perGaugePer30Days": 36.5,
-    "shareNotComeTrue": 69.8,
+    "perGaugePer30Days": 35.1,
+    "shareNotComeTrue": 68.9,
     "coverage": 99.5
    },
    "tidal": {
     "gauges": 3,
     "days": 28,
-    "warningHours": 159,
-    "notComeTrue": 102,
+    "warningHours": 161,
+    "notComeTrue": 104,
     "unknownOutcome": 2,
-    "perGaugePer30Days": 36.4,
-    "shareNotComeTrue": 65,
-    "coverage": 98.7
+    "perGaugePer30Days": 37.1,
+    "shareNotComeTrue": 65.4,
+    "coverage": 98.8
    }
   },
   "p3": {
@@ -508,34 +508,34 @@
      "tiers": [
       {
        "tier": "<1in10",
-       "hours": 14362,
+       "hours": 14348,
        "stated": 0.2,
-       "cameTrue": 3.6,
-       "gap": 3.4,
+       "cameTrue": 3.7,
+       "gap": 3.5,
        "verdict": "passes"
       },
       {
        "tier": "1in10",
-       "hours": 514,
+       "hours": 512,
        "stated": 12,
-       "cameTrue": 16.1,
+       "cameTrue": 16.2,
        "gap": 4.2,
        "verdict": "passes"
       },
       {
        "tier": "2-4in10",
-       "hours": 667,
-       "stated": 29.6,
-       "cameTrue": 24.7,
-       "gap": -4.9,
+       "hours": 672,
+       "stated": 29.7,
+       "cameTrue": 24.6,
+       "gap": -5.1,
        "verdict": "passes"
       },
       {
        "tier": "5+in10",
-       "hours": 289,
-       "stated": 64.8,
-       "cameTrue": 34.9,
-       "gap": -29.8,
+       "hours": 297,
+       "stated": 64.6,
+       "cameTrue": 34,
+       "gap": -30.6,
        "verdict": "too few hours"
       }
      ],
@@ -550,7 +550,7 @@
      "tiers": [
       {
        "tier": "<1in10",
-       "hours": 15745,
+       "hours": 15785,
        "stated": 0.1,
        "cameTrue": 0.3,
        "gap": 0.3,
@@ -558,17 +558,17 @@
       },
       {
        "tier": "1in10",
-       "hours": 294,
+       "hours": 292,
        "stated": 12.4,
-       "cameTrue": 6.8,
-       "gap": -5.6,
+       "cameTrue": 7.2,
+       "gap": -5.2,
        "verdict": "too few hours"
       },
       {
        "tier": "2-4in10",
-       "hours": 185,
-       "stated": 22.4,
-       "cameTrue": 8.1,
+       "hours": 183,
+       "stated": 22.5,
+       "cameTrue": 8.2,
        "gap": -14.3,
        "verdict": "too few hours"
       },
@@ -578,8 +578,8 @@
       }
      ],
      "atLimit": {
-      "hours": 457,
-      "cameTrue": 16.8,
+      "hours": 453,
+      "cameTrue": 17,
       "note": "the page prints its limit, not the forecaster's chance: not judged"
      },
      "verdict": "passes"
@@ -588,7 +588,7 @@
      "tiers": [
       {
        "tier": "<1in10",
-       "hours": 16581,
+       "hours": 16597,
        "stated": 0.1,
        "cameTrue": 0,
        "gap": -0.1,
@@ -608,7 +608,7 @@
       }
      ],
      "atLimit": {
-      "hours": 405,
+      "hours": 403,
       "cameTrue": 0,
       "note": "the page prints its limit, not the forecaster's chance: not judged"
      },
@@ -641,38 +641,38 @@
  },
  "nextHour": {
   "riseCatchAt10PctFalseHours": {
-   "value": 74.7,
+   "value": 74.6,
    "chance": 10,
    "perfect": 100,
-   "fastRises": 1897,
-   "falseHours": 23330,
-   "hours": 29704,
+   "fastRises": 1931,
+   "falseHours": 23328,
+   "hours": 29770,
    "source": "runs",
    "target": null
   },
   "records": {
    "R1_risingWhenRoseTenCm": {
     "pct": 78.2,
-    "n": 1897
+    "n": 1931
    },
    "R2_risingFollowedByRise": {
     "pct": 60.1,
-    "n": 6606
+    "n": 6771
    },
    "R3_hoursShowingRising": {
-    "pct": 22.2,
-    "n": 29704,
-    "pctOfHoursWithoutARise": 11.3
+    "pct": 22.7,
+    "n": 29770,
+    "pctOfHoursWithoutARise": 11.6
    }
   },
   "wordSource": {
-   "archived": 7130,
-   "rebuiltByRulesOfTheDay": 22574
+   "archived": 7715,
+   "rebuiltByRulesOfTheDay": 22055
   }
  },
  "rolling": {
   "from": "2026-10-23",
-  "to": "2026-11-27",
+  "to": "2026-11-28",
   "days": [
    "2026-10-23",
    "2026-10-24",
@@ -708,22 +708,23 @@
    "2026-11-24",
    "2026-11-25",
    "2026-11-26",
-   "2026-11-27"
+   "2026-11-27",
+   "2026-11-28"
   ],
-  "spanDays": 36,
-  "calendarDays": 35,
+  "spanDays": 37,
+  "calendarDays": 36,
   "sources": {
-   "runs": 20296,
-   "shownArchive": 24336,
+   "runs": 20967,
+   "shownArchive": 26282,
    "shownRecomputed": 34334,
-   "chancePModel": 24336,
+   "chancePModel": 26282,
    "chanceProbability": 34334
   },
   "lab": {
    "notice": {
     "big": {
      "leadH": 12,
-     "value": 12.6,
+     "value": 13.2,
      "floods": 40,
      "scored": 28,
      "missed": 7,
@@ -732,7 +733,7 @@
     },
     "fast": {
      "leadH": 6,
-     "value": 20.9,
+     "value": 19.1,
      "floods": 45,
      "scored": 41,
      "missed": 4,
@@ -747,17 +748,17 @@
     "cls": "big",
     "leadH": 12,
     "target": 45,
-    "value": 12.6,
+    "value": 13.2,
     "floods": 40,
     "scored": 28,
     "missed": 7,
     "alreadyAtStep": 5,
     "storms": 4,
     "largestStormShare": 0.43,
-    "valueWithoutLargestStorm": 6.8,
+    "valueWithoutLargestStorm": 7.3,
     "pointAtOrAboveTarget": false,
     "met": null,
-    "status": "not judged: needs a rolling 12 months with at least 30 scored floods from 8 storms (this window: 36 days, 35 floods, 4 storms)",
+    "status": "not judged: needs a rolling 12 months with at least 30 scored floods from 8 storms (this window: 37 days, 35 floods, 4 storms)",
     "labConfirmation": "paired interval against river height alone, lab"
    },
    {
@@ -765,17 +766,17 @@
     "cls": "fast",
     "leadH": 6,
     "target": 37,
-    "value": 20.9,
+    "value": 19.1,
     "floods": 45,
     "scored": 41,
     "missed": 4,
     "alreadyAtStep": 0,
     "storms": 4,
     "largestStormShare": 0.58,
-    "valueWithoutLargestStorm": 28.4,
+    "valueWithoutLargestStorm": 27.4,
     "pointAtOrAboveTarget": false,
     "met": null,
-    "status": "not judged: needs a rolling 12 months with at least 30 scored floods from 8 storms (this window: 36 days, 45 floods, 4 storms)",
+    "status": "not judged: needs a rolling 12 months with at least 30 scored floods from 8 storms (this window: 37 days, 45 floods, 4 storms)",
     "labConfirmation": "paired interval against river height alone, lab"
    }
   ],
@@ -1131,32 +1132,32 @@
    "p2": {
     "big": {
      "gauges": 17,
-     "days": 35,
-     "warningHours": 1090,
-     "notComeTrue": 912,
+     "days": 36,
+     "warningHours": 1122,
+     "notComeTrue": 944,
      "unknownOutcome": 16,
-     "perGaugePer30Days": 46,
-     "shareNotComeTrue": 84.9,
-     "coverage": 98.5
+     "perGaugePer30Days": 46.3,
+     "shareNotComeTrue": 85.4,
+     "coverage": 98.6
     },
     "fast": {
      "gauges": 9,
-     "days": 35,
-     "warningHours": 607,
-     "notComeTrue": 430,
+     "days": 36,
+     "warningHours": 609,
+     "notComeTrue": 432,
      "unknownOutcome": 3,
-     "perGaugePer30Days": 41,
-     "shareNotComeTrue": 71.2,
+     "perGaugePer30Days": 40,
+     "shareNotComeTrue": 71.3,
      "coverage": 99.5
     },
     "tidal": {
      "gauges": 3,
-     "days": 35,
-     "warningHours": 240,
-     "notComeTrue": 151,
+     "days": 36,
+     "warningHours": 242,
+     "notComeTrue": 153,
      "unknownOutcome": 4,
-     "perGaugePer30Days": 43.1,
-     "shareNotComeTrue": 64,
+     "perGaugePer30Days": 42.5,
+     "shareNotComeTrue": 64.3,
      "coverage": 98.3
     }
    },
@@ -1166,34 +1167,34 @@
       "tiers": [
        {
         "tier": "<1in10",
-        "hours": 16232,
+        "hours": 16794,
         "stated": 0.2,
-        "cameTrue": 3.5,
-        "gap": 3.3,
+        "cameTrue": 3.4,
+        "gap": 3.2,
         "verdict": "passes"
        },
        {
         "tier": "1in10",
-        "hours": 658,
+        "hours": 673,
         "stated": 12.1,
-        "cameTrue": 14.6,
-        "gap": 2.5,
+        "cameTrue": 14.3,
+        "gap": 2.2,
         "verdict": "passes"
        },
        {
         "tier": "2-4in10",
-        "hours": 906,
+        "hours": 921,
         "stated": 29.9,
-        "cameTrue": 23.3,
-        "gap": -6.6,
+        "cameTrue": 22.9,
+        "gap": -7,
         "verdict": "passes"
        },
        {
         "tier": "5+in10",
-        "hours": 418,
-        "stated": 66.7,
-        "cameTrue": 48.3,
-        "gap": -18.3,
+        "hours": 426,
+        "stated": 66.5,
+        "cameTrue": 47.4,
+        "gap": -19.1,
         "verdict": "fails: came true LESS"
        }
       ],
@@ -1208,26 +1209,26 @@
       "tiers": [
        {
         "tier": "<1in10",
-        "hours": 18040,
+        "hours": 18682,
         "stated": 0.1,
         "cameTrue": 0.3,
-        "gap": 0.3,
+        "gap": 0.2,
         "verdict": "passes"
        },
        {
         "tier": "1in10",
-        "hours": 405,
-        "stated": 12.3,
-        "cameTrue": 10.9,
-        "gap": -1.5,
+        "hours": 417,
+        "stated": 12.4,
+        "cameTrue": 10.8,
+        "gap": -1.6,
         "verdict": "passes"
        },
        {
         "tier": "2-4in10",
-        "hours": 235,
+        "hours": 247,
         "stated": 22.2,
-        "cameTrue": 8.5,
-        "gap": -13.7,
+        "cameTrue": 8.1,
+        "gap": -14.1,
         "verdict": "too few hours"
        },
        {
@@ -1236,8 +1237,8 @@
        }
       ],
       "atLimit": {
-       "hours": 753,
-       "cameTrue": 17.3,
+       "hours": 754,
+       "cameTrue": 17.2,
        "note": "the page prints its limit, not the forecaster's chance: not judged"
       },
       "verdict": "passes"
@@ -1246,7 +1247,7 @@
       "tiers": [
        {
         "tier": "<1in10",
-        "hours": 19200,
+        "hours": 19867,
         "stated": 0.1,
         "cameTrue": 0,
         "gap": -0.1,
@@ -1299,33 +1300,33 @@
   },
   "nextHour": {
    "riseCatchAt10PctFalseHours": {
-    "value": 74.5,
+    "value": 74.3,
     "chance": 10,
     "perfect": 100,
-    "fastRises": 2092,
-    "falseHours": 26464,
-    "hours": 33628,
+    "fastRises": 2144,
+    "falseHours": 27412,
+    "hours": 34786,
     "source": "day files, 1 mm/h bins",
     "target": null
    },
    "records": {
     "R1_risingWhenRoseTenCm": {
-     "pct": 77.5,
-     "n": 2092
+     "pct": 77.3,
+     "n": 2144
     },
     "R2_risingFollowedByRise": {
-     "pct": 60.7,
-     "n": 7206
+     "pct": 60.6,
+     "n": 7455
     },
     "R3_hoursShowingRising": {
      "pct": 21.4,
-     "n": 33628,
+     "n": 34786,
      "pctOfHoursWithoutARise": 10.7
     }
    },
    "wordSource": {
-    "archived": 7130,
-    "rebuiltByRulesOfTheDay": 26498
+    "archived": 7715,
+    "rebuiltByRulesOfTheDay": 27071
    }
   }
  }
