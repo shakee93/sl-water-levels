@@ -1,6 +1,6 @@
 {
  "day": "2026-11-30",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 643,
@@ -10,7 +10,37 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Thalgahagoda|minor": {
+    "11": 0.47
+   },
+   "Pitabeddara|alert": {
+    "6": 0.99,
+    "7": 1.313
+   },
+   "Dunamale|alert": {
+    "5": 1.941,
+    "6": 0.987,
+    "7": 1.998,
+    "11": 1.015
+   },
+   "Panadugama|minor": {
+    "5": 2.25,
+    "12": 3,
+    "16": 0.832,
+    "22": 1.147,
+    "24": 1.113,
+    "25": 1.259,
+    "31": 1.48,
+    "35": 0.553
+   },
+   "Magura|alert": {
+    "5": 1.177,
+    "6": 0.85,
+    "9": 1.018,
+    "16": 0.999
+   }
+  },
   "floods": [
    {
     "s": "Thalgahagoda",
@@ -79,8 +109,8 @@
    ]
   },
   "fast": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 3,
+   "wrong": 3,
    "unknown": 0,
    "gauges": [
     "Deraniyagala",
@@ -107,21 +137,54 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     599,
+     0.75,
+     0
+    ],
+    "1in10": [
+     3,
+     0.35,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     619,
+     0.15,
+     0
+    ],
+    "1in10": [
+     3,
+     0.3,
+     0
+    ],
+    "2-4in10": [
+     3,
+     0.7,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     631,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -129,15 +192,15 @@
   }
  },
  "nh": {
-  "hours": 1130,
+  "hours": 1132,
   "fast": 22,
   "fastRising": 15,
-  "rising": 138,
+  "rising": 139,
   "risingRight": 68,
-  "still": 993,
-  "stillRising": 70,
-  "archiveWords": 557,
-  "rebuiltWords": 573,
+  "still": 995,
+  "stillRising": 71,
+  "archiveWords": 558,
+  "rebuiltWords": 574,
   "catch": {
    "Horowpothana": {
     "0": [
@@ -217,6 +280,10 @@
      0
     ],
     "-8": [
+     1,
+     0
+    ],
+    "-2": [
      1,
      0
     ]
@@ -1125,6 +1192,10 @@
      0
     ],
     "71": [
+     1,
+     0
+    ],
+    "86": [
      1,
      0
     ],
@@ -2272,7 +2343,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-11-30T20:12:00.112Z",
+ "generatedAt": "2026-12-01T20:11:54.705Z",
  "codeSha": "e896af7e11c76a24462d7c8857284a49d20e1ea6",
  "versionsHash": "16c87e3fa8acc553"
 }
