@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T15:20:34.640Z",
-  "asOf": "2026-12-02",
+  "updatedAt": "2026-12-02T18:51:17.513Z",
+  "asOf": "2026-12-03",
   "minimums": {
     "answers": 3,
     "days": 2,
@@ -13,8 +13,8 @@
     "momentumGainPct": 5
   },
   "totals": {
-    "answers": 267,
-    "people": 262,
+    "answers": 269,
+    "people": 264,
     "streetReports": 24,
     "days": 38
   },
@@ -166,9 +166,9 @@
     },
     "Dunamale": {
       "answers": {
-        "n": 23,
+        "n": 24,
         "days": 13,
-        "yes": 18,
+        "yes": 19,
         "worse": 2,
         "better": 3,
         "unsure": 0
@@ -180,11 +180,13 @@
         "lower": 1
       },
       "rising": {
-        "n": 12,
-        "days": 6,
-        "yes": 10,
+        "n": 13,
+        "days": 7,
+        "yes": 11,
         "worse": 1,
-        "better": 1
+        "better": 1,
+        "errN": 1,
+        "meanErrFt": 0.12
       },
       "falling": {
         "n": 4,
@@ -194,14 +196,6 @@
         "better": 0,
         "errN": 1,
         "meanErrFt": -0.04
-      },
-      "streetLevel": {
-        "ft": 11.4,
-        "n": 3,
-        "days": 3,
-        "defaultFt": 14.4,
-        "clamped": false,
-        "dryBelowN": 1
       }
     },
     "Peradeniya": {
@@ -671,6 +665,16 @@
         "worse": 0,
         "better": 0
       }
+    },
+    "Padiyathalawa": {
+      "answers": {
+        "n": 1,
+        "days": 1,
+        "yes": 1,
+        "worse": 0,
+        "better": 0,
+        "unsure": 0
+      }
     }
   },
   "zones": {},
@@ -770,6 +774,14 @@
       "needDays": 2
     },
     {
+      "kind": "streetLevel",
+      "station": "Dunamale",
+      "n": 2,
+      "days": 2,
+      "needN": 3,
+      "needDays": 2
+    },
+    {
       "kind": "streetRain",
       "zone": "colombo-east",
       "n": 2,
@@ -846,32 +858,32 @@
     "window": {
       "from": "2026-11-24",
       "to": "2026-12-02",
-      "points": 15202
+      "points": 15206
     },
     "horizons": {
       "1": {
-        "n": 4975,
-        "maeBase": 0.18,
-        "maeFit": 0.18,
+        "n": 4472,
+        "maeBase": 0.17,
+        "maeFit": 0.17,
         "gainPct": 0,
-        "maePooled": 0.18,
+        "maePooled": 0.17,
         "pooledGainPct": -3
       },
       "3": {
-        "n": 4908,
-        "maeBase": 0.42,
-        "maeFit": 0.42,
+        "n": 5019,
+        "maeBase": 0.43,
+        "maeFit": 0.43,
         "gainPct": 0,
-        "maePooled": 0.43,
+        "maePooled": 0.44,
         "pooledGainPct": -1
       },
       "6": {
-        "n": 4825,
-        "maeBase": 0.71,
-        "maeFit": 0.71,
+        "n": 4934,
+        "maeBase": 0.73,
+        "maeFit": 0.73,
         "gainPct": 0,
-        "maePooled": 0.71,
-        "pooledGainPct": 0
+        "maePooled": 0.74,
+        "pooledGainPct": -1
       }
     },
     "gaugesPassingOwnTest": 1,
