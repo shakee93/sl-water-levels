@@ -2,6 +2,7 @@
 // service worker or Google Analytics / page-view counter here. The only analytics is the one `embed_view` event (EmbedApp.tsx).
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { BOT_GATE_JS } from "@/lib/botGate";
 import { Geist, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
 import "../globals.css";
 
@@ -21,11 +22,12 @@ export default function EmbedLayout({ children }: { children: React.ReactNode })
     <html lang="en" className={`${geistSans.variable} ${notoSinhala.variable} ${notoTamil.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: BOT_GATE_JS }} />
       </head>
       <body className="text-slate-900 dark:text-slate-100" style={{ background: "transparent" }}>
         {children}
         {/* Umami with page views OFF: only the explicit embed_view event is sent. No Google Analytics here. */}
-        <Script defer src="https://analytics.freshpixl.com/script.js" data-website-id="a15ed279-5a97-4e07-8aa6-3d7431957c94" data-auto-track="false" />
+        <Script defer src="https://analytics.freshpixl.com/script.js" data-website-id="a15ed279-5a97-4e07-8aa6-3d7431957c94" data-auto-track="false" data-before-send="__slUmamiBeforeSend" />
       </body>
     </html>
   );
