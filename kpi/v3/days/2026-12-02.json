@@ -1,6 +1,6 @@
 {
  "day": "2026-12-02",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 663,
@@ -10,7 +10,110 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Peradeniya|alert": {
+    "9": 1.186
+   },
+   "Magura|minor": {
+    "5": 2.773,
+    "6": 3.197,
+    "18": 1.064
+   },
+   "Magura|major": {
+    "5": 1.064
+   },
+   "Kithulgala|alert": {
+    "6": 0.968
+   },
+   "Horowpothana|alert": {
+    "5": 1.086,
+    "8": 0.915,
+    "19": 0.891,
+    "67": 0.901,
+    "99": 1.203
+   },
+   "Norwood|alert": {
+    "7": 1.021,
+    "9": 0.985,
+    "30": 0.963,
+    "95": 0.97
+   },
+   "Glencourse|alert": {
+    "8": 1.955,
+    "9": 1.056,
+    "10": 0.979
+   },
+   "Glencourse|minor": {
+    "6": 1.037,
+    "7": 1.974,
+    "8": 0.979
+   },
+   "Nagalagam Street|alert": {
+    "8": 1.025
+   },
+   "Dunamale|minor": {
+    "5": 1.711,
+    "10": 1.465,
+    "17": 0.931,
+    "21": 0.623,
+    "31": 1.011
+   },
+   "Dunamale|major": {
+    "6": 1.011
+   },
+   "Hanwella|alert": {
+    "14": 0.986,
+    "15": 1.995,
+    "17": 1.01
+   },
+   "Hanwella|minor": {
+    "8": 0.986,
+    "9": 1.995,
+    "11": 1.01
+   },
+   "Urawa|alert": {
+    "5": 0.961,
+    "8": 0.998,
+    "11": 0.991,
+    "16": 0.991,
+    "91": 1.873
+   },
+   "Panadugama|minor": {
+    "6": 1.976,
+    "12": 0.957,
+    "15": 1.961,
+    "18": 0.951,
+    "20": 1.084,
+    "23": 1.016
+   },
+   "Holombuwa|alert": {
+    "16": 1.079
+   },
+   "Holombuwa|minor": {
+    "5": 1.079
+   },
+   "Thalgahagoda|alert": {
+    "7": 0.552,
+    "8": 3.513,
+    "10": 1.014,
+    "13": 1.536,
+    "14": 0.968
+   },
+   "Ellagawa|alert": {
+    "5": 0.987
+   },
+   "Badalgama|alert": {
+    "45": 3.026
+   },
+   "Badalgama|minor": {
+    "33": 0.976,
+    "34": 2.05
+   },
+   "Badalgama|major": {
+    "11": 2.028,
+    "12": 0.998
+   }
+  },
   "floods": [
    {
     "s": "Magura",
@@ -101,8 +204,8 @@
  },
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 16,
+   "wrong": 10,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -125,8 +228,8 @@
    ]
   },
   "fast": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 6,
+   "wrong": 3,
    "unknown": 0,
    "gauges": [
     "Deraniyagala",
@@ -141,7 +244,7 @@
    ]
   },
   "tidal": {
-   "warn": 0,
+   "warn": 2,
    "wrong": 0,
    "unknown": 0,
    "gauges": [
@@ -153,23 +256,66 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     597,
+     0.95,
+     45
+    ],
+    "1in10": [
+     22,
+     2.5,
+     4
+    ],
+    "2-4in10": [
+     13,
+     3.75,
+     7
+    ],
+    "5+in10": [
+     11,
+     8.9,
+     7
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     634,
+     0.65,
+     0
+    ],
+    "2-4in10": [
+     2,
+     0.4,
+     0
+    ],
+    "1in10": [
+     10,
+     1.1,
+     0
+    ]
+   },
    "atLimit": [
-    0,
+    4,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     647,
+     0.4,
+     0
+    ]
+   },
    "atLimit": [
-    0,
+    3,
     0
    ]
   }
@@ -2582,7 +2728,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-02T20:11:53.122Z",
+ "generatedAt": "2026-12-03T20:12:05.683Z",
  "codeSha": "2772ce08dbe1fd6bc0ba54079b20144b65afcffb",
  "versionsHash": "16c87e3fa8acc553"
 }
