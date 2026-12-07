@@ -8,8 +8,6 @@ import { JsonLd } from "@/app/Answer";
 import { bestWindow, figure, getAccuracy, newModelFigure, spanText } from "@/lib/accuracy";
 import { CONTENT_UPDATED, DATA_BRANCH, OWNER, REPO, SITE, breadcrumbLd, publisherLd, siteDatasetLd, webPageLd } from "@/lib/seo";
 
-export const revalidate = 3600;
-
 // A developers' page: written in English for every language, and always canonical to the English URL.
 const TITLE = "Free data and API for Sri Lanka river levels and reservoirs";
 const DESC = "Current river levels in feet, a next-hour river forecast for every gauge, flood marks, reservoir spill and release figures as JSON, an alerts feed and an MCP server for AI tools. Free, no key.";

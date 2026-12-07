@@ -35,8 +35,6 @@ const PRIVACY = {
   },
 } as const;
 
-export const revalidate = 3600;
-
 import { SITE } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

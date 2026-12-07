@@ -17,8 +17,6 @@ import { compareRelease, searchText } from "@/lib/reservoirSearch";
 import { RvCard, localName } from "@/app/reservoirs/RvCard";
 import { ReservoirFilter, type FilterItem } from "@/app/reservoirs/ReservoirFilter";
 
-export const revalidate = 600;
-
 import { SITE, webPageLd } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

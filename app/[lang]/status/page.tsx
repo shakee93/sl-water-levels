@@ -9,8 +9,6 @@ import { runHealthChecks, type HealthCheck } from "@/lib/health";
 import UptimeSection from "./UptimeSection";
 
 // Public data-source status. Same checks as /api/health, cached a few minutes. Not indexed.
-export const revalidate = 300;
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

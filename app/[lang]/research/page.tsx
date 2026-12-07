@@ -9,8 +9,6 @@ import { JsonLd } from "@/app/Answer";
 import { SITE, abs, breadcrumbLd, publisherLd, webPageLd } from "@/lib/seo";
 import { WF_DESC, WF_I18N, WF_MODIFIED, WF_PATH, WF_TITLE } from "@/lib/research";
 
-export const revalidate = 86400;
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

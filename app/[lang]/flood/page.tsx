@@ -10,14 +10,8 @@ import { isLocale, pageAlternates, type Locale } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import TownIndex from "@/app/flood/TownIndex";
 
-export const revalidate = 600;
 import { SITE, webPageLd } from "@/lib/seo";
 import { getNational } from "@/lib/arcgis";
-
-// Rendered on first request, then ISR-cached: not at build time, so a deploy never waits on the gauge feed.
-export async function generateStaticParams() {
-  return [];
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;

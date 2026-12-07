@@ -7,9 +7,6 @@ import { getI18n } from "@/lib/i18n/server";
 import { JsonLd } from "@/app/Answer";
 import { IG_HANDLE, IG_URL, OWNER, REPO, SITE, X_HANDLE, breadcrumbLd, publisherLd, webPageLd } from "@/lib/seo";
 
-// Static page: no data fetch, so it is built once.
-export const revalidate = 86400;
-
 // Written in English for every language, like /data, and always canonical to the English URL (the footer link is the same in si/ta).
 // Every statement below was checked against the code on UPDATED (app/, lib/, d1/, scripts/, workers/). When the code changes
 // what is collected, change this page in the same commit.

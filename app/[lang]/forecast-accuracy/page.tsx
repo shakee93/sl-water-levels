@@ -12,8 +12,6 @@ import { CONTENT_UPDATED, DATA_BRANCH, SITE, breadcrumbLd, publisherLd, webPageL
 
 // Public forecast scorecard: the ten targets, how the forecast did over the last 30 days, and how each version did.
 // Reads kpi/latest.json from the `data` branch (written nightly by scripts/forecast-kpi.mjs). Fails soft: no file = a short "being prepared" line.
-export const revalidate = 3600;
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

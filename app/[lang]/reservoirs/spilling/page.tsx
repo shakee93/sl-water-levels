@@ -15,11 +15,6 @@ import { RvCard } from "@/app/reservoirs/RvCard";
 
 // "Which dam gates are open today": the already-cached reservoir data (Irrigation sheet + Mahaweli report, lib/releases.ts),
 // filtered to spilling / releasing. No new request at render time.
-export const revalidate = 300;
-export async function generateStaticParams() {
-  return [];
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

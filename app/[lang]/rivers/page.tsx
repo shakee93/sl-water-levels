@@ -17,11 +17,6 @@ import { tierLabel, tierRank } from "@/app/tierUi";
 
 // The generic head-term page: "river water levels Sri Lanka today". Server-rendered from the already-cached national fetch
 // (no new ArcGIS calls), every river with its worst official step and a plain link, plus a link to each of its gauges.
-export const revalidate = 300;
-export async function generateStaticParams() {
-  return []; // rendered on first request, then cached: a deploy never waits on the gauge feed
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

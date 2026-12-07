@@ -7,11 +7,12 @@ const OLD_HOST = "sl-water-levels.vercel.app";
 const IOS_HOME_SCREEN_APP = "^(?!.*Safari).*(iPhone|iPad).*$";
 const OLD_KEEP = "(?!api/|api$|mcp|_next/|sw\\.js|manifest|favicon|icon|apple-icon|robots\\.txt)";
 
-// Station, river, reservoir and town pages render per request and stream (heading and answer first),
-// so the CDN has to cache them from headers: 60 s fresh, then 5 min served stale while a new copy
-// renders. Vercel-CDN-Cache-Control is read only by Vercel's CDN (not sent to browsers) and wins over the
-// Cache-Control that Next sets on a dynamic render. Pages not listed here are static or ISR.
-const CDN = "public, s-maxage=60, stale-while-revalidate=300";
+// All pages render per request (connection() in app/[lang]/layout.tsx), so the CDN caches them from headers. Vercel-CDN-Cache-Control is
+// read only by Vercel's CDN (not sent to browsers) and wins over the Cache-Control that Next sets on a dynamic render. A CDN copy costs no
+// ISR write. Live pages: two minutes fresh, then one more minute while a new copy renders; older than that is rendered again before
+// anyone sees it, so a page never adds more than 3 minutes to the age of the data. Reference pages change daily at most.
+const CDN = "public, s-maxage=120, stale-while-revalidate=60";
+const SLOW_CDN = "public, s-maxage=900, stale-while-revalidate=1800";
 // The embed widgets are read by many sites at once: two minutes fresh, ten minutes stale while a new copy renders.
 const EMBED_CDN = "public, s-maxage=120, stale-while-revalidate=600";
 const headers = [
@@ -19,13 +20,25 @@ const headers = [
   { key: "CDN-Cache-Control", value: CDN },
 ];
 // /<river> and /<river>/<gauge>, minus the fixed top-level pages, the locale prefixes and the image routes.
-// rivers, flood-map, privacy and forecast-accuracy are ISR pages with their own (longer) windows: until 7 Dec 2026 they matched the river
-// rule by mistake and the CDN asked for them again every 60 s. rain and colombo-canals render per request and do want this rule.
+// The fixed pages are in LIVE_PAGES or SLOW_PAGES below; rain and colombo-canals simply match the river rule.
 const FIXED = "about|help|status|data|history|flood|flood-map|flood-survey|forecast-accuracy|privacy|reservoirs|research|rivers|news|embed|si|ta|en";
-// (?:/|$), not just $: in the two-part rule the fixed name is followed by "/", so every /si/..., /ta/... and /history/... ISR page
+// (?:/|$), not just $: in the two-part rule the fixed name is followed by "/", so every /si/..., /ta/... and /history/... page
 // matched as if it were /<river>/<gauge>.
 const river = `:river((?!(?:${FIXED})(?:/|$))[^/]+)`;
 const leaf = ":leaf((?!opengraph-image|twitter-image)[^/]+)";
+
+const LIVE_PAGES = "rivers|flood-map|flood|reservoirs|news";
+const SLOW_PAGES = "about|help|data|privacy|research|history|forecast-accuracy|flood-survey|embed";
+const slowHeaders = [
+  { key: "Vercel-CDN-Cache-Control", value: SLOW_CDN },
+  { key: "CDN-Cache-Control", value: SLOW_CDN },
+];
+
+const STATUS_CDN = "public, s-maxage=300, stale-while-revalidate=300";
+const statusHeaders = [
+  { key: "Vercel-CDN-Cache-Control", value: STATUS_CDN },
+  { key: "CDN-Cache-Control", value: STATUS_CDN },
+];
 
 const nextConfig: NextConfig = {
   // app/global-not-found.tsx: the body of the 404 that proxy.ts returns for addresses that do not exist (no root layout to compose it from).
@@ -92,8 +105,13 @@ const nextConfig: NextConfig = {
       { source: `${l}/${river}`, headers },
       { source: `${l}/${river}/${leaf}`, headers },
       { source: `${l}/flood/:town`, headers },
-      { source: `${l}/reservoirs/:slug((?!spilling$)[^/]+)`, headers },
-      { source: `${l}/news`, headers },
+      { source: `${l}/reservoirs/:slug`, headers },
+      { source: l || "/", headers },
+      { source: `${l}/:page(${LIVE_PAGES})`, headers },
+      // the status page runs every data-source check, so a longer window
+      { source: `${l}/status`, headers: statusHeaders },
+      { source: `${l}/:page(${SLOW_PAGES})`, headers: slowHeaders },
+      { source: `${l}/:page(history|research)/:rest+`, headers: slowHeaders },
     ])).concat([
       // /api/embed would otherwise match the /<river>/<gauge> rule above (60 s): the widgets' data gets the longer embed window
       { source: "/api/embed", headers: [{ key: "Vercel-CDN-Cache-Control", value: EMBED_CDN }, { key: "CDN-Cache-Control", value: EMBED_CDN }] },

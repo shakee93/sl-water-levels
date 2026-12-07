@@ -20,11 +20,6 @@ import { tierLabel, type HomeStation } from "@/app/tierUi";
 // "Sri Lanka flood map": what we can honestly show on a map today. The live part is the home map's data (every gauge coloured
 // by its official step, spilling dams); towns to watch come from the cheap gauge-only town states already cached for /flood;
 // past floods are the Irrigation Department's static Flood_Map list (names only, never today's flood). Nothing new is fetched.
-export const revalidate = 300;
-export async function generateStaticParams() {
-  return [];
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

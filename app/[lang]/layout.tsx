@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import { KeepFresh } from "@/app/KeepFresh";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -136,6 +138,9 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<{ lang: string }>;
 }>) {
+  // Every page renders on request and the CDN keeps the copy (next.config.ts). Not ISR: the header's live gauge list made EVERY page,
+  // the /history ones included, a 5-minute ISR page, each rebuild a billed write of up to 1 MB, and an idle page came back hours old.
+  await connection();
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
@@ -163,6 +168,7 @@ export default async function RootLayout({
             <Header lang={lang} />
           </Suspense>
           <LangSideEffects />
+          <KeepFresh />
           <ThemeSync />
           <LocationPrompt variant="banner" />
           <ReturnShell />

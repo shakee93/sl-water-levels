@@ -15,8 +15,6 @@ import { JsonLd } from "@/app/Answer";
 import { EmbedBuilder, type BuilderLists } from "@/app/EmbedBuilder";
 
 // The embed guide and builder for newsrooms. A normal, indexable page (the widgets themselves are noindex).
-export const revalidate = 600;
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

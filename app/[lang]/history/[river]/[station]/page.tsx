@@ -9,20 +9,12 @@ import { isLocale, pageAlternates } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { dayRange, riverName } from "@/lib/i18n/format";
 
-export const revalidate = 3600;
-
 import { SITE } from "@/lib/seo";
 
 async function resolve(river: string, gauge: string) {
   const data = await getHistory();
   const station = data?.stations.find((s) => basinSlug(s.basin) === river && stationSlug(s.station) === gauge) ?? null;
   return { data, station };
-}
-
-// Built on first visit, not at deploy: pre-building every gauge in three languages on each deploy queried the data
-// sources for pages nobody had asked for (26 Oct 2026). ISR (revalidate below) then keeps each one for its window.
-export async function generateStaticParams() {
-  return [];
 }
 
 export async function generateMetadata({

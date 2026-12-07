@@ -7,10 +7,6 @@ import { HistoryUnavailable, HistoryView } from "@/app/history/HistoryView";
 import { isLocale, pageAlternates } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 
-// history.json on the data branch is rebuilt twice a day; re-render hourly.
-// No searchParams here: old /history?scope=... links are redirected by proxy.ts, so this stays static.
-export const revalidate = 3600;
-
 import { SITE } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

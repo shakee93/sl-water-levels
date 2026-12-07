@@ -10,8 +10,6 @@ import { ResearchFigure } from "@/app/ResearchFigure";
 import { OWNER, SITE, SITE_NAME, abs, breadcrumbLd, publisherLd, webPageLd, PUBLISHER_ID } from "@/lib/seo";
 import { GSMAP_CREDIT, WF_ANSWER, WF_CITE, WF_CSV, WF_DESC, WF_FINDINGS, WF_I18N, WF_MODIFIED, WF_PATH, WF_PUBLISHED, WF_TITLE, wfArticleLd } from "@/lib/research";
 
-export const revalidate = 86400;
-
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};

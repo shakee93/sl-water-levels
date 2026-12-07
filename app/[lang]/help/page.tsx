@@ -19,8 +19,6 @@ import { getI18n } from "@/lib/i18n/server";
 import { shortDay } from "@/lib/i18n/format";
 import type { TFn } from "@/lib/i18n/translate";
 
-export const revalidate = 86400;
-
 import { SITE } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
