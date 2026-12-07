@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { CalendarClock, ChevronRight } from "lucide-react";
 import { getHistory, historyPath } from "@/lib/history";
 import {

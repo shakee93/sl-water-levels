@@ -1,5 +1,5 @@
 import { GroundRainLine } from "@/app/GroundRainLine";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";

@@ -4,7 +4,7 @@
 // left exactly as it does there. The arrival time sits on the connector between two cards; while water
 // is being released the connectors carry moving dashes. No JavaScript; every gauge is a real link.
 // On a phone the strip scrolls sideways (snap, faded edges), never down, so the direction never changes.
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Clock, Waves } from "lucide-react";
 import type { RV, Status } from "@/lib/reservoirData";
 import type { NationalStation } from "@/lib/arcgis";

@@ -5,7 +5,7 @@
 // Rendered in a portal because the sticky header's backdrop blur would otherwise contain `fixed`.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { usePathname } from "next/navigation";
 import { Code, X } from "lucide-react";
 import { useI18n } from "./LocaleProvider";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import type { HistoryData } from "@/lib/history";
 import { historyPath } from "@/lib/history";
 import {

@@ -3,7 +3,7 @@
 // Filter bar for the reservoir index: search, status with counts, river, district and sort, kept in
 // the URL query. Every row is rendered on the server (so each link is in the HTML for search
 // engines); this only hides, shows and reorders them.
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, ArrowUpDown, ChevronDown, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { compareRelease, matches, type SortKey } from "@/lib/reservoirSearch";

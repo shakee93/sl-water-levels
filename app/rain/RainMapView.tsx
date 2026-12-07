@@ -8,7 +8,7 @@
 //  - tap a river area (or a gauge) for what the rain means for that river
 // Data only from our own /api/rain-map.
 
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Pause, Play, X } from "lucide-react";
 import { HOME_COAST, HOME_RIVERS } from "@/lib/geo/homeRivers";

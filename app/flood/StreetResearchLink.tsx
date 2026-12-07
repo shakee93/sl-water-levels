@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useI18n } from "../LocaleProvider";
 import { localePath, type Locale } from "@/lib/i18n/config";
 

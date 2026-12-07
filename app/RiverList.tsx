@@ -1,5 +1,5 @@
 import { VERDICT } from "./verdict";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowDown, ArrowRight, ArrowUp, Minus } from "lucide-react";
 import type { Tier } from "@/lib/arcgis";
 import { basinPath } from "@/lib/slug";

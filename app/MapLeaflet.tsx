@@ -13,7 +13,7 @@ import {
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatLevel } from "@/lib/units";
 import { stationDisplayName } from "@/lib/displayName";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import type { Metadata } from "next";
 import { ogBase } from "@/lib/seoMeta";
 import { notFound } from "next/navigation";

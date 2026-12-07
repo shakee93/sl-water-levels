@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { CalendarClock } from "lucide-react";
 import { getWeekly, activeWatches, hoursUntil, WEEKLY_PDF } from "@/lib/wmsWeekly";
 import { reservoirById } from "@/lib/reservoirs";

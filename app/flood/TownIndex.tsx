@@ -5,7 +5,7 @@
 // what this component shows afterwards. Nothing is remembered: no storage, no URL, no cookie. Location is
 // asked only on a tap, kept in memory and never sent anywhere.
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ChevronDown, LocateFixed, Loader2, Search, Waves, X } from "lucide-react";
 import { PLACES, RIVERS, type Place } from "@/lib/places";
 import { fold, scoreOne } from "@/lib/fuzzy";

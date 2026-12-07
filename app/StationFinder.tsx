@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useState } from "react";
 import { MapPin, Loader2, AlertCircle, X } from "lucide-react";
 import type { Station } from "@/lib/arcgis";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowRight, LifeBuoy, Phone } from "lucide-react";
 import { fetchBasinSnapshot } from "@/lib/arcgis";
 import { DISTRICT_BY_STATION } from "@/lib/districts";

@@ -1,7 +1,7 @@
 import { BringPlacesOver } from "../BringPlacesOver";
 import { getStationVerdicts, type StationVerdict } from "@/lib/stationVerdict";
 import { soft } from "@/lib/soft";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ogBase, ogImages } from "@/lib/seoMeta";
@@ -35,7 +35,9 @@ import { getI18n } from "@/lib/i18n/server";
 import type { TFn } from "@/lib/i18n/translate";
 
 // No cookies()/searchParams on the server, so the page is ISR-cached.
-export const revalidate = 60;
+// 2 min: the fastest data the page reads (getStationVerdicts) is itself cached for 2 min and the gauges for 5, so 60 s only rewrote
+// the same 700 KB page in three languages (the largest Vercel ISR write candidate, 7 Dec 2026).
+export const revalidate = 120;
 
 import { SITE } from "@/lib/seo";
 import { ShareControl } from "@/app/StoryShare";

@@ -3,7 +3,7 @@
 // Phone navigation like a native app: five tabs pinned to the bottom, clear of the home indicator. Hidden from sm up,
 // where the header carries the same links. "More" opens the menu sheet (Help, About, rivers, theme, install) in
 // MobileMenu through the "sl:open-menu" event. The page keeps its own bottom padding in app/[lang]/layout.tsx.
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { House, MapPin, Waves, Newspaper, Menu } from "lucide-react";
 import { rtFor } from "@/lib/i18n/return";
 import { nwFor } from "@/lib/i18n/news";

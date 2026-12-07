@@ -1,7 +1,7 @@
 // "Your river": the gauge(s) a town's verdict rests on, as a tappable card right under the verdict. Plain facts only:
 // river, gauge, distance, level in feet, the gauge's own official step, trend and reading time. Server component, data
 // comes from the page (the national snapshot is already cached by loadTown).
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowDown, ArrowUp, ChevronRight, Minus } from "lucide-react";
 import { usableGauge, type GaugeIn, type Tone } from "@/lib/townRisk";
 import type { NationalStation } from "@/lib/arcgis";

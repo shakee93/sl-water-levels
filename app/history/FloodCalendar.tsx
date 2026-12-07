@@ -1,7 +1,7 @@
 "use client";
 
 import { formatLevel } from "@/lib/units";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { CloudRain } from "lucide-react";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import { rmFor } from "@/lib/i18n/rainMap";

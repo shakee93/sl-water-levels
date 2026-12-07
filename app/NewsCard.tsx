@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowRight, Newspaper } from "lucide-react";
 import { getNewsSoon, homeNews, nowMs } from "@/lib/news";
 import type { Locale } from "@/lib/i18n/config";

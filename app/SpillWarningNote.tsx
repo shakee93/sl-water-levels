@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { TriangleAlert } from "lucide-react";
 import { spillWarningFor, spillWarningsForBasin, spillWarningsForStation, type SpillWarning } from "@/lib/spillWarnings";
 import { reservoirPath } from "@/lib/reservoirData";

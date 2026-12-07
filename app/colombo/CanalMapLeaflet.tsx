@@ -7,7 +7,7 @@
 import { Circle, CircleMarker, MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronUp, Crosshair, Layers, Waves } from "lucide-react";
 import { useI18n } from "../LocaleProvider";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useSearchParams } from "next/navigation";
 import { MapPin, Phone } from "lucide-react";
 import { DISTRICT_BY_STATION } from "@/lib/districts";

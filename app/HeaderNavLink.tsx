@@ -1,7 +1,7 @@
 "use client";
 
 // A header text link that marks itself current (aria-current + the sky colour) from the shared nav section helper.
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useNavSection, type NavSection } from "@/lib/navActive";
 
 export function HeaderNavLink({ href, label, section, event }: { href: string; label: string; section: NavSection; event: string }) {

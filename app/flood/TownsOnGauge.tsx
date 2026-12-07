@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { MapPin } from "lucide-react";
 import { PLACES } from "@/lib/places";
 import { getI18n } from "@/lib/i18n/server";

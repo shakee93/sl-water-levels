@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowRight, MapPin } from "lucide-react";
 import { basinPath, stationPath } from "@/lib/slug";
 import { riverName } from "@/lib/i18n/format";

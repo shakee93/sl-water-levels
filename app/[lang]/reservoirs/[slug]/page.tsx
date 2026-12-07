@@ -1,6 +1,6 @@
 import { SpillWatchChip } from "@/app/SpillWatchChip";
 import { InTheNews } from "@/app/InTheNews";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CalendarDays, Container, CloudRain, DoorOpen, Droplets, Gauge, History, Map as MapIcon, MapPin, Ruler, Waves } from "lucide-react";

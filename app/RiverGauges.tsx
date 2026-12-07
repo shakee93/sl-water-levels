@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowDown, ArrowUp, Clock, Minus, TriangleAlert } from "lucide-react";
 import type { NationalStation, Tier } from "@/lib/arcgis";
 import { stationDisplayName } from "@/lib/displayName";

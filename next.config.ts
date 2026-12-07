@@ -19,8 +19,12 @@ const headers = [
   { key: "CDN-Cache-Control", value: CDN },
 ];
 // /<river> and /<river>/<gauge>, minus the fixed top-level pages, the locale prefixes and the image routes.
-const FIXED = "about|help|status|data|history|flood|flood-survey|reservoirs|research|news|embed|si|ta|en";
-const river = `:river((?!(?:${FIXED})$)[^/]+)`;
+// rivers, flood-map, privacy and forecast-accuracy are ISR pages with their own (longer) windows: until 7 Dec 2026 they matched the river
+// rule by mistake and the CDN asked for them again every 60 s. rain and colombo-canals render per request and do want this rule.
+const FIXED = "about|help|status|data|history|flood|flood-map|flood-survey|forecast-accuracy|privacy|reservoirs|research|rivers|news|embed|si|ta|en";
+// (?:/|$), not just $: in the two-part rule the fixed name is followed by "/", so every /si/..., /ta/... and /history/... ISR page
+// matched as if it were /<river>/<gauge>.
+const river = `:river((?!(?:${FIXED})(?:/|$))[^/]+)`;
 const leaf = ":leaf((?!opengraph-image|twitter-image)[^/]+)";
 
 const nextConfig: NextConfig = {
@@ -88,7 +92,7 @@ const nextConfig: NextConfig = {
       { source: `${l}/${river}`, headers },
       { source: `${l}/${river}/${leaf}`, headers },
       { source: `${l}/flood/:town`, headers },
-      { source: `${l}/reservoirs/:slug`, headers },
+      { source: `${l}/reservoirs/:slug((?!spilling$)[^/]+)`, headers },
       { source: `${l}/news`, headers },
     ])).concat([
       // /api/embed would otherwise match the /<river>/<gauge> rule above (60 s): the widgets' data gets the longer embed window

@@ -6,7 +6,7 @@
 // so showing or hiding it never moves the page. One IntersectionObserver on the page header, no scroll listeners.
 // Anchors clear it through `html:has([data-sticky-context])` in globals.css.
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowUp } from "lucide-react";
 import { TierPill, type PillTier } from "./TierPill";
 

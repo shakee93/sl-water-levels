@@ -6,7 +6,7 @@
 // localStorage "sl_lang" and a (non-HttpOnly) cookie "sl_lang" for a year. proxy.ts reads the
 // cookie to send a returning Sinhala/Tamil reader from an English URL to their language.
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { usePathname, useRouter } from "next/navigation";
 import { X } from "lucide-react";
 import { LANG_COOKIE_MAX_AGE, LANG_KEY, isLocale, localePath, splitLocale, type Locale } from "@/lib/i18n/config";

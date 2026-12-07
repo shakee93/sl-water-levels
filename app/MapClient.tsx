@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useState } from "react";
 import { MapPin } from "lucide-react";
 import { stationDisplayName } from "@/lib/displayName";

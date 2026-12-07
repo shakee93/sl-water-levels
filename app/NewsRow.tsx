@@ -1,5 +1,5 @@
 import { Ban, CloudRain, Droplets, ExternalLink, Mountain, TriangleAlert, Waves, Wind } from "lucide-react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import type { NewsTag } from "@/lib/newsClassify";
 import { NewsThumb } from "./NewsThumb";
 import { TimeAgo } from "./TimeAgo";

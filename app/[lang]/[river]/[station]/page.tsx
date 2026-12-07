@@ -7,7 +7,7 @@ import { gaugeMeta, ogBase, ogImages } from "@/lib/seoMeta";
 import type { TFn } from "@/lib/i18n/translate";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { AnswerLine, JsonLd } from "@/app/Answer";

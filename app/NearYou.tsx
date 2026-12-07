@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useMemo } from "react";
 import { ChevronRight, MapPin, Phone } from "lucide-react";
 import { contactsForDistrict } from "@/lib/help";

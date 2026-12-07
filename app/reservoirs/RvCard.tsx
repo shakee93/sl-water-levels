@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { SpillWatchChip } from "@/app/SpillWatchChip";
 import type { RV } from "@/lib/reservoirData";
 import { rtFor, type RT } from "@/lib/i18n/reservoirs";

@@ -1,5 +1,5 @@
 import { ZoomableImage } from "./ZoomableImage";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowRight, CloudRain, Gauge, Info, LifeBuoy, Phone, TrendingUp, TriangleAlert, Waves } from "lucide-react";
 import { getI18n } from "@/lib/i18n/server";
 import type { Locale } from "@/lib/i18n/config";

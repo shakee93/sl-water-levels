@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useMemo, useSyncExternalStore } from "react";
 import { ArrowDown, ArrowUp, ChevronRight, Clock, Minus, Star } from "lucide-react";
 import { formatLevel } from "@/lib/units";

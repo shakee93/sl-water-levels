@@ -2,7 +2,7 @@ import { SpillWarningNote } from "@/app/SpillWarningNote";
 import { ClampedText } from "@/app/ClampedText";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { AlertTriangle, ChevronRight, Clock, TriangleAlert } from "lucide-react";

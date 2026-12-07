@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useMemo } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { NEAR_GAUGE_KM, distanceKm, formatKm, matchLocation, type GaugePoint } from "@/lib/nearby";

@@ -4,7 +4,7 @@
 // already-cached national fetch and passed in as props: opening it never makes a request. Closes on outside pointer-down,
 // Escape (focus returns to the button), focus leaving, choosing a river and any route change.
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Search } from "lucide-react";
 import { useI18n } from "./LocaleProvider";

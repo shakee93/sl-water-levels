@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Clock, Loader2, MapPin, Search, Waves, X } from "lucide-react";
 import { buildIndex, search, type Hit } from "@/lib/fuzzy";

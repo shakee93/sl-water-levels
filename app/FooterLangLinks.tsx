@@ -1,7 +1,7 @@
 "use client";
 
 // Language links for the footer: the same page in English, Sinhala and Tamil.
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { usePathname } from "next/navigation";
 import { localePath, splitLocale, type Locale } from "@/lib/i18n/config";
 import { saveLang } from "./LanguageBar";

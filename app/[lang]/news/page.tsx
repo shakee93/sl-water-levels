@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";

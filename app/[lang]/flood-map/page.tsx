@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getNational, type NationalStation } from "@/lib/arcgis";

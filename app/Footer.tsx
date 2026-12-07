@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { fetchStations, type Station } from "@/lib/arcgis";
 import { basinPath, stationPath } from "@/lib/slug";
 import { getI18n } from "@/lib/i18n/server";

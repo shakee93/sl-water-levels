@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Waves } from "lucide-react";
 import { basinPath, basinSlug } from "@/lib/slug";
 import { PlaceSearch } from "./PlaceSearch";

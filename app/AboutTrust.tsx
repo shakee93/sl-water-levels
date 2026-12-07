@@ -1,6 +1,6 @@
 // "Who runs this, and how to check it" for the About page: the part a reader (or an answer engine)
 // uses to decide whether the numbers can be trusted. Labels are inline in en/si/ta (si/ta drafts).
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import { CONTENT_UPDATED, OWNER, REPO, RESEARCH_PAGE_LIVE, X_HANDLE } from "@/lib/seo";
 

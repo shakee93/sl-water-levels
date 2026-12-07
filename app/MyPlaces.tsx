@@ -6,7 +6,7 @@
 // kept on the device so the card still shows something, clearly dated, when there is no connection.
 import { hasLowSpot } from "@/lib/lowSpots";
 import { useLowSpotsRaw } from "./flood/useLowSpot";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronRight, CircleCheck, CircleHelp, Share2, Star, TriangleAlert } from "lucide-react";
 import { levelOf, overall, MAX_PLACES, type Glance } from "@/lib/myPlaces";

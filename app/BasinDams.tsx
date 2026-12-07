@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Droplet, Zap, ArrowRightLeft, Sprout, ArrowRight } from "lucide-react";
 import { DAMS_BY_BASIN, type Dam } from "@/lib/dams";
 import { soft } from "@/lib/soft";

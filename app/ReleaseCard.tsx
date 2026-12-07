@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { ArrowRight, ChevronRight, CircleHelp, Clock, Gauge, MapPin, TrendingDown, TrendingUp, Waves } from "lucide-react";
 import { getReleases, type Release, type ReportedLine } from "@/lib/releases";
 import { reservoirById, type GaugeLink } from "@/lib/reservoirs";

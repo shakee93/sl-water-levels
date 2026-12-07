@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Waves } from "lucide-react";
 import { getReservoirs, riverMatches, type RV } from "@/lib/reservoirData";
 import { connectingReservoirs } from "@/lib/reservoirs";

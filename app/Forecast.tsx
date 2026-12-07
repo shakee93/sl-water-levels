@@ -25,7 +25,7 @@ import { clock, riverName, shortStamp } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/config";
 import type { TFn } from "@/lib/i18n/translate";
 import { AdvisoryText, VerdictCard, type T3, type VerdictTone } from "./ShareButton";
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { PLACES } from "@/lib/places";
 import { fallSummary, heavyRainAround, nearRain24hClipped, riseSummary, townsNear } from "@/lib/levelNotes";
 import { BELOW_ALERT_LEVEL, CALL, NORMAL_RISING, NO_FLOOD_BUT_RAIN, NO_FLOOD_FACT, headlineRising, minorFact, noEstimateBeyond, FALL_NOTE, ROSE_NOTE, STEADY_M_PER_H, STREET_RAIN_NOTE, STREET_RAIN_TOWNS, VERDICT, directionFor, hourReason, withReason, addHourNotes } from "./verdict";

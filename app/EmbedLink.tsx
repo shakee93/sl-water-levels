@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/SiteLink";
 import { Code2 } from "lucide-react";
 import { embedT } from "@/lib/i18n/embed";
 import { localePath, type Locale } from "@/lib/i18n/config";
