@@ -124,6 +124,13 @@ export function forecastFact(f: ForecastT, tier: string, readingNow: number): { 
   return { fact: null, target: -1 };
 }
 
+/** The mark a river is above, for the 24 hour line. si / ta: DRAFT translations. */
+const ABOVE_MARK: Record<"alert" | "minor" | "major", T3> = {
+  alert: { en: "alert level", si: "අනතුරු ඇඟවීමේ මට්ටම", ta: "எச்சரிக்கை மட்டம்" },
+  minor: { en: "minor flood level", si: "සුළු ගංවතුර මට්ටම", ta: "சிறு வெள்ள மட்டம்" },
+  major: { en: "major flood level", si: "ප්‍රධාන ගංවතුර මට්ටම", ta: "பெரு வெள்ள மட்டம்" },
+};
+
 /** A gauge whose readings are unusable (lib/forecastRules.mjs NO_FORECAST_GAUGES): the card shows the level and the step and says so. si / ta: DRAFT translations. */
 export const NO_FORECAST_FACT: T3 = { en: "No forecast for this gauge", si: "මෙම මානය සඳහා පුරෝකථනයක් නැත", ta: "இந்த அளவிக்கு முன்னறிவிப்பு இல்லை" };
 
@@ -164,6 +171,15 @@ export function dayFact(o: {
     const r = o.rate3hM;
     const w: T3 = Math.abs(r) < STEADY_M_PER_H ? { en: "steady", si: "ස්ථාවරයි", ta: "மாற்றமில்லை" } : r < 0 ? { en: "falling", si: "පහළ යයි", ta: "குறைகிறது" } : { en: "rising", si: "ඉහළ යයි", ta: "உயர்கிறது" };
     return { en: `${fact.en}, ${w.en}`, si: `${fact.si}, ${w.si}`, ta: `${fact.ta}, ${w.ta}` };
+  }
+  // Already above a mark and not falling: the forecast's own "stay there" / "ease below it", never "No estimate yet" (9 Dec 2026, Manampitiya
+  // above minor flood level read "No estimate yet" while the headline under it said "expected to stay there for the next 24 hours").
+  const hp = f.headlineParts;
+  if (!fact && elevated && hp?.k === "above" && (hp.then === "stay" || hp.then === "ease")) {
+    const mark = ABOVE_MARK[hp.mark];
+    return hp.then === "stay"
+      ? { en: `Expected to stay above ${mark.en}`, si: `${mark.si}ට ඉහළින් පවතිනු ඇතැයි අපේක්ෂා කෙරේ`, ta: `${mark.ta}க்கு மேல் இருக்கும் என எதிர்பார்க்கப்படுகிறது` }
+      : { en: `Expected to ease below ${mark.en}`, si: `${mark.si}ට පහළට බසිනු ඇතැයි අපේක්ෂා කෙරේ`, ta: `${mark.ta}க்குக் கீழே குறையும் என எதிர்பார்க்கப்படுகிறது` };
   }
   // a gauge with only a trend has no 24 hour forecast at all: "No estimate yet" read as "coming soon"
   return fact ?? (f.method === "trend" ? { en: "No 24 hour forecast for this gauge", si: "මෙම මානය සඳහා පැය 24 පුරෝකථනයක් නැත", ta: "இந்த அளவீட்டுக்கு 24 மணி நேர முன்னறிவிப்பு இல்லை" } : { en: "No estimate yet", si: "තවම ඇස්තමේන්තුවක් නැත", ta: "இன்னும் மதிப்பீடு இல்லை" });
