@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T18:51:23.608Z",
+  "updatedAt": "2026-12-10T07:58:17.323Z",
   "asOf": "2026-12-10",
   "rules": "Notes, proposals and flags only. No learned value changes an official step, a verdict, a push level or a live rule; proposals carry wired = false until the owner switches them.",
   "counts": {
-    "total": 583,
-    "feedback": 497,
-    "street": 65,
+    "total": 600,
+    "feedback": 512,
+    "street": 67,
     "flood3d": 21,
-    "newTonight": 50,
-    "trusted": 19,
+    "newTonight": 17,
+    "trusted": 20,
     "flagged": 2
   },
   "streetLevel": {
@@ -21,13 +21,13 @@
       "clamped": true,
       "dryBelowN": 8
     },
-    "Manampitiya": {
-      "ft": 14.1,
+    "Moragaswewa": {
+      "ft": 18.4,
       "n": 3,
       "days": 3,
-      "defaultFt": 14.1,
-      "clamped": true,
-      "dryBelowN": 1
+      "defaultFt": 19.7,
+      "clamped": false,
+      "dryBelowN": 0
     }
   },
   "groundRain": {
@@ -36,9 +36,9 @@
       "wired": false,
       "steps": 743,
       "stepDays": 22,
-      "events": 1,
-      "eventDays": 1,
-      "pending": "needs 3 independent street-water reports on 2 days (has 1 on 1)"
+      "events": 2,
+      "eventDays": 2,
+      "pending": "needs 3 independent street-water reports on 2 days (has 2 on 2)"
     },
     "colombo-east": {
       "proposed": true,
@@ -167,34 +167,34 @@
   },
   "forecast": {
     "window": {
-      "from": "2026-12-01",
-      "to": "2026-12-09",
-      "points": 15205
+      "from": "2026-12-02",
+      "to": "2026-12-10",
+      "points": 15161
     },
     "momentum": {
       "horizons": {
         "1": {
-          "n": 5078,
-          "maeBase": 0.16,
-          "maeFit": 0.16,
+          "n": 4758,
+          "maeBase": 0.15,
+          "maeFit": 0.15,
           "gainPct": 0,
           "maePooled": 0.16,
-          "pooledGainPct": -2
+          "pooledGainPct": -1
         },
         "3": {
-          "n": 5016,
-          "maeBase": 0.39,
-          "maeFit": 0.39,
+          "n": 4703,
+          "maeBase": 0.37,
+          "maeFit": 0.37,
           "gainPct": 0,
-          "maePooled": 0.39,
+          "maePooled": 0.37,
           "pooledGainPct": -1
         },
         "6": {
-          "n": 4934,
-          "maeBase": 0.7,
-          "maeFit": 0.69,
+          "n": 4627,
+          "maeBase": 0.65,
+          "maeFit": 0.65,
           "gainPct": 0,
-          "maePooled": 0.7,
+          "maePooled": 0.65,
           "pooledGainPct": 0
         }
       },
@@ -254,9 +254,9 @@
       "due": false
     },
     "Kelani floodplain (elsewhere)": {
-      "trusted": 8,
-      "newTrusted": 8,
-      "newPeople": 7,
+      "trusted": 9,
+      "newTrusted": 9,
+      "newPeople": 8,
       "needNew": 10,
       "needPeople": 3,
       "due": false
@@ -339,13 +339,6 @@
     },
     {
       "kind": "map",
-      "name": "Kelani floodplain (elsewhere)",
-      "have": 8,
-      "need": 10,
-      "missing": 2
-    },
-    {
-      "kind": "map",
       "name": "Kelaniya",
       "have": 8,
       "need": 10,
@@ -364,7 +357,16 @@
       "have": 1,
       "need": 3,
       "missing": 2
+    },
+    {
+      "kind": "streetLevel",
+      "name": "Panadugama",
+      "have": 1,
+      "need": 3,
+      "missing": 2
     }
   ],
-  "changes": []
+  "changes": [
+    "Moragaswewa: people report road water from ~18.4 ft (3 reports, 3 days)"
+  ]
 }
