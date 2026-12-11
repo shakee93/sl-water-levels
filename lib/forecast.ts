@@ -33,6 +33,7 @@
 
 import { cache } from "react";
 import type { BasinStation } from "./arcgis";
+import type { Engine, TrialOutcome } from "./levelSwitch";
 import { BASIN_ORDER, normaliseBasin, orderStations, isRn } from "./basinOrder";
 import { gaugeRainNow, measuredRainFor, type GaugeRain, type MeasuredRain } from "./measuredRain";
 import { stationDisplayName } from "./displayName";
@@ -218,6 +219,13 @@ export type Forecast = {
   stormHorizonsGround?: number[];
   /** The gauges behind `stormHorizonsGround` (name and institute, for the credit). Absent when none were used. */
   rainGauges?: { name: string; institute: string }[];
+  /**
+   * Which model made the levels (lib/levelSwitch.ts, 11 Dec 2026): "lvl-lin-d4" / "lvl-lin-d4-deg" = the level model (full / with some inputs missing) on the
+   * big-river gauges, "live" = today's model. Set by loadForecast; absent on forecasts built directly with makeForecast.
+   */
+  engine?: Engine;
+  /** Why a switch gauge is on today's model this run (e.g. "d1_timeout", "refused:rain_missing"); null when on the level model or not a switch gauge. */
+  engineFallback?: string | null;
 };
 
 export type ForecastInput = {
@@ -238,6 +246,8 @@ export type ForecastInput = {
    */
   ground?: GroundGauge[] | null;
   now?: number;
+  /** The level model's horizons for a switch gauge (lib/levelSwitch.ts levelSwitchFor), applied in fromModel; null/absent or a fallback = today's forecast. */
+  trial?: TrialOutcome | null;
 };
 
 /** Never wait long for the gauge state: it is a cached read, and a slow one must not hold up a forecast (fails soft to the satellite). */
@@ -263,8 +273,28 @@ export const loadForecast = cache(async function loadForecast(basin: string, sna
   const [weather, glofas, gsmap, ground] = hasCatchment(key, station)
     ? await Promise.all([getBasinWeather(key, station), covered ? getGlofas(key) : null, STORM4.stations[station] ? import("./gsmap").then((m) => m.getGsmap()) : null, STORM4.stations[station] ? loadGround() : null])
     : [null, null, null, null];
-  return trialWeather(makeForecast({ basin, snapshot, station, weather, glofas, gsmap, ground }), weather);
+  // Level model on the big-river gauges (lib/levelSwitch.ts, owner decision 11 Dec 2026): its horizons replace today's in fromModel; any failure = today's forecast.
+  const sw = await import("./levelSwitch");
+  const trial = sw.isSwitchGauge(station) ? await sw.levelSwitchFor({ snapshot, station, weather }) : null;
+  const f = makeForecast({ basin, snapshot, station, weather, glofas, gsmap, ground, trial });
+  return trialWeather(withEngine(f, trial), weather);
 });
+
+/** The forecast with `engine` / `engineFallback` set: the level model only when fromModel really used its horizons. Keeps the side-channel entries. */
+function withEngine(f: Forecast, trial: TrialOutcome | null): Forecast {
+  const used = trial && trial.engine !== "live" && TRIAL_APPLIED.has(f);
+  const out: Forecast = {
+    ...f,
+    engine: used ? trial.engine : "live",
+    engineFallback: !trial ? null : used ? null : trial.engine === "live" ? trial.fallback : "not_model_path",
+  };
+  const rules = RULES.get(f);
+  if (rules) RULES.set(out, rules);
+  const v3 = LIVE_V3.get(f);
+  if (v3) LIVE_V3.set(out, v3);
+  if (TRIAL_APPLIED.has(f)) TRIAL_APPLIED.add(out);
+  return out;
+}
 
 // ---- HIDDEN TRIAL side channels (lib/levelTrial/, the hourly route's ?shadow=1 branch only) -------------------------------------------------
 // Two WeakMaps keyed by the Forecast object the page receives: the weather answer the forecast was built from (so the route can log the rain
@@ -281,6 +311,12 @@ export type RuleFields = {
 };
 const RULES = new WeakMap<object, RuleFields>();
 const TRIAL_WEATHER = new WeakMap<object, Fetched<BasinWeather> | null>();
+// Level switch (lib/levelSwitch.ts): today's model's own horizons on a run where the level model replaced them (shadow variant "live-v3", the
+// comparison and rollback basis), and whether the replacement happened at all (the model path ran; a trend-only or empty forecast ignores it).
+const LIVE_V3 = new WeakMap<object, Forecast["horizons"]>();
+const TRIAL_APPLIED = new WeakSet<object>();
+/** Today's model's horizons (all fitted ones) on a run the level model took over; null otherwise. For the forecast log only (shadow "live-v3"). */
+export const liveV3Of = (f: Forecast): Forecast["horizons"] | null => LIVE_V3.get(f) ?? null;
 function trialWeather(f: Forecast, w: Fetched<BasinWeather> | null | undefined): Forecast {
   try { TRIAL_WEATHER.set(f, w ?? null); } catch {}
   return f;
@@ -402,6 +438,9 @@ export function makeForecast(raw: ForecastInput): Forecast {
   const out = measured ? { ...f, rainRisk: withMeasured(f.rainRisk, measured) } : f;
   const rules = RULES.get(f0);
   if (rules && out !== f0) RULES.set(out, rules); // the copies above keep the side-channel entry
+  const v3 = LIVE_V3.get(f0);
+  if (v3 && out !== f0) LIVE_V3.set(out, v3);
+  if (TRIAL_APPLIED.has(f0) && out !== f0) TRIAL_APPLIED.add(out);
   return out;
 }
 
@@ -670,10 +709,32 @@ function fromModel(
     }
   }
 
+  // ---- level model on the big-river gauges (lib/levelSwitch.ts, owner decision 11 Dec 2026). Its horizons are FINAL: applied after the gauge steps,
+  // the persistence blend and recession-v2, so none of those changes them. One two-piece normal per horizon from the model's 10-90% range, the same
+  // component as a gauge step (and as the replay that scored it, sys-trial-fastlive: warned in time 18 of 42 vs 16, 13 Nov - 10 Dec). Only when the
+  // model covers every horizon; the chances, wording, display limits and headline below read the new horizons like any other.
+  const trialH = new Set<number>();
+  const liveHs: Forecast["horizons"] = hs.map((x) => ({ h: x.h, ts: anchor + x.h * HOUR_MS, level: x.level, low: x.low, high: x.high }));
+  const trialIn = input.trial && input.trial.engine !== "live" ? input.trial : null;
+  if (trialIn) {
+    const byH = new Map(trialIn.hz.map((p) => [p[0], p] as const));
+    if (hs.every((x) => byH.has(x.h))) {
+      const tiny = 0.003 / mpu;
+      hs.forEach((x, j) => {
+        const [, level, low, high] = byH.get(x.h)!;
+        const mix: Comp[] = [{ w: 1, mu: level, sd: Math.max(level - low, tiny) / Z80, su: Math.max(high - level, tiny) / Z80 }];
+        hs[j] = { h: x.h, mix, persistence: false, level, low, high };
+        trialH.add(x.h);
+      });
+    }
+  }
+  /** The horizons of `set` today's model still made (the level model's are described by their own basis line). */
+  const notTrial = (set: Set<number>) => new Set([...set].filter((h) => !trialH.has(h)));
+
   // ---- threshold crossings
   const th: Record<ThresholdName, number | null> = { alert: me.thresholds.alert, minor: me.thresholds.minor, major: me.thresholds.major };
   // Every horizon from the 11-month v3 fit: no longer "experimental" (that label was about the 8-day rain fit).
-  const experimentalNow = experimental && hs.some((x) => !v2h.has(x.h));
+  const experimentalNow = experimental && hs.some((x) => !v2h.has(x.h) && !trialH.has(x.h));
   const capP = (p: number) => r5(experimentalNow ? Math.min(MAX_PROB_EXPERIMENTAL, p) : p);
   // Fast tributaries (lib/forecastRules.mjs SHORT_FORECAST_GAUGES): only the horizons up to FAST_MAX_H are shown, and every chance, ETA,
   // headline and tile below is worked out from those alone. The audit: 12 h skill -6%, real crossings got 1-2 h notice. The full set
@@ -810,19 +871,23 @@ function fromModel(
     const past = w.past24hMm;
     basis.push(`Forecast model estimate of catchment rain (Open-Meteo, area average over ${w.cells.det} grid cells above ${station})${past != null ? `: ${past.toFixed(0)} mm modelled for the last 24 hours` : ""}${w.next24hMm.det != null ? `, ${w.next24hMm.det.toFixed(0)} mm forecast for the next 24 hours` : ""}${w.scenarios ? ", with ECMWF ensemble spread" : ""}.`);
   }
-  if (v2h.size) basis.push(`The ${[...v2h].filter((h) => limitH == null || h <= limitH).sort((a, b) => a - b).join(", ")} hour steps use this gauge's own recent changes and the other gauges on the river (fitted to about 11 months of hourly readings, including the November 2025 Ditwah floods); where this was tested against 'level stays the same' it missed by less.`);
+  if (trialH.size) basis.push(`The ${[...trialH].filter((h) => limitH == null || h <= limitH).sort((a, b) => a - b).join(", ")} hour steps come from a newer level model that reads ${station}'s recent readings, the gauges upstream of it and the rain over its catchment (fitted on 11 months of hourly readings, the Ditwah floods included). Run for a month beside the earlier forecast, its levels missed by about a third less and it warned of slightly more floods in time.`);
+  const v2hB = notTrial(v2h);
+  if (v2hB.size) basis.push(`The ${[...v2hB].filter((h) => limitH == null || h <= limitH).sort((a, b) => a - b).join(", ")} hour steps use this gauge's own recent changes and the other gauges on the river (fitted to about 11 months of hourly readings, including the November 2025 Ditwah floods); where this was tested against 'level stays the same' it missed by less.`);
   const shownH = (set: Set<number>) => [...set].filter((h) => limitH == null || h <= limitH).sort((a, b) => a - b);
-  if (recApplied.size && shownH(recApplied).length) basis.push(`The river is falling and little rain is forecast, so the ${shownH(recApplied).join(", ")} hour steps follow how ${station} has fallen after past high water (fitted on 11 months of readings, the Ditwah floods included); the level is only ever lowered, never raised.`);
-  const satM = new Set([...stormM].filter((h) => !stormG.has(h)));
-  const gaugeM = new Set([...stormM].filter((h) => stormG.has(h)));
+  const recB = notTrial(recApplied);
+  if (recB.size && shownH(recB).length) basis.push(`The river is falling and little rain is forecast, so the ${shownH(recB).join(", ")} hour steps follow how ${station} has fallen after past high water (fitted on 11 months of readings, the Ditwah floods included); the level is only ever lowered, never raised.`);
+  const satM = notTrial(new Set([...stormM].filter((h) => !stormG.has(h))));
+  const gaugeM = notTrial(new Set([...stormM].filter((h) => stormG.has(h))));
   const groundUsed = gsteps?.groundUsed ?? [];
   if (gaugeM.size && shownH(gaugeM).length) {
     const inst = [...new Set(groundUsed.map((g) => g.institute).filter(Boolean))];
     basis.push(`The ${shownH(gaugeM).join(", ")} hour steps read the rain measured over ${station}'s catchment, using the rain gauges inside it first (${groundUsed.length} gauge${groundUsed.length === 1 ? "" : "s"}: HMIS – Irrigation Department (hmis.gov.lk)${inst.length ? `, ${inst.join(", ")}` : ""}) and the satellite (JAXA GSMaP, corrected for how it reads here) only for the hours and parts of the catchment with no gauge. Rain beside the gauge and rain on the channels upstream are timed separately (about ${STORM4.stations[station]?.lags.near ?? "?"} h from beside the gauge${STORM4.stations[station]?.lags.up ? `, about ${STORM4.stations[station].lags.up} h from upstream` : ""}).`);
   }
   if (satM.size && shownH(satM).length) basis.push(`The ${shownH(satM).join(", ")} hour steps read the rain the satellite measured over ${station}'s catchment (JAXA GSMaP, corrected for how it reads here), with rain beside the gauge and rain on the channels upstream timed separately (about ${STORM4.stations[station]?.lags.near ?? "?"} h from beside the gauge${STORM4.stations[station]?.lags.up ? `, about ${STORM4.stations[station].lags.up} h from upstream` : ""}). Tested storm by storm it was closer than the version that reads the weather model's rain.`);
-  if (stormH.size) basis.push(`Heavy rain upstream is part of the ${[...stormH].filter((h) => limitH == null || h <= limitH).sort((a, b) => a - b).join(", ")} hour steps: rain that has fallen or is forecast over the catchment above ${station} raises the level, and the top of the range allows for the heavier forecast rain. Tested storm by storm (leaving each storm out, Ditwah included) it was closer than the river's own trend alone.`);
-  const old = hsV.filter((x) => !v2h.has(x.h));
+  const stormB = notTrial(stormH);
+  if (stormB.size) basis.push(`Heavy rain upstream is part of the ${[...stormB].filter((h) => limitH == null || h <= limitH).sort((a, b) => a - b).join(", ")} hour steps: rain that has fallen or is forecast over the catchment above ${station} raises the level, and the top of the range allows for the heavier forecast rain. Tested storm by storm (leaving each storm out, Ditwah included) it was closer than the river's own trend alone.`);
+  const old = hsV.filter((x) => !v2h.has(x.h) && !trialH.has(x.h));
   if (old.length) {
     const skilled = old.filter((x) => !x.persistence).map((x) => `${x.h} h`);
     const m6 = coef.horizons["6"];
@@ -847,6 +912,10 @@ function fromModel(
     ...(stormG.size ? { stormHorizonsGround: shownH(stormG), rainGauges: groundUsed } : {}),
   };
   RULES.set(out, { horizonLimitH: limitH, experimentalOn: experimentalNow, steps: ruleSteps });
+  if (trialH.size) {
+    LIVE_V3.set(out, liveHs);
+    TRIAL_APPLIED.add(out);
+  }
   return out;
 }
 

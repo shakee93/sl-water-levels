@@ -549,14 +549,15 @@ const walk = (dir: string, out: string[] = []) => {
   }
   return out;
 };
-ok("nothing under app/ (or any lib/ file outside lib/levelTrial) imports the model JSON or the predictor", () => {
+// Since the switch of 11 Dec 2026 ONE server module reads them on purpose: lib/levelSwitch.ts (imported only by lib/forecast.ts; scripts/level-switch.test.mts checks that).
+ok("nothing under app/ (or any lib/ file outside lib/levelTrial and lib/levelSwitch.ts) imports the model JSON or the predictor", () => {
   const root = new URL("../", import.meta.url).pathname;
   const hits: string[] = [];
   for (const dir of ["app", "lib", "components", "middleware"]) {
     let files: string[] = [];
     try { files = walk(root + dir); } catch { continue; }
     for (const f of files) {
-      if (f.includes("/lib/levelTrial/") || f.endsWith("/lib/model/lvl-lin-d4.json")) continue;
+      if (f.includes("/lib/levelTrial/") || f.endsWith("/lib/model/lvl-lin-d4.json") || f.endsWith("/lib/levelSwitch.ts")) continue;
       const s = readFileSync(f, "utf8");
       if (/lvl-lin-d4\.json|levelTrial\/predict/.test(s)) hits.push(f.replace(root, ""));
     }

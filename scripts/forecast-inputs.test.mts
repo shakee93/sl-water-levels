@@ -502,14 +502,17 @@ const getRoute = async (mod: any, query: string) => {
   jump = 0;
   return j;
 };
-const strip = (r: any) => { const { inputs, ruleFields, ...rest } = r; return rest; };
+// engine / engineFallback: added to every run by the level switch of 11 Dec 2026 (lib/levelSwitch.ts, scripts/level-switch.test.mts); everything else is still the old payload
+const strip = (r: any) => { const { inputs, ruleFields, engine, engineFallback, ...rest } = r; return rest; };
+const noEngine = (j: any) => ({ ...j, runs: j.runs.map((r: any) => { const { engine, engineFallback, ...rest } = r; return rest; }) });
 
 await ok("R5 route: the default payload is byte for byte what it was (HEAD vs now); no new key without ?shadow=1", async () => {
   const a = await getRoute(OLD_ROUTE, "");
   const b = await getRoute(NEW_ROUTE, "");
   assert.ok(a.runs.length >= 7, `runs: ${a.runs.length}, errors: ${JSON.stringify(a.errors).slice(0, 200)}`);
-  assert.equal(JSON.stringify(b), JSON.stringify(a));
+  assert.equal(JSON.stringify(noEngine(b)), JSON.stringify(a));
   assert.ok(b.runs.every((r: any) => !("inputs" in r) && !("ruleFields" in r)));
+  assert.ok(b.runs.every((r: any) => r.engine === "live"), "no D1 in the test: every gauge on today's model");
 });
 
 await proof("R5 route: with ?shadow=1 every existing field of every run is unchanged and the new fields are only added (inputs on every run, rule fields on model runs)", async () => {
@@ -521,7 +524,7 @@ await proof("R5 route: with ?shadow=1 every existing field of every run is uncha
   const keysNew = new Set<string>();
   b.runs.forEach((r: any, i: number) => {
     assert.deepEqual(strip(r), a.runs[i], r.station);
-    assert.deepEqual(Object.keys(r).filter((k) => !(k in a.runs[i])).sort(), "ruleFields" in r ? ["inputs", "ruleFields"] : ["inputs"], r.station);
+    assert.deepEqual(Object.keys(r).filter((k) => !(k in a.runs[i])).sort(), "ruleFields" in r ? ["engine", "engineFallback", "inputs", "ruleFields"] : ["engine", "engineFallback", "inputs"], r.station);
     Object.keys(r).forEach((k) => keysNew.add(k));
   });
   const by = Object.fromEntries(b.runs.map((r: any) => [r.station, r]));

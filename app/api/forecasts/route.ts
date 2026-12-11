@@ -5,7 +5,7 @@
 
 import { connection } from "next/server";
 import { fetchBasinSnapshot, getNational } from "@/lib/arcgis";
-import { loadForecast, ruleFieldsOf as rulesOf, trialWeatherOf } from "@/lib/forecast";
+import { liveV3Of, loadForecast, ruleFieldsOf as rulesOf, trialWeatherOf } from "@/lib/forecast";
 import { rawWeatherOf } from "@/lib/weather";
 import { nextHourOf } from "@/lib/nextHour";
 import { FT_IN_M } from "@/lib/units";
@@ -83,6 +83,9 @@ export async function GET(request: Request) {
           issuedAt: f.asOfTs ?? s.latest.ts,
           method: f.method,
           status: f.status,
+          // which model made the levels (lib/levelSwitch.ts): "lvl-lin-d4" / "lvl-lin-d4-deg" on the big-river gauges, "live" elsewhere; why a switch gauge fell back
+          engine: f.engine ?? "live",
+          engineFallback: f.engineFallback ?? null,
           unit: f.unit,
           currentLevel: f.currentLevel,
           tier: s.tier,
@@ -103,12 +106,16 @@ export async function GET(request: Request) {
           outlook: f.outlook,
           // the log keeps every fitted horizon, also the 12 / 24 h steps a fast tributary no longer shows (lib/forecastRules.mjs)
           horizons: f.rawHorizons ?? f.horizons,
-          ...(withShadow ? { shadows: shadowVariants(
-            { ...f, station: s.station, horizons: f.rawHorizons ?? f.horizons },
-            s.trend24h.map((r) => ({ ts: r.ts, level: r.water_level })),
-            // rain gate of recession-v2 (lib/recessionV2.mjs): the same inputs the run logs; unknown (no weather answer) = no correction
-            fr || f.rain ? { storm: f.stormHorizons.length > 0 || f.rainRisk != null, next6hMm: fr?.next6h ?? null, next24hP90Mm: f.rain?.next24hMm.p90 ?? null } : null,
-          ) } : {}),
+          ...(withShadow ? { shadows: [
+            ...shadowVariants(
+              { ...f, station: s.station, horizons: f.rawHorizons ?? f.horizons },
+              s.trend24h.map((r) => ({ ts: r.ts, level: r.water_level })),
+              // rain gate of recession-v2 (lib/recessionV2.mjs): the same inputs the run logs; unknown (no weather answer) = no correction
+              fr || f.rain ? { storm: f.stormHorizons.length > 0 || f.rainRisk != null, next6hMm: fr?.next6h ?? null, next24hP90Mm: f.rain?.next24hMm.p90 ?? null } : null,
+            ),
+            // today's model's own levels on a run the level model took over (lib/levelSwitch.ts): the comparison and rollback basis, logged only
+            ...(liveV3Of(f) ? [{ variant: "live-v3", horizons: liveV3Of(f)!.map((p) => ({ ...p })) }] : []),
+          ] } : {}),
           // the LOG keeps what the model said: uncapped chances and wording (the site shows the capped ones, lib/forecastRules.mjs)
           crossings: f.rawCrossings ?? f.crossings,
           observations: s.trend24h.map((r) => ({ ts: r.ts, level: r.water_level, rain: r.rain_fall })),
