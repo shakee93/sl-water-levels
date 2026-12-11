@@ -1,6 +1,6 @@
 {
  "day": "2026-12-10",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 652,
@@ -10,14 +10,72 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Dunamale|alert": {
+    "5": 2.959,
+    "6": 2.112
+   },
+   "Panadugama|alert": {
+    "5": 3.69,
+    "6": 2.311,
+    "7": 2.007,
+    "8": 2.937,
+    "9": 4.02,
+    "10": 0.935,
+    "11": 0.985,
+    "12": 1.823,
+    "16": 1.002,
+    "17": 3
+   },
+   "Horowpothana|minor": {
+    "34": 0.8,
+    "36": 1.102,
+    "40": 1.056,
+    "42": 2.038
+   },
+   "Moragaswewa|major": {
+    "15": 4.21
+   },
+   "Moragaswewa|minor": {
+    "7": 0.753,
+    "44": 0.763
+   },
+   "Moragaswewa|alert": {
+    "21": 1.991,
+    "23": 0.888,
+    "24": 0.482,
+    "25": 1.63,
+    "26": 0.978
+   },
+   "Thalgahagoda|minor": {
+    "5": 2.21,
+    "11": 1.021,
+    "18": 1.096,
+    "19": 0.638,
+    "20": 1.36,
+    "31": 1.681
+   },
+   "Thalgahagoda|alert": {
+    "6": 1.101,
+    "7": 0.937,
+    "9": 0.535,
+    "14": 1.293,
+    "20": 0.963,
+    "22": 2.126,
+    "24": 0.883,
+    "28": 1.077,
+    "34": 2.093,
+    "35": 0.988,
+    "44": 0.774
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 11,
+   "wrong": 11,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -56,8 +114,8 @@
    ]
   },
   "tidal": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 13,
+   "wrong": 13,
    "unknown": 0,
    "gauges": [
     "Nagalagam Street",
@@ -68,37 +126,75 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     595,
+     1.2,
+     0
+    ],
+    "2-4in10": [
+     15,
+     4.15,
+     0
+    ],
+    "1in10": [
+     3,
+     0.35,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     623,
+     0.05,
+     0
+    ],
+    "1in10": [
+     2,
+     0.2,
+     0
+    ],
+    "2-4in10": [
+     3,
+     0.6,
+     0
+    ]
+   },
    "atLimit": [
-    0,
+    6,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     643,
+     0.05,
+     0
+    ]
+   },
    "atLimit": [
-    0,
+    2,
     0
    ]
   }
  },
  "nh": {
-  "hours": 1153,
+  "hours": 1149,
   "fast": 10,
   "fastRising": 7,
   "rising": 127,
   "risingRight": 70,
-  "still": 1029,
+  "still": 1025,
   "stillRising": 57,
   "archiveWords": 562,
-  "rebuiltWords": 591,
+  "rebuiltWords": 587,
   "catch": {
    "Holombuwa": {
     "0": [
@@ -893,18 +989,6 @@
     ],
     "-47": [
      1,
-     0
-    ],
-    "-40": [
-     1,
-     0
-    ],
-    "-23": [
-     1,
-     0
-    ],
-    "-10": [
-     2,
      0
     ]
    },
@@ -2285,7 +2369,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-10T20:11:53.040Z",
- "codeSha": "cc4d96f818a651b174686eb840a7227ee86c86f7",
- "versionsHash": "16c87e3fa8acc553"
+ "generatedAt": "2026-12-11T20:12:11.091Z",
+ "codeSha": "afacdff095a844802206113e6b67916f37d60b0d",
+ "versionsHash": "f1311796227ebfe5"
 }
