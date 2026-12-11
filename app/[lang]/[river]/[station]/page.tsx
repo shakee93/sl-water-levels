@@ -47,6 +47,7 @@ import { StationNearby } from "@/app/StationNearby";
 import { StickyContext } from "@/app/StickyContext";
 import { colomboTime, tierLabel } from "@/app/tierUi";
 import { HmisGaugeNote } from "@/app/HmisGaugeNote";
+import { GaugeOutageNote } from "@/app/GaugeOutageNote";
 import { HmisWarnings } from "@/app/HmisWarnings";
 import { GroundRainLine } from "@/app/GroundRainLine";
 import { StreetNotes } from "@/app/colombo/StreetNotes";
@@ -295,6 +296,7 @@ export default async function StationPage({
             </Suspense>
           )}
           {resolved && <HmisGaugeNote lang={lang} station={station} nat={nat} all={nationalAll} />}
+          {resolved && <GaugeOutageNote lang={lang} station={station} />}
           {nat && (
             <Suspense key={`ground-${station}`} fallback={null}>
               <GroundRainLine lang={lang} lat={nat.latitude} lon={nat.longitude} className="mt-2" />
