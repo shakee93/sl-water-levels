@@ -2203,6 +2203,22 @@ Stage 2 must have been live for at least one full Colombo day, or the first nigh
 At least 7 days including at least 2 rain days; the trial present on at least 90% of live runs; pooled skill above live at 3 / 6 / 12 / 24 h with the paired day-block interval above 0 (the lab's review script);
 every gauge-horizon with 100 or more runs where the trial is more than 5 points below live listed and explained. Degraded trial forecasts are scored apart (`lvl-lin-d4-deg`); refused ones are only logged.
 
+### Promotion review, 11 Dec 2026 (waiting for the owner's sign-off)
+
+Run with `trial_review.mjs` on the archive from 13 Nov (the first full day; 11-12 Nov were start-up, 22 Nov has no archive) to 10 Dec: 27 days, 18 rain days.
+- Skill against "no change", trial vs live (95% day-block interval of the difference): 1 h 25.2 vs 20.0 [3.8, 6.3]; 3 h 28.5 vs 20.8 [5.7, 9.6]; 6 h 27.5 vs 17.9 [6.7, 12.1];
+  12 h 22.8 vs 10.5 [7.5, 16.2]; 24 h 19.0 vs 5.3 [6.5, 20.7]. Passed at every horizon.
+- Presence: full trial on 85.9% of live model runs, degraded on 13.6% (together 99.5%). The 90% bar is NOT met by the full trial alone. The gap is the gauges' own missing hourly
+  readings (`own_lags_missing`, worst Panadugama, Urawa, Pitabeddara), not the pipeline. The degraded variant also beats live (3 h +7.8, 6 h +14.0, 24 h +18.6 points), so the owner
+  decides whether degraded counts as present.
+- Below live by more than 5 points (n >= 100):
+  - **Peradeniya 3 h (-7.7) and 6 h (-12.5).** The river there goes up and down every day: it rises in the afternoon and evening (about 2 pm to 8 pm) and falls overnight. The trial loses on
+    forecasts issued from 6 pm to midnight and around 9 am, worst on 1 and 7 Dec, and on steady hours it forecasts too high (6 h bias +0.08 m against live -0.05 m). Likely cause: the power stations
+    upstream (Kotmale, Upper Kotmale) or afternoon thunderstorms; the model has no time-of-day or release input. **Decision for the switch: Peradeniya keeps the live forecast.** The real fix is a
+    lab refit with a time-of-day input (and releases when they are archived), then a new hidden trial; `predict.mjs` is never edited by hand.
+  - **Thalgahagoda 3 h (-5.9).** Both models are worse than "no change" there (-18 vs -12). Keeps the live forecast too.
+  - **Moraketiya 6 h (-5.3).** Only appears in the window from 13 Nov; at its other horizons the trial is ahead. Watch; no exception.
+
 ### Scheduler
 
 `workers/scheduler` starts `level-trial.yml` at 19:30 UTC (GitHub's own cron has skipped runs; the workflow keeps its two GitHub slots as a fallback). The worker must be redeployed once for the new cron
