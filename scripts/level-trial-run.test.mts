@@ -341,6 +341,16 @@ await ok("report: pooled skill, bias, range coverage and the live comparison on 
   assert.equal(pooled.liveRange.coveragePct, 20); // A: 1 of 4; B: y = 2 in [0.9, 1.1] m: no
   assert.equal(skillPct(pairedRows(lines, { gauges: ["B"] }), "trial"), 100);
   assert.equal(skillPct(pairedRows(lines, { gauges: ["B"] }), "live"), 0);
+  // after the switch (11 Dec 2026): a run whose own horizons ARE the model carries the earlier forecast as shadow "live-v3"; the baseline is live-v3, the reading y stays the run's
+  {
+    const sw = [line({ station: "S", unit: "m", issued_at: T0 + 10 * HOUR, c: 1, live: [[1, 2, 1.5, 2.5, 2]], shadows: { [VARIANT]: sh([[1, 2, 1.5, 2.5]]), "live-v3": sh([[1, 1, 0.9, 1.1]]) } })];
+    const pr = pairedRows(sw);
+    assert.equal(pr.length, 1);
+    assert.equal(pr[0].live.p, 1 / 0.3048); // live-v3's level, not the run's own (= the model)
+    assert.equal(pr[0].y, 2 / 0.3048);
+    assert.equal(skillPct(pr, "trial"), 100);
+    assert.equal(skillPct(pr, "live"), 0);
+  }
   // pooled in feet: trial MAE (0+1+1+2+0)/5 = 0.8; "no change" (1+2+0+3 + 3.28084)/5
   const pers = (6 + 1 / 0.3048) / 5;
   assert.equal(pooled.trialSkillPct, Math.round(1000 * (1 - 0.8 / pers)) / 10);

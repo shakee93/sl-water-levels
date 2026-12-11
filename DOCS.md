@@ -2242,7 +2242,7 @@ Manampitiya, Moragaswewa, Moraketiya, Nagalagam Street, Padiyathalawa, Rathnapur
 - any failure = today's forecast, unchanged. `engine` on the Forecast and every `/api/forecasts` run: `lvl-lin-d4`, `lvl-lin-d4-deg` or `live`; `engineFallback` gives the reason on a switch
   gauge (`no_d1`, `d1_timeout`, `d1_error`, `inputs:<skip>`, `skipped:<reason>`, `refused:<reason>`, `horizons_incomplete`, `no_reading`, `model`, `error`), null otherwise.
 - the archive: switch runs are stored with `model_version = <fittedAt>+lvl-lin-d4` (or `+lvl-lin-d4-deg`), so `versionAt` and the KPIs split by engine (`versions.json` entry `level-model`);
-  today's model horizons for the same run are kept as shadow variant `live-v3` (switch runs only), so live vs switch stays comparable every night.
+  today's model horizons for the same run are kept as shadow variant `live-v3` (switch runs only), so live vs switch stays comparable every night. The nightly trial report (`lib/levelTrial/report.mjs` `pairedRows`) uses `live-v3` as the baseline on those runs (the reading `y` still from the run's horizons), so `kpi/level-trial/latest.json` keeps comparing the model with the forecast it replaced, not with itself; `kpi/latest.json` lists `live-v3` as a variant of its own.
 - **Kill switch / rollback:** set `LEVEL_SWITCH_ON = false` in `lib/levelSwitch.ts` and deploy: every gauge is on today's forecast, identical to before apart from the two engine fields, which say "live" (tested). The hidden trial keeps
   running at night either way. To drop or add one gauge, edit `KEEP_LIVE` and the pinned list in the test.
 
