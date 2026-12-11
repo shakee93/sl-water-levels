@@ -294,6 +294,7 @@ These cost real debugging time. Future-you should not relearn them.
   `lib/levelTrial/predict.mjs` is byte for byte the verified port: never edit it by hand (a model change is a refit and a re-export in the lab). Units: one conversion for a gauge and its partners,
   checked against `UNIT_BY_STATION`; NO ratio guard (it would refuse real floods). Promotion needs at least 7 days including rain, the checklist in DOCS.md and the owner's sign-off.
   Tests: `scripts/level-trial.test.mts`, `scripts/forecast-inputs.test.mts`, `scripts/level-trial-run.test.mts`.
+  **Switched 11 Dec 2026 (owner):** live forecast on 18 big-river gauges (`lib/levelSwitch.ts` `SWITCH_GAUGES`; not fast tributaries, Peradeniya, Thalgahagoda); `engine` / `engineFallback` on every run, any failure = today's forecast, kill switch `LEVEL_SWITCH_ON`, test `scripts/level-switch.test.mts` (DOCS.md "Switched 11 Dec 2026").
 
 ## Don't-do list
 

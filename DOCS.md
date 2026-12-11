@@ -2203,7 +2203,7 @@ Stage 2 must have been live for at least one full Colombo day, or the first nigh
 At least 7 days including at least 2 rain days; the trial present on at least 90% of live runs; pooled skill above live at 3 / 6 / 12 / 24 h with the paired day-block interval above 0 (the lab's review script);
 every gauge-horizon with 100 or more runs where the trial is more than 5 points below live listed and explained. Degraded trial forecasts are scored apart (`lvl-lin-d4-deg`); refused ones are only logged.
 
-### Promotion review, 11 Dec 2026 (waiting for the owner's sign-off)
+### Promotion review, 11 Dec 2026 (signed off by the owner the same day: see "Switched 11 Dec 2026")
 
 Run with `trial_review.mjs` on the archive from 13 Nov (the first full day; 11-12 Nov were start-up, 22 Nov has no archive) to 10 Dec: 27 days, 18 rain days.
 - Skill against "no change", trial vs live (95% day-block interval of the difference): 1 h 25.2 vs 20.0 [3.8, 6.3]; 3 h 28.5 vs 20.8 [5.7, 9.6]; 6 h 27.5 vs 17.9 [6.7, 12.1];
@@ -2218,6 +2218,32 @@ Run with `trial_review.mjs` on the archive from 13 Nov (the first full day; 11-1
     lab refit with a time-of-day input (and releases when they are archived), then a new hidden trial; `predict.mjs` is never edited by hand.
   - **Thalgahagoda 3 h (-5.9).** Both models are worse than "no change" there (-18 vs -12). Keeps the live forecast too.
   - **Moraketiya 6 h (-5.3).** Only appears in the window from 13 Nov; at its other horizons the trial is ahead. Watch; no exception.
+
+### Switched 11 Dec 2026
+
+**Owner decision (11 Dec 2026):** the model becomes the live forecast on the big-river gauges, with both trial verdicts ("ok" and "degraded") used. Gauges = the model's 29
+minus every `SHORT_FORECAST_GAUGES` gauge (the 10 fast tributaries, `lib/forecastRules.mjs`) minus `KEEP_LIVE` (Peradeniya, Thalgahagoda): **18 gauges**, derived in code
+(`SWITCH_GAUGES` in `lib/levelSwitch.ts`) and pinned in `scripts/level-switch.test.mts`: Badalgama, Baddegama, Dunamale, Ellagawa, Glencourse, Hanwella, Horowpothana, Kuda Oya, Magura,
+Manampitiya, Moragaswewa, Moraketiya, Nagalagam Street, Padiyathalawa, Rathnapura, Thaldena, Thanamalwila, Wellawaya.
+
+**What was scored** (`trialreview/warn/score_warn.mjs` on the Mac mini, config `sys-trial-fastlive`, the same 27 days; spec 1 = the official warning rule):
+- live: warned in time 38.1% (16/42), false "possible" 86.9%, false "likely" 54.9%, honest 4/7, skill 18.6, 1,148 warning run-steps;
+- switch: warned in time 42.9% (18/42), alert 14/33, false "possible" 85.3%, false "likely" 51.1%, honest 4/7, skill 24.2, 1,039 warning run-steps (-10%);
+- spec 2 (any step reached): warned in time 47.6% vs 40.5%.
+
+**How it runs** (`lib/levelSwitch.ts`, called lazily from `loadForecast` in `lib/forecast.ts`, server only):
+- inputs exactly as at night: the rain record = `inputsField` on the weather answer the forecast already fetched (its encoded blob); readings = D1 `observations` 120 h for the gauge and
+  its partners (ONE cached read per river, 5 min, 1.5 s budget) merged with the snapshot's own raw `trend24h` (D1 is filled hourly, so the newest reading comes from the snapshot);
+  `rebuild()` unchanged. No ArcGIS query is added; the 818 kB model is read once per server instance and never reaches the browser.
+- the scored rule: after the gauge-step override, the persistence blend and recession-v2, each horizon becomes one component `{w:1, mu: level, sd: max(level-low, 0.003 m)/1.2816,
+  su: max(high-level, 0.003 m)/1.2816}`. Crossings, wording, the display caps (Minor <= 30%, Major <= 10%), NO_FORECAST, fast-gauge limits, readingQc and the verdict lifts are unchanged;
+  official steps alone still drive verdicts and push.
+- any failure = today's forecast, unchanged. `engine` on the Forecast and every `/api/forecasts` run: `lvl-lin-d4`, `lvl-lin-d4-deg` or `live`; `engineFallback` gives the reason on a switch
+  gauge (`no_d1`, `d1_timeout`, `d1_error`, `inputs:<skip>`, `skipped:<reason>`, `refused:<reason>`, `horizons_incomplete`, `no_reading`, `model`, `error`), null otherwise.
+- the archive: switch runs are stored with `model_version = <fittedAt>+lvl-lin-d4` (or `+lvl-lin-d4-deg`), so `versionAt` and the KPIs split by engine (`versions.json` entry `level-model`);
+  today's model horizons for the same run are kept as shadow variant `live-v3` (switch runs only), so live vs switch stays comparable every night.
+- **Kill switch / rollback:** set `LEVEL_SWITCH_ON = false` in `lib/levelSwitch.ts` and deploy: every gauge is on today's forecast, byte for byte as before (tested). The hidden trial keeps
+  running at night either way. To drop or add one gauge, edit `KEEP_LIVE` and the pinned list in the test.
 
 ### Scheduler
 
