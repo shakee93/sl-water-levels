@@ -2226,10 +2226,11 @@ minus every `SHORT_FORECAST_GAUGES` gauge (the 10 fast tributaries, `lib/forecas
 (`SWITCH_GAUGES` in `lib/levelSwitch.ts`) and pinned in `scripts/level-switch.test.mts`: Badalgama, Baddegama, Dunamale, Ellagawa, Glencourse, Hanwella, Horowpothana, Kuda Oya, Magura,
 Manampitiya, Moragaswewa, Moraketiya, Nagalagam Street, Padiyathalawa, Rathnapura, Thaldena, Thanamalwila, Wellawaya.
 
-**What was scored** (`trialreview/warn/score_warn.mjs` on the Mac mini, config `sys-trial-fastlive`, the same 27 days; spec 1 = the official warning rule):
+**What was scored** (`trialreview/warn/score_warn.mjs` on the Mac mini, config `sys-trial-fastlive`, the same 27 days, KPI spec 1 = `SPEC1` in `lib/forecastKpi.mjs`):
 - live: warned in time 38.1% (16/42), false "possible" 86.9%, false "likely" 54.9%, honest 4/7, skill 18.6, 1,148 warning run-steps;
 - switch: warned in time 42.9% (18/42), alert 14/33, false "possible" 85.3%, false "likely" 51.1%, honest 4/7, skill 24.2, 1,039 warning run-steps (-10%);
-- spec 2 (any step reached): warned in time 47.6% vs 40.5%.
+- spec 2 (`SPEC2`: bracketed outcomes, 15 min lead tolerance, looks back through all runs): warned in time 47.6% vs 40.5%.
+- level errors (trial review skill, error against "no change"): about a tenth smaller than live, 6% at 1 h to 15% at 24 h.
 
 **How it runs** (`lib/levelSwitch.ts`, called lazily from `loadForecast` in `lib/forecast.ts`, server only):
 - inputs exactly as at night: the rain record = `inputsField` on the weather answer the forecast already fetched (its encoded blob); readings = D1 `observations` 120 h for the gauge and
@@ -2242,7 +2243,7 @@ Manampitiya, Moragaswewa, Moraketiya, Nagalagam Street, Padiyathalawa, Rathnapur
   gauge (`no_d1`, `d1_timeout`, `d1_error`, `inputs:<skip>`, `skipped:<reason>`, `refused:<reason>`, `horizons_incomplete`, `no_reading`, `model`, `error`), null otherwise.
 - the archive: switch runs are stored with `model_version = <fittedAt>+lvl-lin-d4` (or `+lvl-lin-d4-deg`), so `versionAt` and the KPIs split by engine (`versions.json` entry `level-model`);
   today's model horizons for the same run are kept as shadow variant `live-v3` (switch runs only), so live vs switch stays comparable every night.
-- **Kill switch / rollback:** set `LEVEL_SWITCH_ON = false` in `lib/levelSwitch.ts` and deploy: every gauge is on today's forecast, byte for byte as before (tested). The hidden trial keeps
+- **Kill switch / rollback:** set `LEVEL_SWITCH_ON = false` in `lib/levelSwitch.ts` and deploy: every gauge is on today's forecast, identical to before apart from the two engine fields, which say "live" (tested). The hidden trial keeps
   running at night either way. To drop or add one gauge, edit `KEEP_LIVE` and the pinned list in the test.
 
 ### Scheduler

@@ -102,7 +102,7 @@ const en = {
   "ver.recession-v2.name": "Falling rivers follow their own recession",
   "ver.recession-v2.what": "When a river is falling and little rain is forecast, the 3 to 24 hour levels now follow how that gauge has fallen after past high water, instead of holding the level too high.",
   "ver.level-model.name": "Big rivers: a newer level model",
-  "ver.level-model.what": "On 18 big-river gauges the levels and flood chances now come from a newer model that reads the gauge's recent readings, the gauges upstream and the rain over the catchment. Run for a month beside the earlier forecast, its levels were about a third closer and it warned of slightly more floods in time. Fast tributaries keep the earlier forecast.",
+  "ver.level-model.what": "On 18 big-river gauges the levels and flood chances now come from a newer model that reads the gauge's recent readings, the gauges upstream and the rain over the catchment. Run for a month beside the earlier forecast, its levels were about a tenth closer and it warned of slightly more floods in time. Fast tributaries keep the earlier forecast.",
   "link": "How accurate has this been? See forecast accuracy",
 } as const;
 
@@ -206,7 +206,7 @@ const si: Record<ForecastKpiKey, string> = {
   "ver.recession-v2.name": "බසින ගංගා තමන්ගේම බැසීමේ රටාව අනුගමනය කරයි",
   "ver.recession-v2.what": "ගඟක් බසිමින් පවතින අතර වැඩි වැසි පුරෝකථනය කර නැති විට, පැය 3 සිට 24 දක්වා මට්ටම් දැන් එම මානය පෙර ඉහළ ජලයෙන් පසු බැස ගිය ආකාරය අනුගමනය කරයි; මට්ටම ඕනෑවට වඩා ඉහළින් තබා නොගනී.",
   "ver.level-model.name": "විශාල ගංගා: නව මට්ටම් ආකෘතියක්",
-  "ver.level-model.what": "විශාල ගංගාවල මානයන් 18 ක මට්ටම් සහ ගංවතුර අවස්ථා දැන් නව ආකෘතියකින් ලැබේ. එය මානයේ මෑත කියවීම්, ඉහළ මානයන් සහ ජල පෝෂක ප්‍රදේශයේ වැසි කියවයි. පෙර පුරෝකථනය සමඟ මාසයක් ධාවනය කළ විට, එහි මට්ටම් තුනෙන් එකක් පමණ වඩා සමීප වූ අතර ගංවතුරු ස්වල්පයක් වැඩියෙන් කලින් අනතුරු ඇඟවීය. වේගවත් අතු ගංගා පෙර පුරෝකථනයම තබා ගනී.",
+  "ver.level-model.what": "විශාල ගංගාවල මානයන් 18 ක මට්ටම් සහ ගංවතුර අවස්ථා දැන් නව ආකෘතියකින් ලැබේ. එය මානයේ මෑත කියවීම්, ඉහළ මානයන් සහ ජල පෝෂක ප්‍රදේශයේ වැසි කියවයි. පෙර පුරෝකථනය සමඟ මාසයක් ධාවනය කළ විට, එහි මට්ටම් දහයෙන් එකක් පමණ වඩා සමීප වූ අතර ගංවතුරු ස්වල්පයක් වැඩියෙන් කලින් අනතුරු ඇඟවීය. වේගවත් අතු ගංගා පෙර පුරෝකථනයම තබා ගනී.",
   "link": "මෙය කොතරම් නිවැරදිද? පුරෝකථන නිරවද්‍යතාව බලන්න",
 };
 
@@ -308,7 +308,7 @@ const ta: Record<ForecastKpiKey, string> = {
   "ver.recession-v2.name": "குறையும் ஆறுகள் தங்கள் சொந்த இறக்க முறையைப் பின்பற்றும்",
   "ver.recession-v2.what": "ஆறு குறைந்து கொண்டிருக்கும்போதும் குறைந்த மழை மட்டுமே முன்னறிவிக்கப்படும்போதும், 3 முதல் 24 மணி நேர மட்டங்கள் இப்போது அந்த அளவீடு முன்பு உயர் நீருக்குப் பின் இறங்கிய விதத்தைப் பின்பற்றுகின்றன; மட்டத்தை அளவுக்கு மீறி உயரமாக வைத்திருக்காது.",
   "ver.level-model.name": "பெரிய ஆறுகள்: புதிய மட்ட மாதிரி",
-  "ver.level-model.what": "பெரிய ஆறுகளின் 18 அளவீடுகளில் மட்டங்களும் வெள்ள வாய்ப்புகளும் இப்போது புதிய மாதிரியிலிருந்து வருகின்றன. அது அளவீட்டின் சமீபத்திய அளவுகள், மேலே உள்ள அளவீடுகள், நீர்ப்பிடிப்புப் பகுதியின் மழை ஆகியவற்றைப் படிக்கிறது. முந்தைய முன்னறிவிப்புடன் ஒரு மாதம் இயக்கியபோது, அதன் மட்டங்கள் சுமார் மூன்றில் ஒரு பங்கு நெருக்கமாக இருந்தன, மேலும் சற்று அதிகமான வெள்ளங்களுக்கு நேரத்தில் எச்சரித்தது. வேகமான கிளை ஆறுகள் முந்தைய முன்னறிவிப்பையே வைத்திருக்கின்றன.",
+  "ver.level-model.what": "பெரிய ஆறுகளின் 18 அளவீடுகளில் மட்டங்களும் வெள்ள வாய்ப்புகளும் இப்போது புதிய மாதிரியிலிருந்து வருகின்றன. அது அளவீட்டின் சமீபத்திய அளவுகள், மேலே உள்ள அளவீடுகள், நீர்ப்பிடிப்புப் பகுதியின் மழை ஆகியவற்றைப் படிக்கிறது. முந்தைய முன்னறிவிப்புடன் ஒரு மாதம் இயக்கியபோது, அதன் மட்டங்கள் சுமார் பத்தில் ஒரு பங்கு நெருக்கமாக இருந்தன, மேலும் சற்று அதிகமான வெள்ளங்களுக்கு நேரத்தில் எச்சரித்தது. வேகமான கிளை ஆறுகள் முந்தைய முன்னறிவிப்பையே வைத்திருக்கின்றன.",
   "link": "இது எவ்வளவு துல்லியமாக இருந்தது? முன்னறிவிப்புத் துல்லியத்தைப் பார்க்கவும்",
 };
 
