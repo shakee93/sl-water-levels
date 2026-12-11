@@ -510,7 +510,7 @@ await ok("R5 route: the default payload is byte for byte what it was (HEAD vs no
   const a = await getRoute(OLD_ROUTE, "");
   const b = await getRoute(NEW_ROUTE, "");
   assert.ok(a.runs.length >= 7, `runs: ${a.runs.length}, errors: ${JSON.stringify(a.errors).slice(0, 200)}`);
-  assert.equal(JSON.stringify(noEngine(b)), JSON.stringify(a));
+  assert.equal(JSON.stringify(noEngine(b)), JSON.stringify(noEngine(a))); // HEAD carries the engine fields too once the switch is committed
   assert.ok(b.runs.every((r: any) => !("inputs" in r) && !("ruleFields" in r)));
   assert.ok(b.runs.every((r: any) => r.engine === "live"), "no D1 in the test: every gauge on today's model");
 });
