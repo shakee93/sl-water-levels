@@ -20,16 +20,23 @@
 // used up and exits 0 with what is left; a transient D1 failure is a warning and exit 0 (the next run does the rest: everything is idempotent).
 // Idempotent: a run with a final trial row is never recomputed; a run logged as "no inputs" is looked at again (a later hourly run may have stored the
 // record) and written only when its outcome changed. A second run writes nothing.
+//
+// Peradeniya also gets the daily-cycle variant (lib/levelTrial/todVariant.mjs, lvl-lin-d4-tod-rx7 of the forecast lab, 13 Dec 2026) when the calm model file
+// lib/model/lvl-lin-d4-tod.json is passed: variants "lvl-lin-d4-tod" (ok) / "lvl-lin-d4-tod-deg" (degraded) and its OWN log rows (variant "lvl-lin-d4-tod",
+// flags "row:calm|storm|thin|calm_refused" + degraded codes). It reads 6 days of Peradeniya's readings in a separate query, so every lvl-lin-d4 row, read and
+// statement above is exactly what it was without it. Hidden like the rest: Peradeniya stays on today's forecast (lib/levelSwitch.ts KEEP_LIVE).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { D1HttpError, runStatements, selectRows, splitSql } from "../lib/d1Sql.mjs";
 import { HOUR, addDays, colomboDay, dayEnd, dayStart, daysBetween } from "../lib/forecastScoreboard.mjs";
 import { rebuild } from "../lib/levelTrial/rebuild.mjs";
+import { TOD_DEG_VARIANT, TOD_GAUGES, TOD_HIST_H, TOD_VARIANT, predictTod } from "../lib/levelTrial/todVariant.mjs";
 
 export const VARIANT = "lvl-lin-d4";
 export const DEG_VARIANT = "lvl-lin-d4-deg";
 export const OBS_BACK_H = 120; // history read per run (the rebuild needs 72 h + 6 older readings + the 36 h stuck-sensor look-back of lib/readingQc.mjs)
+export const TOD_OBS_BACK_H = TOD_HIST_H + 48; // the Peradeniya variant: 6 days + the same 48 h margin
 export const KEEP_INPUTS_DAYS = 400; // same limit as the hourly store job (TRIAL_RETENTION_MS); also applied to the warning rule's two tables, which nothing else prunes
 export const KEEP_LOG_DAYS = 120;
 export const DEFAULT_BUDGET_MS = 6 * 60_000;
@@ -56,7 +63,7 @@ export function pointStatements(station, t, variant, hz) {
 
 export function logStatement(e) {
   return `INSERT OR REPLACE INTO forecast_trial_log (variant, station, issued_at, verdict, reason, flags, detail, n_hist, gap_h, lag_h, weather_age_min, runner, ran_ms) VALUES ${row([
-    VARIANT, e.station, e.issued_at, e.verdict, e.reason, e.flags, e.detail == null ? null : String(e.detail).slice(0, 200), e.n_hist, e.gap_h, e.lag_h, e.weather_age_min, e.runner, e.ran_ms,
+    e.variant ?? VARIANT, e.station, e.issued_at, e.verdict, e.reason, e.flags, e.detail == null ? null : String(e.detail).slice(0, 200), e.n_hist, e.gap_h, e.lag_h, e.weather_age_min, e.runner, e.ran_ms,
   ])};`;
 }
 
@@ -82,16 +89,39 @@ export function judge(model, { station, issued_at, inp, rows, unitTable, runner,
   return { entry, statements, verdict: r.verdict };
 }
 
+/**
+ * Pure: the Peradeniya daily-cycle variant of one live run. Same skips as judge(); the rebuild hands over TOD_HIST_H hours of the gauge's own readings
+ * (rows must cover them); predictTod picks lvl-lin-d4 (storm row, thin cycle, calm model refused) or the calm model. Log row variant "lvl-lin-d4-tod".
+ */
+export function judgeTod(model, todModel, { station, issued_at, inp, rows, unitTable, runner, nowMs }) {
+  const base = { variant: TOD_VARIANT, station, issued_at, flags: null, detail: null, n_hist: null, gap_h: null, lag_h: null, weather_age_min: inp?.weather_age_min ?? null, runner, ran_ms: nowMs };
+  if (!inp) return { entry: { ...base, verdict: "skipped", reason: "no_inputs" }, statements: [], verdict: "skipped", row: null };
+  if (inp.skip) return { entry: { ...base, verdict: "skipped", reason: `inputs_skip:${inp.skip}` }, statements: [], verdict: "skipped", row: null };
+  if (!inp.blob) return { entry: { ...base, verdict: "skipped", reason: "no_inputs", detail: "inputs row without a record" }, statements: [], verdict: "skipped", row: null };
+  const r = rebuild(model, { gauge: station, t: issued_at, record: inp.blob, rows, unitTable, ownHistH: TOD_HIST_H });
+  const hist = { n_hist: r.nHist ?? null, gap_h: r.gapH ?? null, lag_h: r.lagH ?? null };
+  if (r.verdict === "skipped") return { entry: { ...base, ...hist, verdict: "skipped", reason: r.reason ?? null, detail: r.detail ?? null }, statements: [], verdict: "skipped", row: null };
+  const o = predictTod(model, todModel, r.inputs);
+  const flags = [`row:${o.row}`, ...(Array.isArray(o.degraded) ? o.degraded.map((d) => d.code) : [])].join(",");
+  const detail = o.row === "thin" ? `cycle slots ${o.slots}; ${o.detail ?? ""}` : o.row === "calm_refused" ? `calm model refused (${o.calmReason}); ${o.detail ?? ""}` : o.detail ?? null;
+  const entry = { ...base, ...hist, verdict: o.verdict, reason: o.reason ?? null, flags, detail };
+  const statements = [];
+  if (o.verdict === "ok") statements.push(...pointStatements(station, issued_at, TOD_VARIANT, o.hz));
+  else if (o.verdict === "degraded") statements.push(...pointStatements(station, issued_at, TOD_DEG_VARIANT, o.hz));
+  return { entry, statements, verdict: o.verdict, row: o.row };
+}
+
 // ---------------------------------------------------------------- the whole run
 /**
  * @param model      parsed lib/model/lvl-lin-d4.json
+ * @param todModel   optional: parsed lib/model/lvl-lin-d4-tod.json (the Peradeniya variant); absent = lvl-lin-d4 only, exactly as before
  * @param unitTable  UNIT_BY_STATION
  * @param io         { select(sql, params) -> rows[], exec(statements[], label) -> Promise }
  * @param days       Colombo days "YYYY-MM-DD", processed in the order given
  * @param opts       { budgetMs, now: () => ms, runner, ddl: string[] (statements run first), prune: bool, keepInputsDays, keepLogDays, log: fn }
  * @returns summary { runs, checked, written, byVerdict, skipReasons, left, stopped, days: [...], pruned, errors }
  */
-export async function run({ model, unitTable, io, days, opts = {} }) {
+export async function run({ model, todModel = null, unitTable, io, days, opts = {} }) {
   const now = opts.now ?? Date.now;
   const log = opts.log ?? (() => {});
   const budgetMs = opts.budgetMs ?? DEFAULT_BUDGET_MS;
@@ -100,6 +130,9 @@ export async function run({ model, unitTable, io, days, opts = {} }) {
   const over = () => now() - t0 >= budgetMs;
   const gauges = new Set(Object.keys(model.g));
   const sum = { runs: 0, alreadyDone: 0, changed: 0, written: { points: 0, log: 0 }, byVerdict: {}, skipReasons: {}, left: 0, stopped: null, days: [], pruned: null, errors: [] };
+  const todOn = !!todModel;
+  const todGauges = new Set(TOD_GAUGES.filter((g) => gauges.has(g) && todModel?.g?.[g]));
+  if (todOn) sum.tod = { runs: 0, alreadyDone: 0, written: { points: 0, log: 0 }, byVerdict: {}, byRow: {} };
   const bump = (m, k) => (m[k] = (m[k] ?? 0) + 1);
 
   if (opts.ddl?.length) await io.exec(opts.ddl, "level-trial ddl");
@@ -143,12 +176,32 @@ export async function run({ model, unitTable, io, days, opts = {} }) {
       if (!/no such table/i.test(String(e && e.message ? e.message : e))) throw e;
     }
     const logByKey = new Map(logged.map((r) => [`${r.station}|${r.issued_at}`, r]));
+    // the Peradeniya variant keeps its own log rows (a run already judged by lvl-lin-d4 still gets the variant)
+    let todLogByKey = new Map();
+    if (todOn && runs.some((r) => todGauges.has(r.station))) {
+      try {
+        const tl = await io.select("SELECT station, issued_at, verdict, reason FROM forecast_trial_log WHERE variant = ? AND issued_at >= ? AND issued_at < ?", [TOD_VARIANT, a, b]);
+        todLogByKey = new Map(tl.map((r) => [`${r.station}|${r.issued_at}`, r]));
+      } catch (e) {
+        if (e instanceof D1HttpError && e.transient) throw e;
+        if (!/no such table/i.test(String(e && e.message ? e.message : e))) throw e;
+      }
+    }
 
     const todo = [];
     for (const r of runs) {
       const ex = logByKey.get(`${r.station}|${r.issued_at}`);
-      if (ex && !retryable(ex)) { sum.alreadyDone++; continue; }
-      todo.push({ ...r, ex, inp: inByKey.get(`${r.station}|${r.issued_at}`) });
+      const d4Done = ex && !retryable(ex);
+      if (d4Done) sum.alreadyDone++;
+      let doTod = false, exTod;
+      if (todOn && todGauges.has(r.station)) {
+        sum.tod.runs++;
+        exTod = todLogByKey.get(`${r.station}|${r.issued_at}`);
+        if (exTod && !retryable(exTod)) sum.tod.alreadyDone++;
+        else doTod = true;
+      }
+      if (d4Done && !doTod) continue;
+      todo.push({ ...r, ex, exTod, doD4: !d4Done, doTod, inp: inByKey.get(`${r.station}|${r.issued_at}`) });
     }
     ds.todo = todo.length;
     if (!todo.length) continue;
@@ -157,7 +210,7 @@ export async function run({ model, unitTable, io, days, opts = {} }) {
     const need = new Set();
     let lo = Infinity, hi = -Infinity;
     for (const r of todo) {
-      if (!r.inp?.blob || r.inp.skip) continue;
+      if (!r.doD4 || !r.inp?.blob || r.inp.skip) continue;
       need.add(r.station);
       for (const p of model.g[r.station].ups) need.add(p.u);
       lo = Math.min(lo, r.issued_at - OBS_BACK_H * HOUR);
@@ -167,6 +220,20 @@ export async function run({ model, unitTable, io, days, opts = {} }) {
     for (const st of need) {
       if (over()) break;
       obs[st] = (await io.select("SELECT ts, level FROM observations WHERE station = ? AND ts BETWEEN ? AND ?", [st, lo, hi])).filter((x) => x && x.level != null);
+    }
+    // the Peradeniya variant: its own read (6 days of the gauge, the partners of both models), so the lvl-lin-d4 rows above are exactly what they were
+    const obsTod = {};
+    const todNeed = new Set();
+    let tlo = Infinity, thi = -Infinity;
+    for (const r of todo) {
+      if (!r.doTod || !r.inp?.blob || r.inp.skip) continue;
+      for (const s of todStations(model, todModel, r.station)) todNeed.add(s);
+      tlo = Math.min(tlo, r.issued_at - TOD_OBS_BACK_H * HOUR);
+      thi = Math.max(thi, r.issued_at);
+    }
+    for (const st of todNeed) {
+      if (over()) break;
+      obsTod[st] = (await io.select("SELECT ts, level FROM observations WHERE station = ? AND ts BETWEEN ? AND ?", [st, tlo, thi])).filter((x) => x && x.level != null);
     }
 
     let pending = [], pendingRuns = 0;
@@ -183,18 +250,40 @@ export async function run({ model, unitTable, io, days, opts = {} }) {
       if (over()) { sum.stopped = "budget"; break; }
       const r = todo[i];
       // a run whose readings were not all loaded (budget hit while reading) is left for the next run rather than judged on missing data
-      const needed = r.inp?.blob && !r.inp.skip ? [r.station, ...model.g[r.station].ups.map((p) => p.u)] : [];
+      const has = r.inp?.blob && !r.inp.skip;
+      const needed = r.doD4 && has ? [r.station, ...model.g[r.station].ups.map((p) => p.u)] : [];
       if (needed.some((s) => !obs[s])) { sum.stopped = "budget"; break; }
-      const rows = {};
-      for (const s of needed) rows[s] = obs[s];
-      const j = judge(model, { station: r.station, issued_at: r.issued_at, inp: r.inp, rows, unitTable, runner, nowMs: now() });
-      if (r.ex && r.ex.verdict === j.entry.verdict && r.ex.reason === (j.entry.reason ?? null)) continue; // a retried run with the same outcome: nothing new
-      if (r.ex) sum.changed++;
-      bump(sum.byVerdict, j.entry.verdict);
-      if (j.entry.verdict === "skipped" || j.entry.verdict === "refused") bump(sum.skipReasons, `${j.entry.verdict}:${j.entry.reason}`);
-      pending.push(...j.statements, logStatement(j.entry));
-      sum.written.points += j.statements.length;
-      sum.written.log++;
+      const neededTod = r.doTod && has ? todStations(model, todModel, r.station) : [];
+      if (neededTod.some((s) => !obsTod[s])) { sum.stopped = "budget"; break; }
+      let wrote = false;
+      if (r.doD4) {
+        const rows = {};
+        for (const s of needed) rows[s] = obs[s];
+        const j = judge(model, { station: r.station, issued_at: r.issued_at, inp: r.inp, rows, unitTable, runner, nowMs: now() });
+        if (!(r.ex && r.ex.verdict === j.entry.verdict && r.ex.reason === (j.entry.reason ?? null))) { // a retried run with the same outcome: nothing new
+          if (r.ex) sum.changed++;
+          bump(sum.byVerdict, j.entry.verdict);
+          if (j.entry.verdict === "skipped" || j.entry.verdict === "refused") bump(sum.skipReasons, `${j.entry.verdict}:${j.entry.reason}`);
+          pending.push(...j.statements, logStatement(j.entry));
+          sum.written.points += j.statements.length;
+          sum.written.log++;
+          wrote = true;
+        }
+      }
+      if (r.doTod) {
+        const rows = {};
+        for (const s of neededTod) rows[s] = obsTod[s];
+        const j = judgeTod(model, todModel, { station: r.station, issued_at: r.issued_at, inp: r.inp, rows, unitTable, runner, nowMs: now() });
+        if (!(r.exTod && r.exTod.verdict === j.entry.verdict && r.exTod.reason === (j.entry.reason ?? null))) {
+          bump(sum.tod.byVerdict, j.entry.verdict);
+          if (j.row) bump(sum.tod.byRow, j.row);
+          pending.push(...j.statements, logStatement(j.entry));
+          sum.tod.written.points += j.statements.length;
+          sum.tod.written.log++;
+          wrote = true;
+        }
+      }
+      if (!wrote) continue;
       ds.written++;
       if (++pendingRuns >= FLUSH_RUNS) await flush();
     }
@@ -228,6 +317,11 @@ export async function run({ model, unitTable, io, days, opts = {} }) {
   return sum;
 }
 
+/** the stations the Peradeniya variant reads: the gauge and the partners of both models */
+function todStations(model, todModel, station) {
+  return [...new Set([station, ...model.g[station].ups.map((p) => p.u), ...(todModel?.g?.[station]?.ups ?? []).map((p) => p.u)])];
+}
+
 // ---------------------------------------------------------------- CLI
 function parseArgs(argv) {
   const opt = (f) => (argv.includes(f) ? argv[argv.indexOf(f) + 1] : undefined);
@@ -244,6 +338,7 @@ function parseArgs(argv) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const model = JSON.parse(readFileSync(path.join(here, "../lib/model/lvl-lin-d4.json"), "utf8"));
+  const todModel = JSON.parse(readFileSync(path.join(here, "../lib/model/lvl-lin-d4-tod.json"), "utf8"));
   const { UNIT_BY_STATION } = await import("../lib/units.ts");
   const ddl = splitSql(readFileSync(path.join(here, "../d1/0025_level_trial_log.sql"), "utf8")).map((x) => x + ";");
   const shadowDdl = splitSql(readFileSync(path.join(here, "../d1/0016_forecast_shadow.sql"), "utf8")).map((x) => x + ";");
@@ -254,10 +349,11 @@ async function main() {
   console.log(`level trial: days ${args.days.join(", ")}, budget ${args.budgetMs / 60000} min${args.dry ? ", DRY RUN" : ""}`);
   try {
     const s = await run({
-      model, unitTable: UNIT_BY_STATION, io, days: args.days,
+      model, todModel, unitTable: UNIT_BY_STATION, io, days: args.days,
       opts: { budgetMs: args.budgetMs, runner: process.env.GITHUB_RUN_ID ? `gha:${process.env.GITHUB_RUN_ID}` : "local", ddl: args.dry ? [] : [...shadowDdl, ...ddl], prune: args.prune && !args.dry, log: (l) => console.log("SUMMARY " + l) },
     });
     console.log(`level trial: ${s.runs} live runs, ${s.alreadyDone} already done, ${s.written.log} judged now (${JSON.stringify(s.byVerdict)}), ${s.written.points} points, ${s.left} left${s.stopped ? ` (stopped: ${s.stopped})` : ""}`);
+    if (s.tod) console.log(`level trial, Peradeniya daily-cycle variant: ${s.tod.runs} runs, ${s.tod.alreadyDone} already done, ${s.tod.written.log} judged now (${JSON.stringify(s.tod.byVerdict)}, rows ${JSON.stringify(s.tod.byRow)}), ${s.tod.written.points} points`);
     if (s.stopped) console.log(`::warning::level trial stopped on its time budget with ${s.left} runs left; the next run does them`);
     for (const e of s.errors) console.log(`::warning::level trial: ${e}`);
   } catch (e) {

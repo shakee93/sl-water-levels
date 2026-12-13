@@ -8,11 +8,13 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync } from 
 import os from "node:os";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
-import { run, judge, q, VARIANT, DEG_VARIANT } from "./level-trial-run.mjs";
+import { run, judge, judgeTod, q, VARIANT, DEG_VARIANT } from "./level-trial-run.mjs";
+import { predictTod, TOD_VARIANT, TOD_DEG_VARIANT, TOD_HIST_H } from "../lib/levelTrial/todVariant.mjs";
+import { rebuild } from "../lib/levelTrial/rebuild.mjs";
 import { HOUR, colomboDay } from "../lib/forecastScoreboard.mjs";
 import { UNIT_BY_STATION } from "../lib/units.ts";
 import { encode } from "../lib/levelTrial/record.mjs";
-import { buildReport, coverageOf, mergeLogs, pairedRows, rainOfDay, replayRange, skillPct, summariseLog, BELOW_MIN_N } from "../lib/levelTrial/report.mjs";
+import { buildTodReport, buildReport, coverageOf, mergeLogs, pairedRows, rainOfDay, replayRange, skillPct, summariseLog, BELOW_MIN_N } from "../lib/levelTrial/report.mjs";
 
 let n = 0;
 const ok = async (name: string, fn: () => any) => {
@@ -25,6 +27,7 @@ const ok = async (name: string, fn: () => any) => {
   }
 };
 const model = JSON.parse(readFileSync(new URL("../lib/model/lvl-lin-d4.json", import.meta.url), "utf8"));
+const todModel = JSON.parse(readFileSync(new URL("../lib/model/lvl-lin-d4-tod.json", import.meta.url), "utf8"));
 const fx = JSON.parse(gunzipSync(readFileSync(new URL("./fixtures/lvl-lin-d4-cases.json.gz", import.meta.url))).toString("utf8"));
 const UT = UNIT_BY_STATION as Record<string, "m" | "ft">;
 
@@ -296,6 +299,101 @@ await ok("runner: SQL literals escape quotes and drop non-finite numbers; a deta
   const w = fakeD1({});
   await w.io.exec([`INSERT OR REPLACE INTO forecast_trial_log (variant, station, issued_at, verdict, reason, flags, detail, n_hist, gap_h, lag_h, weather_age_min, runner, ran_ms) VALUES ('v', 'S', 1, 'skipped', 'inputs_skip:x''y', NULL, '${"d".repeat(10)}', NULL, NULL, NULL, NULL, 'r', 1);`]);
   assert.equal([...w.d.log.values()][0].reason, "inputs_skip:x'y");
+});
+
+// ------------------------------------------------------------------------------------------------ the Peradeniya daily-cycle variant (lvl-lin-d4-tod)
+const pCases = fx.cases.filter((c) => c.gauge === "Peradeniya" && c.expect.verdict !== "refused");
+const pOk = pCases.find((c) => c.expect.verdict === "ok");
+const rowsOf = (c: any) => Object.fromEntries(Object.entries(c.rows).map(([k, a]: any) => [k, a.map(([dt, level]: any) => ({ ts: c.t + dt, level }))]));
+const goTod = (w: any, cases: any[], opts: any = {}) => run({ model, todModel, unitTable: UT, io: w.io, days: daysOf(cases), opts: { ...baseOpts, ...opts } });
+const d4Only = (w: any) => ({
+  log: [...w.d.log.values()].filter((r) => r.variant === VARIANT).sort((a, b) => a.issued_at - b.issued_at || a.station.localeCompare(b.station)),
+  points: [...w.d.points.entries()].filter(([, p]) => p.variant === VARIANT || p.variant === DEG_VARIANT).sort((a, b) => (a[0] < b[0] ? -1 : 1)),
+});
+
+await ok("tod variant: every lvl-lin-d4 row (all gauges, Peradeniya too) is identical with and without the variant; the variant writes Peradeniya rows only", async () => {
+  assert.ok(pOk, "a Peradeniya ok case in the d4 fixture");
+  const cases = [cOk, cDeg, cRef, ...pCases];
+  const w1 = world(cases), w2 = world(cases);
+  const s1 = await go(w1, cases), s2 = await goTod(w2, cases);
+  assert.deepEqual(d4Only(w2), d4Only(w1));
+  assert.deepEqual(s2.byVerdict, s1.byVerdict);
+  assert.equal(s2.written.points, s1.written.points);
+  assert.equal(s1.tod, undefined, "without the calm model no variant work at all");
+  const extraLog = [...w2.d.log.values()].filter((r) => r.variant !== VARIANT);
+  const extraPts = [...w2.d.points.values()].filter((p) => p.variant !== VARIANT && p.variant !== DEG_VARIANT);
+  assert.equal(extraLog.length, pCases.length);
+  assert.ok(extraLog.every((r) => r.variant === TOD_VARIANT && r.station === "Peradeniya" && /^row:(calm|storm|thin|calm_refused)/.test(r.flags)), JSON.stringify(extraLog.map((r) => r.flags)));
+  assert.ok(extraPts.length > 0 && extraPts.every((p) => (p.variant === TOD_VARIANT || p.variant === TOD_DEG_VARIANT) && p.station === "Peradeniya"));
+  assert.equal(s2.tod.written.log, pCases.length);
+  // the lvl-lin-d4 observations reads are the same queries (the variant reads in its own query)
+  const obsSel = (w: any) => w.d.selects.filter((x: string) => x.includes("FROM observations")).length;
+  assert.ok(obsSel(w2) > obsSel(w1));
+});
+
+await ok("tod variant: Peradeniya points = predictTod on the rebuild with 6 days of own readings; a run lvl-lin-d4 already judged still gets it; idempotent", async () => {
+  // one world per case: the fixture's scenarios (lag, glitches, ...) cut the same gauge's readings differently, so merged readings would not be the case's own
+  for (const c of pCases) {
+    const w = world([c]);
+    await go(w, [c]); // lvl-lin-d4 only, as before the variant existed
+    const before = d4Only(w);
+    const s = await goTod(w, [c]);
+    assert.equal(s.written.log, 0, "lvl-lin-d4 runs are not judged again");
+    assert.equal(s.tod.written.log, 1);
+    assert.deepEqual(d4Only(w), before);
+    const rows = rowsOf(c);
+    const r = rebuild(model, { gauge: c.gauge, t: c.t, record: c.record, rows, unitTable: UT, ownHistH: TOD_HIST_H });
+    const o = predictTod(model, todModel, r.inputs);
+    const L = w.d.log.get(`${TOD_VARIANT}|${c.gauge}|${c.t}`);
+    assert.equal(L.verdict, o.verdict);
+    assert.ok(L.flags.startsWith(`row:${o.row}`), L.flags + " vs " + o.row);
+    const v = o.verdict === "ok" ? TOD_VARIANT : TOD_DEG_VARIANT;
+    const pts = [...w.d.points.values()].filter((p) => p.issued_at === c.t && p.variant === v);
+    assert.equal(pts.length, o.hz ? o.hz.length : 0);
+    for (const [h, level] of o.hz ?? []) assert.equal(pts.find((p) => p.horizon_h === h).level, level);
+    const again = await goTod(w, [c]);
+    assert.equal(again.tod.written.log + again.written.log, 0);
+    assert.equal(again.tod.alreadyDone, 1);
+  }
+});
+
+await ok("tod variant: judgeTod on a storm row writes lvl-lin-d4's numbers; skips like judge()", async () => {
+  const base = { unitTable: UT, runner: "test", nowMs: NOW };
+  for (const c of pCases) {
+    const rows = rowsOf(c);
+    const inp = { blob: c.record, skip: null, weather_age_min: c.age };
+    const j = judgeTod(model, todModel, { station: c.gauge, issued_at: c.t, inp, rows, ...base });
+    const j4 = judge(model, { station: c.gauge, issued_at: c.t, inp, rows, ...base });
+    if (j.row === "storm" || j.row === "thin" || j.row === "calm_refused") {
+      assert.deepEqual(j.statements.map((x: string) => x.replace(/lvl-lin-d4-tod/g, "lvl-lin-d4")), j4.statements);
+    }
+  }
+  const sk = judgeTod(model, todModel, { station: "Peradeniya", issued_at: 1, inp: null, rows: {}, ...base });
+  assert.equal(sk.entry.verdict, "skipped");
+  assert.equal(sk.entry.variant, TOD_VARIANT);
+  assert.equal(sk.statements.length, 0);
+});
+
+await ok("tod report: vs live, vs lvl-lin-d4 on the same runs, and by issue hour (hand-computed)", () => {
+  const T0 = Date.parse("2026-12-14T01:30:00Z"); // 07:00 SLT
+  const line = (dt: number, d4: number, tod: number, live: number, y: number) => ({
+    station: "Peradeniya", day: "2026-12-14", issued_at: T0 + dt, method: "model", unit: "ft", current_level: 10,
+    horizons: [{ h: 1, level: live, y }], shadows: { [VARIANT]: [{ h: 1, level: d4 }], [TOD_VARIANT]: [{ h: 1, level: tod }] },
+  });
+  const lines = [line(0, 10.5, 10.9, 10.2, 11), line(HOUR, 10.2, 10.0, 10.4, 10)];
+  const r = buildTodReport({ lines });
+  // persistence MAE = (1 + 0) / 2 = 0.5; tod MAE = (0.1 + 0) / 2 = 0.05 -> 90; d4 MAE = (0.5 + 0.2) / 2 = 0.35 -> 30; live MAE = (0.8 + 0.4) / 2 = 0.6 -> -20
+  assert.equal(r.vsLive.h1.trialSkillPct, 90);
+  assert.equal(r.vsLive.h1.liveSkillPct, -20);
+  assert.equal(r.vsD4.h1.trialSkillPct, 90);
+  assert.equal(r.vsD4.h1.liveSkillPct, 30);
+  assert.equal(r.d4VsLive.h1.trialSkillPct, 30);
+  assert.equal(r.byIssueHour["06-12"].todVsD4.h1.n, 2);
+  assert.deepEqual(r.byIssueHour["18-24"].todVsD4, {});
+  // a run without lvl-lin-d4 is not in vsD4
+  const r2 = buildTodReport({ lines: [...lines, { ...line(2 * HOUR, 0, 10, 10, 10), shadows: { [TOD_VARIANT]: [{ h: 1, level: 10 }] } }] });
+  assert.equal(r2.vsD4.h1.n, 2);
+  assert.equal(r2.vsLive.h1.n, 3);
 });
 
 // ------------------------------------------------------------------------------------------------ the report

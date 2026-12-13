@@ -30,5 +30,5 @@ export type RebuildResult = {
 };
 export function rebuild(
   model: unknown,
-  a: { gauge: string; t: number; record: string | InputsRecord | null | undefined; rows: Record<string, { ts: number; level: number }[]>; unitTable: Record<string, "m" | "ft"> },
+  a: { gauge: string; t: number; record: string | InputsRecord | null | undefined; rows: Record<string, { ts: number; level: number }[]>; unitTable: Record<string, "m" | "ft">; ownHistH?: number },
 ): RebuildResult;
