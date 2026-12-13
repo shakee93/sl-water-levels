@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T18:51:17.249Z",
+  "updatedAt": "2026-12-13T07:47:18.362Z",
   "asOf": "2026-12-13",
   "rules": "Notes, proposals and flags only. No learned value changes an official step, a verdict, a push level or a live rule; proposals carry wired = false until the owner switches them.",
   "counts": {
-    "total": 614,
-    "feedback": 524,
-    "street": 68,
+    "total": 616,
+    "feedback": 525,
+    "street": 69,
     "flood3d": 22,
     "newTonight": 2,
     "trusted": 20,
@@ -50,7 +50,7 @@
     "chilaw": {
       "proposed": true,
       "wired": false,
-      "steps": 697,
+      "steps": 678,
       "stepDays": 20,
       "events": 2,
       "eventDays": 2,
@@ -59,95 +59,17 @@
     "colombo-east": {
       "proposed": true,
       "wired": false,
-      "steps": 699,
+      "steps": 680,
       "stepDays": 20,
       "events": 14,
       "eventDays": 12,
-      "metrics": {
-        "mm1h": {
-          "current": {
-            "possible": 30,
-            "likely": 50
-          },
-          "proposed": {
-            "possible": null,
-            "likely": null
-          },
-          "backtest": {
-            "atProposedPossible": null,
-            "atCurrentPossible": {
-              "events": 4,
-              "hits": 1,
-              "episodes": 3,
-              "unmatched": 2
-            },
-            "atProposedLikely": null,
-            "atCurrentLikely": {
-              "events": 4,
-              "hits": 0,
-              "episodes": 2,
-              "unmatched": 2
-            }
-          }
-        },
-        "mm3h": {
-          "current": {
-            "possible": 50,
-            "likely": 75
-          },
-          "proposed": {
-            "possible": null,
-            "likely": null
-          },
-          "backtest": {
-            "atProposedPossible": null,
-            "atCurrentPossible": {
-              "events": 4,
-              "hits": 1,
-              "episodes": 3,
-              "unmatched": 2
-            },
-            "atProposedLikely": null,
-            "atCurrentLikely": {
-              "events": 4,
-              "hits": 0,
-              "episodes": 1,
-              "unmatched": 1
-            }
-          }
-        },
-        "mm24h": {
-          "current": {
-            "possible": 50,
-            "likely": 75
-          },
-          "proposed": {
-            "possible": null,
-            "likely": null
-          },
-          "backtest": {
-            "atProposedPossible": null,
-            "atCurrentPossible": {
-              "events": 4,
-              "hits": 1,
-              "episodes": 4,
-              "unmatched": 3
-            },
-            "atProposedLikely": null,
-            "atCurrentLikely": {
-              "events": 4,
-              "hits": 0,
-              "episodes": 1,
-              "unmatched": 1
-            }
-          }
-        }
-      }
+      "metrics": {},
+      "pending": "no scorable events in the shadow-log window"
     },
     "ja-ela": {
       "proposed": true,
       "wired": false,
-      "steps": 697,
+      "steps": 678,
       "stepDays": 20,
       "events": 0,
       "eventDays": 0,
@@ -156,7 +78,7 @@
     "marawila": {
       "proposed": true,
       "wired": false,
-      "steps": 697,
+      "steps": 678,
       "stepDays": 20,
       "events": 0,
       "eventDays": 0,
@@ -165,7 +87,7 @@
     "negombo": {
       "proposed": true,
       "wired": false,
-      "steps": 697,
+      "steps": 678,
       "stepDays": 20,
       "events": 0,
       "eventDays": 0,
@@ -174,7 +96,7 @@
     "wennappuwa": {
       "proposed": true,
       "wired": false,
-      "steps": 697,
+      "steps": 678,
       "stepDays": 20,
       "events": 0,
       "eventDays": 0,
@@ -183,38 +105,38 @@
   },
   "forecast": {
     "window": {
-      "from": "2026-12-04",
-      "to": "2026-12-12",
-      "points": 15316
+      "from": "2026-12-05",
+      "to": "2026-12-13",
+      "points": 15402
     },
     "momentum": {
       "horizons": {
         "1": {
-          "n": 5112,
+          "n": 4822,
           "maeBase": 0.13,
-          "maeFit": 0.14,
+          "maeFit": 0.13,
           "gainPct": 0,
-          "maePooled": 0.14,
+          "maePooled": 0.13,
           "pooledGainPct": -2
         },
         "3": {
-          "n": 5063,
-          "maeBase": 0.32,
-          "maeFit": 0.32,
+          "n": 4769,
+          "maeBase": 0.31,
+          "maeFit": 0.31,
           "gainPct": 0,
-          "maePooled": 0.32,
+          "maePooled": 0.31,
           "pooledGainPct": -2
         },
         "6": {
-          "n": 4984,
+          "n": 4689,
           "maeBase": 0.55,
           "maeFit": 0.55,
           "gainPct": 0,
-          "maePooled": 0.56,
+          "maePooled": 0.55,
           "pooledGainPct": -1
         }
       },
-      "gaugesPassingOwnTest": 0,
+      "gaugesPassingOwnTest": 1,
       "useful": false,
       "wired": false
     },
