@@ -1,22 +1,42 @@
 {
  "day": "2026-12-12",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
-  "runs": 671,
-  "shownArchive": 1993,
+  "runs": 669,
+  "shownArchive": 1987,
   "shownRecomputed": 0,
-  "chancePModel": 1993,
+  "chancePModel": 1987,
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Holombuwa|alert": {
+    "12": 0.986,
+    "13": 1.986
+   },
+   "Kithulgala|alert": {
+    "5": 1.148,
+    "7": 1.03,
+    "8": 0.837
+   },
+   "Magura|alert": {
+    "5": 0.964,
+    "7": 1.033,
+    "15": 0.979,
+    "16": 0.986
+   },
+   "Peradeniya|alert": {
+    "5": 2.201,
+    "6": 1.045
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
+   "warn": 4,
    "wrong": 0,
    "unknown": 0,
    "gauges": [
@@ -68,21 +88,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     619,
+     0.35,
+     0
+    ],
+    "1in10": [
+     5,
+     0.6,
+     0
+    ],
+    "5+in10": [
+     4,
+     2.4,
+     4
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     648,
+     0.5,
+     18
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     648,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,15 +138,15 @@
   }
  },
  "nh": {
-  "hours": 1158,
+  "hours": 1143,
   "fast": 72,
   "fastRising": 56,
-  "rising": 295,
+  "rising": 289,
   "risingRight": 178,
-  "still": 873,
-  "stillRising": 117,
-  "archiveWords": 585,
-  "rebuiltWords": 573,
+  "still": 858,
+  "stillRising": 111,
+  "archiveWords": 583,
+  "rebuiltWords": 560,
   "catch": {
    "Siyambalanduwa": {
     "17": [
@@ -240,10 +288,6 @@
      0
     ],
     "1": [
-     2,
-     0
-    ],
-    "19": [
      1,
      0
     ],
@@ -2134,15 +2178,7 @@
    },
    "Yaka Wewa": {
     "0": [
-     14,
-     0
-    ],
-    "27": [
-     1,
-     0
-    ],
-    "80": [
-     1,
+     8,
      0
     ],
     "-3": [
@@ -2429,25 +2465,9 @@
     ]
    },
    "Maalayarkattu Bridge": {
-    "0": [
-     2,
-     0
-    ],
-    "7": [
-     1,
-     0
-    ],
-    "33": [
-     1,
-     0
-    ],
     "50": [
      0,
      1
-    ],
-    "60": [
-     1,
-     0
     ],
     "110": [
      0,
@@ -2465,7 +2485,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-12T20:11:43.119Z",
- "codeSha": "afacdff095a844802206113e6b67916f37d60b0d",
+ "generatedAt": "2026-12-13T20:12:11.616Z",
+ "codeSha": "01743298937143a17d1a0e3467a899a197bf8991",
  "versionsHash": "f1311796227ebfe5"
 }
