@@ -489,6 +489,16 @@ const gf = (o = {}) => ({ station: "Hanwella", river: "Kelani Ganga", tier: "ale
     const again = await run({ env: w.env, doFetch: w.doFetch, query, snap: rising(LATE + 600_000), now: LATE + 600_000 });
     assert.equal(again.posted, 0); assert.equal(w.calls.x.length, 1, "no repeat");
   }
+  // X_SUMMARIES_ONLY=on (owner decision 13 Dec 2026): the Major rise is NOT posted, the morning summary still is
+  {
+    const w = world({ X_POSTING: "live", X_MEDIA: "off", X_SUMMARIES_ONLY: "on", ...KEYS }); const query = makeDb();
+    await run({ env: w.env, doFetch: w.doFetch, query, snap: snap(calm(), { rain: null }, NOW - 7 * 3_600_000), now: NOW - 7 * 3_600_000 });
+    const r = await run({ env: w.env, doFetch: w.doFetch, query, snap: rising(LATE), now: LATE });
+    assert.equal(r.posted ?? 0, 0); assert.equal(w.calls.x.length, 0, "no alert post in summaries-only mode");
+    const w2 = world({ X_POSTING: "live", X_MEDIA: "off", X_SUMMARIES_ONLY: "on", ...KEYS }); const q2 = makeDb();
+    const m = await run({ env: w2.env, doFetch: w2.doFetch, query: q2, snap: sceneA(), now: NOW });
+    assert.equal(m.posted, 1); assert.ok(w2.calls.x[0].text.includes("Good morning") || w2.calls.x.length === 1, "the morning summary still goes out");
+  }
   // LIVE with links=alerts and replies=on: the Major rise has a link and a thread reply
   {
     const w = world({ X_POSTING: "live", X_LINKS: "alerts", X_REPLIES: "on", ...KEYS }); const query = makeDb();

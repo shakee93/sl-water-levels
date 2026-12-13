@@ -26,6 +26,8 @@ concurrency:
 
 jobs:
   post:
+    # X_SERIES_MODE=off stops the series (owner decision 13 Dec 2026: one morning summary a day only); X_POSTING=off stops everything
+    if: ${{ vars.X_SERIES_MODE != 'off' && vars.X_POSTING != 'off' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -13,7 +13,7 @@
 //
 // Env: SITE_URL, SLACK_WEBHOOK_URL, CLOUDFLARE_API_TOKEN (state), X_POSTING, X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN,
 //      X_ACCESS_SECRET, OPENAI_API_KEY (the writer, gpt-6-luna; templates without it), X_AI_POLISH=off (turns the writer off), X_AI_TEMPERATURE, X_LANGS=en,si,ta (default en), X_DAILY_MAX,
-//      X_EVENING=on.
+//      X_EVENING=on, X_SUMMARIES_ONLY=on (only the morning summary posts; evening too with X_EVENING=on).
 // What posts (owner decision 4 Nov 2026, DOCS.md "X account"): Alert+ rises, all-clears, new bulletins and the morning summary; ONE reservoir
 // digest a day (10:30 am to 3 pm Colombo) instead of per-reservoir start/stop posts; storm updates only at Alert+ and, with rain heads-ups,
 // capped at X_DAILY_MAX (default 4) a day. Hashtags (#lka, river, district/town) only on Alert+ rises and bulletins (lib/xCompose.ts).
@@ -360,9 +360,12 @@ export async function run(o = {}) {
   }
   const prev = (await loadValue("main", query)) ?? emptyState();
   const { events: evaluated, state } = evaluate(snap, prev, cfg);
-  const fresh = keepWorthPosting(evaluated);
+  // X_SUMMARIES_ONLY=on (owner decision 13 Dec 2026, to keep the X bill down): the morning summary is the only post (plus the evening one if
+  // X_EVENING=on). Every other event still updates the memory above, so nothing is posted late when the switch is turned off again.
+  const summariesOnly = (env.X_SUMMARIES_ONLY ?? "").trim().toLowerCase() === "on";
+  const fresh = keepWorthPosting(evaluated).filter((e) => !summariesOnly || e.type === "summary");
   // reservoirs: no per-reservoir start/stop posts any more, one digest a day (late morning)
-  const digest = reservoirDigest(snap, state, now, cfg);
+  const digest = summariesOnly ? null : reservoirDigest(snap, state, now, cfg);
   if (digest) fresh.push(digest);
 
   // ONE post per run. Updates held back earlier (a post went out < minGap ago) and this run's events are merged; they
@@ -374,6 +377,7 @@ export async function run(o = {}) {
   const held = [];
   const seen = new Set(fresh.map((e) => e.dedupe));
   for (const d of prev.deferred ?? []) {
+    if (summariesOnly && d.ev.type !== "summary") continue; // dropped quietly: only summaries post in this mode
     if (now - d.at > DEFER_MAX_AGE_MS) await noteAs("held-dropped", "warn")(`:warning: X account: dropped a held update that is now too old to send (${d.ev.type}).`);
     else if (!seen.has(d.ev.dedupe)) held.push(d.ev);
   }
