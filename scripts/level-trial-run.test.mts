@@ -11,6 +11,7 @@ import { gunzipSync } from "node:zlib";
 import { run, judge, judgeTod, q, VARIANT, DEG_VARIANT } from "./level-trial-run.mjs";
 import { predictTod, TOD_VARIANT, TOD_DEG_VARIANT, TOD_HIST_H } from "../lib/levelTrial/todVariant.mjs";
 import { rebuild } from "../lib/levelTrial/rebuild.mjs";
+import { recentProfile } from "../lib/levelTrial/predictTod.mjs";
 import { HOUR, colomboDay } from "../lib/forecastScoreboard.mjs";
 import { UNIT_BY_STATION } from "../lib/units.ts";
 import { encode } from "../lib/levelTrial/record.mjs";
@@ -357,21 +358,48 @@ await ok("tod variant: Peradeniya points = predictTod on the rebuild with 6 days
   }
 });
 
-await ok("tod variant: judgeTod on a storm row writes lvl-lin-d4's numbers; skips like judge()", async () => {
+await ok("tod variant: when the calm model cannot run, judgeTod writes lvl-lin-d4's numbers (row calm_refused); skips like judge()", async () => {
+  // the fixture's Peradeniya runs are all calm, so the fallback is forced with a calm model that lacks the gauge (storm rows: scripts/level-trial-tod.test.mts)
   const base = { unitTable: UT, runner: "test", nowMs: NOW };
+  const broken = { ...todModel, g: {} };
+  let hit = 0;
   for (const c of pCases) {
     const rows = rowsOf(c);
     const inp = { blob: c.record, skip: null, weather_age_min: c.age };
-    const j = judgeTod(model, todModel, { station: c.gauge, issued_at: c.t, inp, rows, ...base });
+    const j = judgeTod(model, broken, { station: c.gauge, issued_at: c.t, inp, rows, ...base });
     const j4 = judge(model, { station: c.gauge, issued_at: c.t, inp, rows, ...base });
-    if (j.row === "storm" || j.row === "thin" || j.row === "calm_refused") {
-      assert.deepEqual(j.statements.map((x: string) => x.replace(/lvl-lin-d4-tod/g, "lvl-lin-d4")), j4.statements);
-    }
+    if (j.verdict === "refused") continue;
+    assert.equal(j.row, "calm_refused", c.id);
+    assert.ok(j.statements.length > 0);
+    assert.deepEqual(j.statements.map((x: string) => x.replace(/lvl-lin-d4-tod/g, "lvl-lin-d4")), j4.statements);
+    hit++;
   }
+  assert.ok(hit >= 5, "fallback runs " + hit);
   const sk = judgeTod(model, todModel, { station: "Peradeniya", issued_at: 1, inp: null, rows: {}, ...base });
   assert.equal(sk.entry.verdict, "skipped");
   assert.equal(sk.entry.variant, TOD_VARIANT);
   assert.equal(sk.statements.length, 0);
+});
+
+await ok("tod variant: rebuild hands over 6 days of own readings with ownHistH (6 changes per hour slot); without it the inputs are exactly as before", () => {
+  const c = pOk;
+  const rows = rowsOf(c);
+  const own = rows.Peradeniya.slice().sort((a, b) => a.ts - b.ts);
+  const ext = [];
+  for (let k = 120; k >= 1; k--) ext.push({ ts: own[0].ts - k * HOUR, level: own[0].level + 0.01 * (k % 24) });
+  const rowsExt = { ...rows, Peradeniya: [...ext, ...own] };
+  const a = rebuild(model, { gauge: c.gauge, t: c.t, record: c.record, rows, unitTable: UT });
+  const b = rebuild(model, { gauge: c.gauge, t: c.t, record: c.record, rows: rowsExt, unitTable: UT });
+  assert.deepEqual(b.inputs, a.inputs, "default: 72 h + 6 older readings, more history changes nothing");
+  assert.deepEqual(b.result, a.result);
+  const d = rebuild(model, { gauge: c.gauge, t: c.t, record: c.record, rows: rowsExt, unitTable: UT, ownHistH: TOD_HIST_H });
+  assert.ok(d.inputs.own.ts[0] <= c.t - TOD_HIST_H * HOUR, "own series starts at or before t - 6 d");
+  assert.deepEqual(d.inputs.partners, a.inputs.partners, "partners unchanged");
+  assert.deepEqual(d.inputs.rain, a.inputs.rain);
+  const rp = recentProfile(d.inputs.own, c.t, model.g.Peradeniya.k);
+  assert.equal(rp.slots, 24);
+  assert.ok(rp.counts.every((x: number) => x >= 5), JSON.stringify(rp.counts)); // 6 per slot, less where the fixture's own readings are not 40-80 min apart
+  assert.ok(rp.counts.filter((x: number) => x === 6).length >= 18, JSON.stringify(rp.counts));
 });
 
 await ok("tod report: vs live, vs lvl-lin-d4 on the same runs, and by issue hour (hand-computed)", () => {
