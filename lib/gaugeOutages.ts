@@ -1,6 +1,5 @@
 // Known gaps in a gauge's readings, hand-curated, explained on the gauge page so a visitor reading the chart knows a straight line
-// across the gap is not data. Shown from the gap's start until `showUntil` (about a week after it ended, the span of the longer chart
-// ranges); while the gauge is still silent the note says so. Add an entry when a gap is worth explaining; old entries just stop showing.
+// across the gap is not data. Shown from the gap's start until `showUntil` (about a day after it ended: older, it reads as news about whatever the river is doing now); while the gauge is still silent the note says so. Add an entry when a gap is worth explaining; old entries just stop showing.
 
 export type GaugeOutage = {
   station: string;
