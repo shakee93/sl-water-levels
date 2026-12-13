@@ -24,7 +24,7 @@ export const GAUGE_OUTAGES: GaugeOutage[] = [
     station: "Manampitiya",
     from: Date.UTC(2026, 11, 9, 12, 39),
     to: Date.UTC(2026, 11, 10, 11, 40),
-    showUntil: Date.UTC(2026, 11, 10, 11, 40) + 7 * DAY,
+    showUntil: Date.UTC(2026, 11, 10, 11, 40) + 1 * DAY, // a week was too long: on 13 Dec a new flood was under way and the old gap note read as news
     en: "No readings came from this gauge between 6:09 pm on 9 December and 5:10 pm on 10 December. The river was still rising when it stopped (18.7 ft) and was falling when it came back (16.8 ft), so the flood's highest point is not in the record and may have been higher.",
     si: "දෙසැම්බර් 9 සවස 6:09 සිට දෙසැම්බර් 10 සවස 5:10 දක්වා මෙම මිනුම් ස්ථානයෙන් කියවීම් නොලැබුණි. නැවතුණු විට ගඟ තවමත් ඉහළ යමින් තිබූ අතර (අඩි 18.7) නැවත ආරම්භ වූ විට පහළ බසිමින් තිබුණි (අඩි 16.8). එබැවින් ගංවතුරේ ඉහළම මට්ටම වාර්තාවේ නැති අතර එය මීට වඩා ඉහළ වන්නට ඇත. (කෙටුම්පත් පරිවර්තනය)",
     ta: "டிசம்பர் 9 மாலை 6:09 முதல் டிசம்பர் 10 மாலை 5:10 வரை இந்த அளவீட்டு நிலையத்திலிருந்து அளவீடுகள் வரவில்லை. நின்றபோது ஆறு இன்னும் உயர்ந்துகொண்டிருந்தது (18.7 அடி), மீண்டும் வந்தபோது இறங்கிக்கொண்டிருந்தது (16.8 அடி). எனவே வெள்ளத்தின் உச்ச மட்டம் பதிவில் இல்லை, அது இதைவிட அதிகமாக இருந்திருக்கலாம். (வரைவு மொழிபெயர்ப்பு)",
