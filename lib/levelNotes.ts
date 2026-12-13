@@ -28,6 +28,8 @@ export const RISE_RECENT_FRAC = 0.2;
 
 /** "Clearly falling": down at least this much (metres, 0.1 m ~ 0.33 ft) from the 24 h peak ... */
 export const FALL_MIN_M = 0.1;
+/** A gap in the readings longer than this (from just before the peak to now) means the crest may be missing: no "since the peak" note. */
+export const FALL_MAX_GAP_H = 3;
 /** ... and the last 2 h are falling: no reading in them above the one before, and the newest this much (metres, ~0.1 ft) under the reading 2 h earlier. */
 export const FALL_LAST2H_M = 0.03;
 /** Readings closer than this to each other count as the same level (gauge jitter, metres). */
@@ -72,6 +74,10 @@ export function fallSummary(series: readonly Pt[] | null | undefined, mpu: numbe
   const day = p.filter((x) => x.ts >= last.ts - 24 * HOUR);
   let peak = day[0];
   for (const x of day) if (x.v > peak.v) peak = x; // the first of equal peaks
+  // A peak is only a peak if readings were seen rising to it and none are missing after it (11 Dec 2026, Manampitiya: back after a 23 h gap,
+  // the first reading in the window was called "the peak at 6:10 pm" when the real crest fell inside the gap). Else no note.
+  if (peak === day[0]) return null; // highest at the window's first reading: the rise to it was not seen
+  for (let i = Math.max(1, p.indexOf(peak)); i < p.length; i++) if (p[i].ts - p[i - 1].ts > FALL_MAX_GAP_H * HOUR) return null;
   const dropM = (peak.v - last.v) * mpu;
   if (dropM < FALL_MIN_M || last.ts - peak.ts < HOUR) return null;
   // the last 2 h: never going back up, and lower than 2 h ago

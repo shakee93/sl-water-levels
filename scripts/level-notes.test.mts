@@ -41,6 +41,21 @@ assert.equal(fallSummary(hourly([21, 22, 22.2, 22.15, 22.1]), FT), null);
 assert.equal(fallSummary(hourly([20, 22.2, 21, 20.4, 20.6]), FT), null);
 // flat for the last 2 h after dropping: not falling now
 assert.equal(fallSummary(hourly([20, 22.2, 21, 20.4, 20.4, 20.4]), FT), null);
+// Manampitiya 11 Dec 2026: 23 h gap at the crest; back on the falling limb. The first reading after the gap is not "the peak"
+{
+  const before = [18.0, 18.3, 18.7].map((v, i) => ({ ts: T0 + i * H, water_level: v }));
+  const after = [16.8, 16.5, 16.1, 15.9, 15.6, 15.2, 14.9].map((v, i) => ({ ts: T0 + (2 + 23 + i) * H, water_level: v }));
+  assert.equal(fallSummary([...before, ...after], FT), null, "gap before the highest reading: no peak claimed");
+  // highest reading is the window's first (older readings out of the 24 h window): no peak claimed either
+  const long = hourly([22, 21.8, 21.5, ...Array.from({ length: 26 }, (_, i) => 21 - i * 0.1)]);
+  assert.equal(fallSummary(long, FT), null, "highest at the window edge");
+  // a real peak, then a 4 h hole after it: the drop may be wrong, no note
+  const holed = [...hourly([18, 20, 22, 22.2, 21.9]), ...[21.0, 20.6, 20.2].map((v, i) => ({ ts: T0 + (9 + i) * H, water_level: v }))];
+  assert.equal(fallSummary(holed, FT), null, "gap after the peak");
+  // a 2 h hole is fine
+  const small = [...hourly([18, 20, 22, 22.2, 21.9]), ...[21.2, 20.7].map((v, i) => ({ ts: T0 + (6 + i) * H, water_level: v }))];
+  assert.ok(fallSummary(small, FT), "a short gap still gets the note");
+}
 // peak is the newest reading: nothing to report
 assert.equal(fallSummary(hourly([18, 19, 20, 21]), FT), null);
 
