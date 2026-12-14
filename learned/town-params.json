@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T18:51:15.534Z",
+  "updatedAt": "2026-12-14T08:20:45.914Z",
   "asOf": "2026-12-14",
   "minimums": {
     "answers": 3,
@@ -13,10 +13,10 @@
     "momentumGainPct": 5
   },
   "totals": {
-    "answers": 502,
-    "people": 497,
+    "answers": 506,
+    "people": 501,
     "streetReports": 43,
-    "days": 49
+    "days": 50
   },
   "stations": {
     "Badalgama": {
@@ -113,9 +113,9 @@
     },
     "Nagalagam Street": {
       "answers": {
-        "n": 76,
-        "days": 33,
-        "yes": 28,
+        "n": 77,
+        "days": 34,
+        "yes": 29,
         "worse": 37,
         "better": 4,
         "unsure": 7
@@ -136,13 +136,13 @@
         "meanErrFt": 0.18
       },
       "falling": {
-        "n": 32,
-        "days": 21,
-        "yes": 13,
+        "n": 33,
+        "days": 22,
+        "yes": 14,
         "worse": 18,
         "better": 1,
-        "errN": 2,
-        "meanErrFt": -0.15
+        "errN": 3,
+        "meanErrFt": 0.33
       },
       "streetLevel": {
         "ft": 3,
@@ -200,14 +200,6 @@
         "yes": 3,
         "worse": 1,
         "better": 0
-      },
-      "streetLevel": {
-        "ft": 9.2,
-        "n": 3,
-        "days": 3,
-        "defaultFt": 14.4,
-        "clamped": false,
-        "dryBelowN": 0
       }
     },
     "Peradeniya": {
@@ -246,9 +238,9 @@
     },
     "Moragaswewa": {
       "answers": {
-        "n": 43,
-        "days": 10,
-        "yes": 25,
+        "n": 45,
+        "days": 11,
+        "yes": 27,
         "worse": 3,
         "better": 6,
         "unsure": 9
@@ -269,13 +261,13 @@
         "meanErrFt": 0.27
       },
       "falling": {
-        "n": 9,
-        "days": 3,
-        "yes": 7,
+        "n": 10,
+        "days": 4,
+        "yes": 8,
         "worse": 1,
         "better": 1,
-        "errN": 7,
-        "meanErrFt": -0.14
+        "errN": 8,
+        "meanErrFt": -0.11
       },
       "streetLevel": {
         "ft": 18.4,
@@ -596,9 +588,9 @@
     },
     "Manampitiya": {
       "answers": {
-        "n": 46,
-        "days": 11,
-        "yes": 35,
+        "n": 47,
+        "days": 12,
+        "yes": 36,
         "worse": 3,
         "better": 2,
         "unsure": 6
@@ -615,16 +607,16 @@
         "yes": 20,
         "worse": 2,
         "better": 1,
-        "errN": 22,
+        "errN": 18,
         "meanErrFt": 0.07
       },
       "falling": {
-        "n": 8,
-        "days": 7,
-        "yes": 7,
+        "n": 9,
+        "days": 8,
+        "yes": 8,
         "worse": 0,
         "better": 1,
-        "errN": 5,
+        "errN": 6,
         "meanErrFt": 0.08
       },
       "streetLevel": {
@@ -775,9 +767,7 @@
         "days": 1,
         "yes": 1,
         "worse": 0,
-        "better": 0,
-        "errN": 1,
-        "meanErrFt": 0.59
+        "better": 0
       }
     },
     "Punani Anicut": {
@@ -1080,6 +1070,14 @@
     },
     {
       "kind": "streetLevel",
+      "station": "Dunamale",
+      "n": 2,
+      "days": 2,
+      "needN": 3,
+      "needDays": 2
+    },
+    {
+      "kind": "streetLevel",
       "station": "Thanthirimale",
       "n": 2,
       "days": 1,
@@ -1145,37 +1143,37 @@
   ],
   "forecast": {
     "window": {
-      "from": "2026-12-05",
-      "to": "2026-12-13",
-      "points": 15403
+      "from": "2026-12-06",
+      "to": "2026-12-14",
+      "points": 15473
     },
     "horizons": {
       "1": {
-        "n": 5135,
-        "maeBase": 0.13,
-        "maeFit": 0.13,
+        "n": 4855,
+        "maeBase": 0.12,
+        "maeFit": 0.12,
         "gainPct": 0,
-        "maePooled": 0.13,
-        "pooledGainPct": -2
+        "maePooled": 0.12,
+        "pooledGainPct": 0
       },
       "3": {
-        "n": 5084,
-        "maeBase": 0.31,
-        "maeFit": 0.31,
+        "n": 4801,
+        "maeBase": 0.28,
+        "maeFit": 0.28,
         "gainPct": 0,
-        "maePooled": 0.31,
+        "maePooled": 0.28,
         "pooledGainPct": -2
       },
       "6": {
-        "n": 5003,
-        "maeBase": 0.55,
-        "maeFit": 0.55,
+        "n": 4712,
+        "maeBase": 0.49,
+        "maeFit": 0.49,
         "gainPct": 0,
-        "maePooled": 0.55,
-        "pooledGainPct": -1
+        "maePooled": 0.5,
+        "pooledGainPct": -2
       }
     },
-    "gaugesPassingOwnTest": 1,
+    "gaugesPassingOwnTest": 0,
     "useful": false,
     "wired": false
   }
