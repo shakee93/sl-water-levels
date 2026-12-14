@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generatedAt": "2026-12-13T20:12:11.616Z",
+ "generatedAt": "2026-12-14T20:12:05.582Z",
  "kpiSpec": 1,
- "nowUsed": "2026-12-13T20:12:11.616Z",
+ "nowUsed": "2026-12-14T20:12:05.582Z",
  "codeSha": "01743298937143a17d1a0e3467a899a197bf8991",
  "versionsHash": "f1311796227ebfe5",
  "daysRequested": 30,
@@ -11,7 +11,6 @@
   "2026-11-22"
  ],
  "outcomesFinal": {
-  "2026-11-14": true,
   "2026-11-15": true,
   "2026-11-16": true,
   "2026-11-17": true,
@@ -39,19 +38,20 @@
   "2026-12-10": true,
   "2026-12-11": true,
   "2026-12-12": true,
-  "2026-12-13": false
+  "2026-12-13": true,
+  "2026-12-14": false
  },
- "asOf": "2026-12-13",
+ "asOf": "2026-12-14",
  "window": {
-  "from": "2026-11-14",
-  "to": "2026-12-13",
+  "from": "2026-11-15",
+  "to": "2026-12-14",
   "days": 29,
   "requested": 30,
   "daysWithReadings": 29
  },
  "feedbackSource": "d1",
- "runs": 38068,
- "events": 44,
+ "runs": 38029,
+ "events": 46,
  "summary": {
   "met": 1,
   "assessable": 10,
@@ -62,32 +62,32 @@
   {
    "id": 1,
    "key": "warned",
-   "value": 38.6,
+   "value": 37,
    "unit": "%",
    "target": 80,
    "met": false,
-   "n": 44,
+   "n": 46,
    "parts": [
     {
      "key": "caught",
-     "value": 38.6,
+     "value": 37,
      "target": 80,
-     "n": 44,
+     "n": 46,
      "met": false
     }
    ],
    "detail": {
-    "events": 44,
+    "events": 46,
     "caught": 17,
-    "medianLeadH": 3.4,
+    "medianLeadH": 3,
     "medianLeadWhenCaughtH": 6.9,
     "byStep": {
      "alert": {
-      "n": 34,
+      "n": 35,
       "caught": 14
      },
      "minor": {
-      "n": 8,
+      "n": 9,
       "caught": 3
      },
      "major": {
@@ -101,22 +101,6 @@
      "fastH": 2
     },
     "list": [
-     {
-      "station": "Dunamale",
-      "step": "alert",
-      "at": "2026-11-24T15:33:14.000Z",
-      "leadH": 4.9,
-      "needH": 6,
-      "caught": false
-     },
-     {
-      "station": "Peradeniya",
-      "step": "alert",
-      "at": "2026-11-25T14:34:28.000Z",
-      "leadH": 0,
-      "needH": 2,
-      "caught": false
-     },
      {
       "station": "Dunamale",
       "step": "alert",
@@ -420,6 +404,22 @@
       "leadH": 3.9,
       "needH": 12,
       "caught": false
+     },
+     {
+      "station": "Urawa",
+      "step": "alert",
+      "at": "2026-12-14T14:47:01.000Z",
+      "leadH": 0,
+      "needH": 2,
+      "caught": false
+     },
+     {
+      "station": "Urawa",
+      "step": "minor",
+      "at": "2026-12-14T14:47:01.000Z",
+      "leadH": 0,
+      "needH": 2,
+      "caught": false
      }
     ]
    },
@@ -428,38 +428,38 @@
   {
    "id": 2,
    "key": "falseAlarms",
-   "value": 85.7,
+   "value": 85.9,
    "unit": "%",
    "target": 60,
    "met": false,
-   "n": 149,
+   "n": 152,
    "parts": [
     {
      "key": "possible",
-     "value": 85.7,
+     "value": 85.9,
      "target": 60,
-     "n": 98,
+     "n": 99,
      "met": false
     },
     {
      "key": "likely",
-     "value": 52.9,
+     "value": 54.7,
      "target": 25,
-     "n": 51,
+     "n": 53,
      "met": false
     }
    ],
    "detail": {
-    "falseAlarms": 111,
+    "falseAlarms": 114,
     "gaugeDays": 835,
-    "falseAlarmsPerGaugeDay": 0.13,
+    "falseAlarmsPerGaugeDay": 0.14,
     "possible": {
-     "n": 98,
-     "didNot": 84
+     "n": 99,
+     "didNot": 85
     },
     "likely": {
-     "n": 51,
-     "didNot": 27
+     "n": 53,
+     "didNot": 29
     }
    },
    "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
@@ -471,46 +471,46 @@
    "unit": "%",
    "target": 10,
    "met": false,
-   "n": 42254,
+   "n": 42335,
    "parts": [
     {
      "key": "0-10",
-     "value": 1,
+     "value": 1.1,
      "shown": 0.1,
      "target": 10,
-     "n": 40527,
+     "n": 40573,
      "met": true
     },
     {
      "key": "10-20",
-     "value": 12.1,
+     "value": 12,
      "shown": 11.6,
      "target": 10,
-     "n": 746,
+     "n": 753,
      "met": true
     },
     {
      "key": "20-30",
-     "value": 23.5,
+     "value": 22.9,
      "shown": 22.3,
      "target": 10,
-     "n": 324,
+     "n": 332,
      "met": true
     },
     {
      "key": "30-50",
-     "value": 31.7,
+     "value": 30.6,
      "shown": 33.6,
      "target": 10,
-     "n": 458,
+     "n": 474,
      "met": true
     },
     {
      "key": "50-70",
-     "value": 34.5,
+     "value": 33.6,
      "shown": 56.4,
      "target": 10,
-     "n": 139,
+     "n": 143,
      "met": false
     },
     {
@@ -535,41 +535,41 @@
      {
       "from": 0,
       "to": 0.1,
-      "n": 40527,
+      "n": 40573,
       "shownPct": 0.1,
-      "observedPct": 1,
+      "observedPct": 1.1,
       "met": true
      },
      {
       "from": 0.1,
       "to": 0.2,
-      "n": 746,
+      "n": 753,
       "shownPct": 11.6,
-      "observedPct": 12.1,
+      "observedPct": 12,
       "met": true
      },
      {
       "from": 0.2,
       "to": 0.3,
-      "n": 324,
+      "n": 332,
       "shownPct": 22.3,
-      "observedPct": 23.5,
+      "observedPct": 22.9,
       "met": true
      },
      {
       "from": 0.3,
       "to": 0.5,
-      "n": 458,
+      "n": 474,
       "shownPct": 33.6,
-      "observedPct": 31.7,
+      "observedPct": 30.6,
       "met": true
      },
      {
       "from": 0.5,
       "to": 0.7,
-      "n": 139,
+      "n": 143,
       "shownPct": 56.4,
-      "observedPct": 34.5,
+      "observedPct": 33.6,
       "met": false
      },
      {
@@ -597,80 +597,80 @@
   {
    "id": 4,
    "key": "skill",
-   "value": 18.4,
+   "value": 18.3,
    "unit": "%",
    "target": 30,
    "met": false,
-   "n": 73775,
+   "n": 73829,
    "parts": [
     {
      "key": "h1",
-     "value": 23.9,
+     "value": 23.7,
      "target": 30,
-     "n": 17425,
+     "n": 17429,
      "met": false
     },
     {
      "key": "h3",
-     "value": 22,
+     "value": 21.9,
      "target": 30,
-     "n": 17328,
+     "n": 17332,
      "met": false
     },
     {
      "key": "h6",
-     "value": 18.4,
+     "value": 18.3,
      "target": 30,
-     "n": 17187,
+     "n": 17197,
      "met": false
     },
     {
      "key": "h12",
      "value": 11.3,
      "target": 20,
-     "n": 11011,
+     "n": 11028,
      "met": false
     },
     {
      "key": "h24",
-     "value": 5.1,
+     "value": 4.1,
      "target": 10,
-     "n": 10824,
+     "n": 10843,
      "met": false
     },
     {
      "key": "worstPhase",
      "value": 5,
      "target": 0,
-     "n": 70851,
+     "n": 70904,
      "met": true
     }
    ],
    "detail": {
     "phases": {
      "rising": {
-      "n": 10053,
-      "skill": 15.5,
+      "n": 10392,
+      "skill": 15.6,
       "horizons": 5
      },
      "slow rise": {
-      "n": 8557,
-      "skill": 10.6,
+      "n": 8799,
+      "skill": 10.7,
       "horizons": 5
      },
      "calm": {
-      "n": 16669,
+      "n": 16581,
       "skill": 5,
       "horizons": 5
      },
      "slow fall": {
-      "n": 21804,
-      "skill": 13.4,
+      "n": 21351,
+      "skill": 13.1,
       "horizons": 5
      },
      "falling": {
-      "n": 13768,
-      "skill": 24.1,
+      "n": 13781,
+      "skill": 23.2,
       "horizons": 5
      }
     }
@@ -680,45 +680,45 @@
   {
    "id": 5,
    "key": "bias",
-   "value": -0.14,
+   "value": -0.15,
    "unit": "ft",
    "target": 0.25,
    "met": false,
-   "n": 11011,
+   "n": 11028,
    "parts": [
     {
      "key": "rising",
      "value": 0.27,
      "target": 0.25,
-     "n": 1519,
+     "n": 1584,
      "met": false
     },
     {
      "key": "slow rise",
      "value": -0.19,
      "target": 0.25,
-     "n": 1312,
+     "n": 1352,
      "met": true
     },
     {
      "key": "calm",
-     "value": -0.13,
+     "value": -0.15,
      "target": 0.25,
-     "n": 2389,
+     "n": 2378,
      "met": true
     },
     {
      "key": "slow fall",
-     "value": -0.07,
+     "value": -0.1,
      "target": 0.25,
-     "n": 3297,
+     "n": 3210,
      "met": true
     },
     {
      "key": "falling",
      "value": -0.63,
      "target": 0.25,
-     "n": 2055,
+     "n": 2063,
      "met": false
     }
    ],
@@ -728,45 +728,45 @@
   {
    "id": 6,
    "key": "coverage",
-   "value": 75.2,
+   "value": 74.9,
    "unit": "%",
    "target": "75-85",
    "met": false,
-   "n": 73775,
+   "n": 73829,
    "parts": [
     {
      "key": "h1",
-     "value": 75.7,
+     "value": 75.2,
      "target": "75-85",
-     "n": 17425,
+     "n": 17429,
      "met": true
     },
     {
      "key": "h3",
-     "value": 78.5,
+     "value": 78.2,
      "target": "75-85",
-     "n": 17328,
+     "n": 17332,
      "met": true
     },
     {
      "key": "h6",
-     "value": 76.8,
+     "value": 76.5,
      "target": "75-85",
-     "n": 17187,
+     "n": 17197,
      "met": true
     },
     {
      "key": "h12",
-     "value": 71.9,
+     "value": 71.6,
      "target": "75-85",
-     "n": 11011,
+     "n": 11028,
      "met": false
     },
     {
      "key": "h24",
      "value": 70.1,
      "target": "75-85",
-     "n": 10824,
+     "n": 10843,
      "met": false
     }
    ],
@@ -776,17 +776,17 @@
   {
    "id": 7,
    "key": "fastRises",
-   "value": 77.7,
+   "value": 77.9,
    "unit": "%",
    "target": 95,
    "met": false,
-   "n": 1739,
+   "n": 1821,
    "parts": [
     {
      "key": "called",
-     "value": 77.7,
+     "value": 77.9,
      "target": 95,
-     "n": 1739,
+     "n": 1821,
      "met": false
     }
    ],
@@ -796,17 +796,17 @@
   {
    "id": 8,
    "key": "risingRight",
-   "value": 59.7,
+   "value": 60.2,
    "unit": "%",
    "target": 75,
    "met": false,
-   "n": 7736,
+   "n": 7948,
    "parts": [
     {
      "key": "right",
-     "value": 59.7,
+     "value": 60.2,
      "target": 75,
-     "n": 7736,
+     "n": 7948,
      "met": false
     }
    ],
@@ -839,37 +839,37 @@
     },
     {
      "key": "flaggedShare",
-     "value": 1.8,
+     "value": 1.7,
      "target": null,
-     "n": 38068,
+     "n": 38029,
      "met": null
     }
    ],
    "detail": {
-    "runs": 38068,
-    "flaggedRuns": 668
+    "runs": 38029,
+    "flaggedRuns": 652
    },
    "targetText": "forecasts in all 24 hours of every day"
   },
   {
    "id": 10,
    "key": "people",
-   "value": 74.2,
+   "value": 74.7,
    "unit": "%",
    "target": 70,
    "met": true,
-   "n": 248,
+   "n": 253,
    "parts": [
     {
      "key": "agree",
-     "value": 74.2,
+     "value": 74.7,
      "target": 70,
-     "n": 248,
+     "n": 253,
      "met": true
     }
    ],
    "detail": {
-    "yes": 184,
+    "yes": 189,
     "worse": 46,
     "better": 18,
     "source": "answers"
@@ -895,40 +895,41 @@
   "2026-12-08",
   "2026-12-09",
   "2026-12-12",
-  "2026-12-13"
+  "2026-12-13",
+  "2026-12-14"
  ],
  "storm": {
-  "days": 18,
+  "days": 19,
   "kpis": [
    {
     "id": 1,
     "key": "warned",
-    "value": 42.5,
+    "value": 40.5,
     "unit": "%",
     "target": 80,
     "met": false,
-    "n": 40,
+    "n": 42,
     "parts": [
      {
       "key": "caught",
-      "value": 42.5,
+      "value": 40.5,
       "target": 80,
-      "n": 40,
+      "n": 42,
       "met": false
      }
     ],
     "detail": {
-     "events": 40,
+     "events": 42,
      "caught": 17,
-     "medianLeadH": 3.8,
+     "medianLeadH": 3.4,
      "medianLeadWhenCaughtH": 6.9,
      "byStep": {
       "alert": {
-       "n": 30,
+       "n": 31,
        "caught": 14
       },
       "minor": {
-       "n": 8,
+       "n": 9,
        "caught": 3
       },
       "major": {
@@ -942,22 +943,6 @@
       "fastH": 2
      },
      "list": [
-      {
-       "station": "Urawa",
-       "step": "alert",
-       "at": "2026-11-20T19:35:10.000Z",
-       "leadH": 1,
-       "needH": 2,
-       "caught": false
-      },
-      {
-       "station": "Panadugama",
-       "step": "alert",
-       "at": "2026-11-21T00:51:29.000Z",
-       "leadH": 6.2,
-       "needH": 2,
-       "caught": true
-      },
       {
        "station": "Moraketiya",
        "step": "alert",
@@ -1261,6 +1246,22 @@
        "leadH": 3.9,
        "needH": 12,
        "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "minor",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
       }
      ]
     },
@@ -1269,38 +1270,38 @@
    {
     "id": 2,
     "key": "falseAlarms",
-    "value": 83.1,
+    "value": 83.9,
     "unit": "%",
     "target": 60,
     "met": false,
-    "n": 128,
+    "n": 134,
     "parts": [
      {
       "key": "possible",
-      "value": 83.1,
+      "value": 83.9,
       "target": 60,
-      "n": 83,
+      "n": 87,
       "met": false
      },
      {
       "key": "likely",
-      "value": 53.3,
+      "value": 55.3,
       "target": 25,
-      "n": 45,
+      "n": 47,
       "met": false
      }
     ],
     "detail": {
-     "falseAlarms": 93,
-     "gaugeDays": 518,
+     "falseAlarms": 99,
+     "gaugeDays": 547,
      "falseAlarmsPerGaugeDay": 0.18,
      "possible": {
-      "n": 83,
-      "didNot": 69
+      "n": 87,
+      "didNot": 73
      },
      "likely": {
-      "n": 45,
-      "didNot": 24
+      "n": 47,
+      "didNot": 26
      }
     },
     "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
@@ -1312,46 +1313,46 @@
     "unit": "%",
     "target": 10,
     "met": false,
-    "n": 26120,
+    "n": 27766,
     "parts": [
      {
       "key": "0-10",
       "value": 1.5,
       "shown": 0.1,
       "target": 10,
-      "n": 24629,
+      "n": 26211,
       "met": true
      },
      {
       "key": "10-20",
-      "value": 13.2,
-      "shown": 11.5,
+      "value": 12.7,
+      "shown": 11.6,
       "target": 10,
-      "n": 637,
+      "n": 663,
       "met": true
      },
      {
       "key": "20-30",
-      "value": 28.4,
+      "value": 26.9,
       "shown": 22.3,
       "target": 10,
-      "n": 264,
+      "n": 279,
       "met": true
      },
      {
       "key": "30-50",
-      "value": 33.2,
-      "shown": 33.2,
+      "value": 31.7,
+      "shown": 33.3,
       "target": 10,
-      "n": 404,
+      "n": 423,
       "met": true
      },
      {
       "key": "50-70",
-      "value": 35.7,
-      "shown": 56.7,
+      "value": 34.6,
+      "shown": 56.8,
       "target": 10,
-      "n": 129,
+      "n": 133,
       "met": false
      },
      {
@@ -1376,7 +1377,7 @@
       {
        "from": 0,
        "to": 0.1,
-       "n": 24629,
+       "n": 26211,
        "shownPct": 0.1,
        "observedPct": 1.5,
        "met": true
@@ -1384,33 +1385,33 @@
       {
        "from": 0.1,
        "to": 0.2,
-       "n": 637,
-       "shownPct": 11.5,
-       "observedPct": 13.2,
+       "n": 663,
+       "shownPct": 11.6,
+       "observedPct": 12.7,
        "met": true
       },
       {
        "from": 0.2,
        "to": 0.3,
-       "n": 264,
+       "n": 279,
        "shownPct": 22.3,
-       "observedPct": 28.4,
+       "observedPct": 26.9,
        "met": true
       },
       {
        "from": 0.3,
        "to": 0.5,
-       "n": 404,
-       "shownPct": 33.2,
-       "observedPct": 33.2,
+       "n": 423,
+       "shownPct": 33.3,
+       "observedPct": 31.7,
        "met": true
       },
       {
        "from": 0.5,
        "to": 0.7,
-       "n": 129,
-       "shownPct": 56.7,
-       "observedPct": 35.7,
+       "n": 133,
+       "shownPct": 56.8,
+       "observedPct": 34.6,
        "met": false
       },
       {
@@ -1438,80 +1439,80 @@
    {
     "id": 4,
     "key": "skill",
-    "value": 17.2,
+    "value": 17.5,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 46532,
+    "n": 49296,
     "parts": [
      {
       "key": "h1",
-      "value": 24.9,
+      "value": 24.7,
       "target": 30,
-      "n": 11078,
+      "n": 11717,
       "met": false
      },
      {
       "key": "h3",
-      "value": 21.4,
+      "value": 21.5,
       "target": 30,
-      "n": 10978,
+      "n": 11621,
       "met": false
      },
      {
       "key": "h6",
-      "value": 17.2,
+      "value": 17.5,
       "target": 30,
-      "n": 10867,
+      "n": 11509,
       "met": false
      },
      {
       "key": "h12",
-      "value": 8.9,
+      "value": 9.7,
       "target": 20,
-      "n": 6903,
+      "n": 7328,
       "met": false
      },
      {
       "key": "h24",
-      "value": 1,
+      "value": 0.8,
       "target": 10,
-      "n": 6706,
+      "n": 7121,
       "met": false
      },
      {
       "key": "worstPhase",
       "value": 4.7,
       "target": 0,
-      "n": 44739,
+      "n": 47424,
       "met": true
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 8651,
-       "skill": 15.8,
+       "n": 9083,
+       "skill": 15.9,
        "horizons": 5
       },
       "slow rise": {
-       "n": 6049,
-       "skill": 11,
+       "n": 6430,
+       "skill": 11.1,
        "horizons": 5
       },
       "calm": {
-       "n": 8924,
+       "n": 9448,
        "skill": 4.7,
        "horizons": 5
       },
       "slow fall": {
-       "n": 11113,
-       "skill": 10.9,
+       "n": 11900,
+       "skill": 11.1,
        "horizons": 5
       },
       "falling": {
-       "n": 10002,
-       "skill": 19.5,
+       "n": 10563,
+       "skill": 19.9,
        "horizons": 5
       }
      }
@@ -1521,45 +1522,45 @@
    {
     "id": 5,
     "key": "bias",
-    "value": -0.31,
+    "value": -0.3,
     "unit": "ft",
     "target": 0.25,
     "met": false,
-    "n": 6903,
+    "n": 7328,
     "parts": [
      {
       "key": "rising",
       "value": 0.3,
       "target": 0.25,
-      "n": 1325,
+      "n": 1403,
       "met": false
      },
      {
       "key": "slow rise",
-      "value": -0.29,
+      "value": -0.28,
       "target": 0.25,
-      "n": 938,
+      "n": 993,
       "met": false
      },
      {
       "key": "calm",
       "value": -0.35,
       "target": 0.25,
-      "n": 1321,
+      "n": 1393,
       "met": false
      },
      {
       "key": "slow fall",
       "value": -0.35,
       "target": 0.25,
-      "n": 1604,
+      "n": 1709,
       "met": false
      },
      {
       "key": "falling",
-      "value": -0.86,
+      "value": -0.82,
       "target": 0.25,
-      "n": 1442,
+      "n": 1545,
       "met": false
      }
     ],
@@ -1569,45 +1570,45 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 70.9,
+    "value": 71.3,
     "unit": "%",
     "target": "75-85",
     "met": false,
-    "n": 46532,
+    "n": 49296,
     "parts": [
      {
       "key": "h1",
-      "value": 72.7,
+      "value": 72.8,
       "target": "75-85",
-      "n": 11078,
+      "n": 11717,
       "met": false
      },
      {
       "key": "h3",
-      "value": 73.6,
+      "value": 73.9,
       "target": "75-85",
-      "n": 10978,
+      "n": 11621,
       "met": false
      },
      {
       "key": "h6",
-      "value": 71.4,
+      "value": 71.9,
       "target": "75-85",
-      "n": 10867,
+      "n": 11509,
       "met": false
      },
      {
       "key": "h12",
-      "value": 66.7,
+      "value": 67.3,
       "target": "75-85",
-      "n": 6903,
+      "n": 7328,
       "met": false
      },
      {
       "key": "h24",
-      "value": 66.9,
+      "value": 67.7,
       "target": "75-85",
-      "n": 6706,
+      "n": 7121,
       "met": false
      }
     ],
@@ -1617,17 +1618,17 @@
    {
     "id": 7,
     "key": "fastRises",
-    "value": 80.8,
+    "value": 80.6,
     "unit": "%",
     "target": 95,
     "met": false,
-    "n": 1525,
+    "n": 1616,
     "parts": [
      {
       "key": "called",
-      "value": 80.8,
+      "value": 80.6,
       "target": 95,
-      "n": 1525,
+      "n": 1616,
       "met": false
      }
     ],
@@ -1637,17 +1638,17 @@
    {
     "id": 8,
     "key": "risingRight",
-    "value": 63.3,
+    "value": 63.2,
     "unit": "%",
     "target": 75,
     "met": false,
-    "n": 6038,
+    "n": 6359,
     "parts": [
      {
       "key": "right",
-      "value": 63.3,
+      "value": 63.2,
       "target": 75,
-      "n": 6038,
+      "n": 6359,
       "met": false
      }
     ],
@@ -1661,57 +1662,57 @@
     "unit": "hours",
     "target": 24,
     "met": false,
-    "n": 18,
+    "n": 19,
     "parts": [
      {
       "key": "hours",
       "value": 24,
       "target": 24,
-      "n": 18,
+      "n": 19,
       "met": false,
       "worst": 13
      },
      {
       "key": "gaugesPerHour",
-      "value": 56,
+      "value": 57,
       "target": null,
-      "n": 421,
+      "n": 445,
       "met": null
      },
      {
       "key": "flaggedShare",
       "value": 1.6,
       "target": null,
-      "n": 24011,
+      "n": 25378,
       "met": null
      }
     ],
     "detail": {
-     "runs": 24011,
-     "flaggedRuns": 375
+     "runs": 25378,
+     "flaggedRuns": 397
     },
     "targetText": "forecasts in all 24 hours of every day"
    },
    {
     "id": 10,
     "key": "people",
-    "value": 76.4,
+    "value": 76.6,
     "unit": "%",
     "target": 70,
     "met": true,
-    "n": 208,
+    "n": 214,
     "parts": [
      {
       "key": "agree",
-      "value": 76.4,
+      "value": 76.6,
       "target": 70,
-      "n": 208,
+      "n": 214,
       "met": true
      }
     ],
     "detail": {
-     "yes": 159,
-     "worse": 33,
+     "yes": 164,
+     "worse": 34,
      "better": 16,
      "source": "answers"
     },
@@ -1730,80 +1731,80 @@
    {
     "id": 4,
     "key": "skill",
-    "value": 18.4,
+    "value": 18.3,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 73775,
+    "n": 73829,
     "parts": [
      {
       "key": "h1",
-      "value": 23.9,
+      "value": 23.7,
       "target": 30,
-      "n": 17425,
+      "n": 17429,
       "met": false
      },
      {
       "key": "h3",
-      "value": 22,
+      "value": 21.9,
       "target": 30,
-      "n": 17328,
+      "n": 17332,
       "met": false
      },
      {
       "key": "h6",
-      "value": 18.4,
+      "value": 18.3,
       "target": 30,
-      "n": 17187,
+      "n": 17197,
       "met": false
      },
      {
       "key": "h12",
       "value": 11.3,
       "target": 20,
-      "n": 11011,
+      "n": 11028,
       "met": false
      },
      {
       "key": "h24",
-      "value": 5.1,
+      "value": 4.1,
       "target": 10,
-      "n": 10824,
+      "n": 10843,
       "met": false
      },
      {
       "key": "worstPhase",
       "value": 5,
       "target": 0,
-      "n": 70851,
+      "n": 70904,
       "met": true
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 10053,
-       "skill": 15.5,
+       "n": 10392,
+       "skill": 15.6,
        "horizons": 5
       },
       "slow rise": {
-       "n": 8557,
-       "skill": 10.6,
+       "n": 8799,
+       "skill": 10.7,
        "horizons": 5
       },
       "calm": {
-       "n": 16669,
+       "n": 16581,
        "skill": 5,
        "horizons": 5
       },
       "slow fall": {
-       "n": 21804,
-       "skill": 13.4,
+       "n": 21351,
+       "skill": 13.1,
        "horizons": 5
       },
       "falling": {
-       "n": 13768,
-       "skill": 24.1,
+       "n": 13781,
+       "skill": 23.2,
        "horizons": 5
       }
      }
@@ -1813,45 +1814,45 @@
    {
     "id": 5,
     "key": "bias",
-    "value": -0.14,
+    "value": -0.15,
     "unit": "ft",
     "target": 0.25,
     "met": false,
-    "n": 11011,
+    "n": 11028,
     "parts": [
      {
       "key": "rising",
       "value": 0.27,
       "target": 0.25,
-      "n": 1519,
+      "n": 1584,
       "met": false
      },
      {
       "key": "slow rise",
       "value": -0.19,
       "target": 0.25,
-      "n": 1312,
+      "n": 1352,
       "met": true
      },
      {
       "key": "calm",
-      "value": -0.13,
+      "value": -0.15,
       "target": 0.25,
-      "n": 2389,
+      "n": 2378,
       "met": true
      },
      {
       "key": "slow fall",
-      "value": -0.07,
+      "value": -0.1,
       "target": 0.25,
-      "n": 3297,
+      "n": 3210,
       "met": true
      },
      {
       "key": "falling",
       "value": -0.63,
       "target": 0.25,
-      "n": 2055,
+      "n": 2063,
       "met": false
      }
     ],
@@ -1861,45 +1862,45 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 75.2,
+    "value": 74.9,
     "unit": "%",
     "target": "75-85",
     "met": false,
-    "n": 73775,
+    "n": 73829,
     "parts": [
      {
       "key": "h1",
-      "value": 75.7,
+      "value": 75.2,
       "target": "75-85",
-      "n": 17425,
+      "n": 17429,
       "met": true
      },
      {
       "key": "h3",
-      "value": 78.5,
+      "value": 78.2,
       "target": "75-85",
-      "n": 17328,
+      "n": 17332,
       "met": true
      },
      {
       "key": "h6",
-      "value": 76.8,
+      "value": 76.5,
       "target": "75-85",
-      "n": 17187,
+      "n": 17197,
       "met": true
      },
      {
       "key": "h12",
-      "value": 71.9,
+      "value": 71.6,
       "target": "75-85",
-      "n": 11011,
+      "n": 11028,
       "met": false
      },
      {
       "key": "h24",
       "value": 70.1,
       "target": "75-85",
-      "n": 10824,
+      "n": 10843,
       "met": false
      }
     ],
@@ -1909,17 +1910,17 @@
    {
     "id": 7,
     "key": "fastRises",
-    "value": 77.7,
+    "value": 77.9,
     "unit": "%",
     "target": 95,
     "met": false,
-    "n": 1739,
+    "n": 1821,
     "parts": [
      {
       "key": "called",
-      "value": 77.7,
+      "value": 77.9,
       "target": 95,
-      "n": 1739,
+      "n": 1821,
       "met": false
      }
     ],
@@ -1929,17 +1930,17 @@
    {
     "id": 8,
     "key": "risingRight",
-    "value": 59.7,
+    "value": 60.2,
     "unit": "%",
     "target": 75,
     "met": false,
-    "n": 7736,
+    "n": 7948,
     "parts": [
      {
       "key": "right",
-      "value": 59.7,
+      "value": 60.2,
       "target": 75,
-      "n": 7736,
+      "n": 7948,
       "met": false
      }
     ],
@@ -1951,32 +1952,32 @@
    {
     "id": 1,
     "key": "warned",
-    "value": 45.5,
+    "value": 45.7,
     "unit": "%",
     "target": 80,
     "met": false,
-    "n": 44,
+    "n": 46,
     "parts": [
      {
       "key": "caught",
-      "value": 45.5,
+      "value": 45.7,
       "target": 80,
-      "n": 44,
+      "n": 46,
       "met": false
      }
     ],
     "detail": {
-     "events": 44,
-     "caught": 20,
-     "medianLeadH": 3.9,
+     "events": 46,
+     "caught": 21,
+     "medianLeadH": 3.8,
      "medianLeadWhenCaughtH": 6.9,
      "byStep": {
       "alert": {
-       "n": 34,
-       "caught": 17
+       "n": 35,
+       "caught": 18
       },
       "minor": {
-       "n": 8,
+       "n": 9,
        "caught": 3
       },
       "major": {
@@ -1990,22 +1991,6 @@
       "fastH": 2
      },
      "list": [
-      {
-       "station": "Dunamale",
-       "step": "alert",
-       "at": "2026-11-24T15:33:14.000Z",
-       "leadH": 4.9,
-       "needH": 6,
-       "caught": false
-      },
-      {
-       "station": "Peradeniya",
-       "step": "alert",
-       "at": "2026-11-25T14:34:28.000Z",
-       "leadH": 0,
-       "needH": 2,
-       "caught": false
-      },
       {
        "station": "Dunamale",
        "step": "alert",
@@ -2309,34 +2294,50 @@
        "leadH": 3.9,
        "needH": 12,
        "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 2.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "minor",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
       }
      ]
     },
     "targetText": "at least 80% warned in time",
     "baseline": {
-     "value": 38.6,
-     "n": 44,
+     "value": 37,
+     "n": 46,
      "met": false,
      "parts": [
       {
        "key": "caught",
-       "value": 38.6,
-       "n": 44,
+       "value": 37,
+       "n": 46,
        "met": false
       }
      ],
      "detail": {
-      "events": 44,
+      "events": 46,
       "caught": 17,
-      "medianLeadH": 3.4,
+      "medianLeadH": 3,
       "medianLeadWhenCaughtH": 6.9,
       "byStep": {
        "alert": {
-        "n": 34,
+        "n": 35,
         "caught": 14
        },
        "minor": {
-        "n": 8,
+        "n": 9,
         "caught": 3
        },
        "major": {
@@ -2350,22 +2351,6 @@
        "fastH": 2
       },
       "list": [
-       {
-        "station": "Dunamale",
-        "step": "alert",
-        "at": "2026-11-24T15:33:14.000Z",
-        "leadH": 4.9,
-        "needH": 6,
-        "caught": false
-       },
-       {
-        "station": "Peradeniya",
-        "step": "alert",
-        "at": "2026-11-25T14:34:28.000Z",
-        "leadH": 0,
-        "needH": 2,
-        "caught": false
-       },
        {
         "station": "Dunamale",
         "step": "alert",
@@ -2669,83 +2654,99 @@
         "leadH": 3.9,
         "needH": 12,
         "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "minor",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
        }
       ]
      }
     },
-    "runsLogged": 37416
+    "runsLogged": 37377
    },
    {
     "id": 2,
     "key": "falseAlarms",
-    "value": 84.6,
+    "value": 84.2,
     "unit": "%",
     "target": 60,
     "met": false,
-    "n": 181,
+    "n": 186,
     "parts": [
      {
       "key": "possible",
-      "value": 84.6,
+      "value": 84.2,
       "target": 60,
-      "n": 130,
+      "n": 133,
       "met": false
      },
      {
       "key": "likely",
-      "value": 52.9,
+      "value": 54.7,
       "target": 25,
-      "n": 51,
+      "n": 53,
       "met": false
      }
     ],
     "detail": {
-     "falseAlarms": 137,
+     "falseAlarms": 141,
      "gaugeDays": 835,
-     "falseAlarmsPerGaugeDay": 0.16,
+     "falseAlarmsPerGaugeDay": 0.17,
      "possible": {
-      "n": 130,
-      "didNot": 110
+      "n": 133,
+      "didNot": 112
      },
      "likely": {
-      "n": 51,
-      "didNot": 27
+      "n": 53,
+      "didNot": 29
      }
     },
     "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen",
     "baseline": {
-     "value": 85.7,
-     "n": 149,
+     "value": 85.9,
+     "n": 152,
      "met": false,
      "parts": [
       {
        "key": "possible",
-       "value": 85.7,
-       "n": 98,
+       "value": 85.9,
+       "n": 99,
        "met": false
       },
       {
        "key": "likely",
-       "value": 52.9,
-       "n": 51,
+       "value": 54.7,
+       "n": 53,
        "met": false
       }
      ],
      "detail": {
-      "falseAlarms": 111,
+      "falseAlarms": 114,
       "gaugeDays": 835,
-      "falseAlarmsPerGaugeDay": 0.13,
+      "falseAlarmsPerGaugeDay": 0.14,
       "possible": {
-       "n": 98,
-       "didNot": 84
+       "n": 99,
+       "didNot": 85
       },
       "likely": {
-       "n": 51,
-       "didNot": 27
+       "n": 53,
+       "didNot": 29
       }
      }
     },
-    "runsLogged": 37416
+    "runsLogged": 37377
    },
    {
     "id": 3,
@@ -2754,46 +2755,46 @@
     "unit": "%",
     "target": 10,
     "met": false,
-    "n": 42254,
+    "n": 42335,
     "parts": [
      {
       "key": "0-10",
-      "value": 0.9,
+      "value": 1,
       "shown": 0.1,
       "target": 10,
-      "n": 40391,
+      "n": 40430,
       "met": true
      },
      {
       "key": "10-20",
-      "value": 12.1,
+      "value": 12,
       "shown": 11.6,
       "target": 10,
-      "n": 726,
+      "n": 733,
       "met": true
      },
      {
       "key": "20-30",
-      "value": 21.2,
+      "value": 20.7,
       "shown": 22.2,
       "target": 10,
-      "n": 311,
+      "n": 319,
       "met": true
      },
      {
       "key": "30-50",
-      "value": 29.3,
+      "value": 28.6,
       "shown": 36.8,
       "target": 10,
-      "n": 627,
+      "n": 650,
       "met": true
      },
      {
       "key": "50-70",
-      "value": 34.5,
+      "value": 33.6,
       "shown": 56.4,
       "target": 10,
-      "n": 139,
+      "n": 143,
       "met": false
      },
      {
@@ -2818,41 +2819,41 @@
       {
        "from": 0,
        "to": 0.1,
-       "n": 40391,
+       "n": 40430,
        "shownPct": 0.1,
-       "observedPct": 0.9,
+       "observedPct": 1,
        "met": true
       },
       {
        "from": 0.1,
        "to": 0.2,
-       "n": 726,
+       "n": 733,
        "shownPct": 11.6,
-       "observedPct": 12.1,
+       "observedPct": 12,
        "met": true
       },
       {
        "from": 0.2,
        "to": 0.3,
-       "n": 311,
+       "n": 319,
        "shownPct": 22.2,
-       "observedPct": 21.2,
+       "observedPct": 20.7,
        "met": true
       },
       {
        "from": 0.3,
        "to": 0.5,
-       "n": 627,
+       "n": 650,
        "shownPct": 36.8,
-       "observedPct": 29.3,
+       "observedPct": 28.6,
        "met": true
       },
       {
        "from": 0.5,
        "to": 0.7,
-       "n": 139,
+       "n": 143,
        "shownPct": 56.4,
-       "observedPct": 34.5,
+       "observedPct": 33.6,
        "met": false
       },
       {
@@ -2878,37 +2879,37 @@
     "targetText": "within 10 points in every group with 10+ cases",
     "baseline": {
      "value": 57.1,
-     "n": 42254,
+     "n": 42335,
      "met": false,
      "parts": [
       {
        "key": "0-10",
-       "value": 1,
-       "n": 40527,
+       "value": 1.1,
+       "n": 40573,
        "met": true
       },
       {
        "key": "10-20",
-       "value": 12.1,
-       "n": 746,
+       "value": 12,
+       "n": 753,
        "met": true
       },
       {
        "key": "20-30",
-       "value": 23.5,
-       "n": 324,
+       "value": 22.9,
+       "n": 332,
        "met": true
       },
       {
        "key": "30-50",
-       "value": 31.7,
-       "n": 458,
+       "value": 30.6,
+       "n": 474,
        "met": true
       },
       {
        "key": "50-70",
-       "value": 34.5,
-       "n": 139,
+       "value": 33.6,
+       "n": 143,
        "met": false
       },
       {
@@ -2929,41 +2930,41 @@
        {
         "from": 0,
         "to": 0.1,
-        "n": 40527,
+        "n": 40573,
         "shownPct": 0.1,
-        "observedPct": 1,
+        "observedPct": 1.1,
         "met": true
        },
        {
         "from": 0.1,
         "to": 0.2,
-        "n": 746,
+        "n": 753,
         "shownPct": 11.6,
-        "observedPct": 12.1,
+        "observedPct": 12,
         "met": true
        },
        {
         "from": 0.2,
         "to": 0.3,
-        "n": 324,
+        "n": 332,
         "shownPct": 22.3,
-        "observedPct": 23.5,
+        "observedPct": 22.9,
         "met": true
        },
        {
         "from": 0.3,
         "to": 0.5,
-        "n": 458,
+        "n": 474,
         "shownPct": 33.6,
-        "observedPct": 31.7,
+        "observedPct": 30.6,
         "met": true
        },
        {
         "from": 0.5,
         "to": 0.7,
-        "n": 139,
+        "n": 143,
         "shownPct": 56.4,
-        "observedPct": 34.5,
+        "observedPct": 33.6,
         "met": false
        },
        {
@@ -2987,39 +2988,39 @@
       "groupsOk": 4
      }
     },
-    "runsLogged": 37416
+    "runsLogged": 37377
    }
   ],
   "ground-rain-wide": [
    {
     "id": 1,
     "key": "warned",
-    "value": 45.5,
+    "value": 45.7,
     "unit": "%",
     "target": 80,
     "met": false,
-    "n": 44,
+    "n": 46,
     "parts": [
      {
       "key": "caught",
-      "value": 45.5,
+      "value": 45.7,
       "target": 80,
-      "n": 44,
+      "n": 46,
       "met": false
      }
     ],
     "detail": {
-     "events": 44,
-     "caught": 20,
-     "medianLeadH": 3.9,
+     "events": 46,
+     "caught": 21,
+     "medianLeadH": 3.8,
      "medianLeadWhenCaughtH": 6.9,
      "byStep": {
       "alert": {
-       "n": 34,
-       "caught": 17
+       "n": 35,
+       "caught": 18
       },
       "minor": {
-       "n": 8,
+       "n": 9,
        "caught": 3
       },
       "major": {
@@ -3033,22 +3034,6 @@
       "fastH": 2
      },
      "list": [
-      {
-       "station": "Dunamale",
-       "step": "alert",
-       "at": "2026-11-24T15:33:14.000Z",
-       "leadH": 4.9,
-       "needH": 6,
-       "caught": false
-      },
-      {
-       "station": "Peradeniya",
-       "step": "alert",
-       "at": "2026-11-25T14:34:28.000Z",
-       "leadH": 0,
-       "needH": 2,
-       "caught": false
-      },
       {
        "station": "Dunamale",
        "step": "alert",
@@ -3352,34 +3337,50 @@
        "leadH": 3.9,
        "needH": 12,
        "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 2.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "minor",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
       }
      ]
     },
     "targetText": "at least 80% warned in time",
     "baseline": {
-     "value": 38.6,
-     "n": 44,
+     "value": 37,
+     "n": 46,
      "met": false,
      "parts": [
       {
        "key": "caught",
-       "value": 38.6,
-       "n": 44,
+       "value": 37,
+       "n": 46,
        "met": false
       }
      ],
      "detail": {
-      "events": 44,
+      "events": 46,
       "caught": 17,
-      "medianLeadH": 3.4,
+      "medianLeadH": 3,
       "medianLeadWhenCaughtH": 6.9,
       "byStep": {
        "alert": {
-        "n": 34,
+        "n": 35,
         "caught": 14
        },
        "minor": {
-        "n": 8,
+        "n": 9,
         "caught": 3
        },
        "major": {
@@ -3393,22 +3394,6 @@
        "fastH": 2
       },
       "list": [
-       {
-        "station": "Dunamale",
-        "step": "alert",
-        "at": "2026-11-24T15:33:14.000Z",
-        "leadH": 4.9,
-        "needH": 6,
-        "caught": false
-       },
-       {
-        "station": "Peradeniya",
-        "step": "alert",
-        "at": "2026-11-25T14:34:28.000Z",
-        "leadH": 0,
-        "needH": 2,
-        "caught": false
-       },
        {
         "station": "Dunamale",
         "step": "alert",
@@ -3712,83 +3697,99 @@
         "leadH": 3.9,
         "needH": 12,
         "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "minor",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
        }
       ]
      }
     },
-    "runsLogged": 37416
+    "runsLogged": 37377
    },
    {
     "id": 2,
     "key": "falseAlarms",
-    "value": 85.2,
+    "value": 84.9,
     "unit": "%",
     "target": 60,
     "met": false,
-    "n": 186,
+    "n": 192,
     "parts": [
      {
       "key": "possible",
-      "value": 85.2,
+      "value": 84.9,
       "target": 60,
-      "n": 135,
+      "n": 139,
       "met": false
      },
      {
       "key": "likely",
-      "value": 52.9,
+      "value": 54.7,
       "target": 25,
-      "n": 51,
+      "n": 53,
       "met": false
      }
     ],
     "detail": {
-     "falseAlarms": 142,
+     "falseAlarms": 147,
      "gaugeDays": 835,
-     "falseAlarmsPerGaugeDay": 0.17,
+     "falseAlarmsPerGaugeDay": 0.18,
      "possible": {
-      "n": 135,
-      "didNot": 115
+      "n": 139,
+      "didNot": 118
      },
      "likely": {
-      "n": 51,
-      "didNot": 27
+      "n": 53,
+      "didNot": 29
      }
     },
     "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen",
     "baseline": {
-     "value": 85.7,
-     "n": 149,
+     "value": 85.9,
+     "n": 152,
      "met": false,
      "parts": [
       {
        "key": "possible",
-       "value": 85.7,
-       "n": 98,
+       "value": 85.9,
+       "n": 99,
        "met": false
       },
       {
        "key": "likely",
-       "value": 52.9,
-       "n": 51,
+       "value": 54.7,
+       "n": 53,
        "met": false
       }
      ],
      "detail": {
-      "falseAlarms": 111,
+      "falseAlarms": 114,
       "gaugeDays": 835,
-      "falseAlarmsPerGaugeDay": 0.13,
+      "falseAlarmsPerGaugeDay": 0.14,
       "possible": {
-       "n": 98,
-       "didNot": 84
+       "n": 99,
+       "didNot": 85
       },
       "likely": {
-       "n": 51,
-       "didNot": 27
+       "n": 53,
+       "didNot": 29
       }
      }
     },
-    "runsLogged": 37416
+    "runsLogged": 37377
    },
    {
     "id": 3,
@@ -3797,46 +3798,46 @@
     "unit": "%",
     "target": 10,
     "met": false,
-    "n": 42254,
+    "n": 42335,
     "parts": [
      {
       "key": "0-10",
-      "value": 0.9,
+      "value": 1,
       "shown": 0.1,
       "target": 10,
-      "n": 40336,
+      "n": 40371,
       "met": true
      },
      {
       "key": "10-20",
-      "value": 12.2,
+      "value": 12.1,
       "shown": 11.6,
       "target": 10,
-      "n": 721,
+      "n": 728,
       "met": true
      },
      {
       "key": "20-30",
-      "value": 21.2,
+      "value": 20.7,
       "shown": 22.2,
       "target": 10,
-      "n": 311,
+      "n": 319,
       "met": true
      },
      {
       "key": "30-50",
-      "value": 26.8,
-      "shown": 37.5,
+      "value": 26.1,
+      "shown": 37.6,
       "target": 10,
-      "n": 687,
+      "n": 714,
       "met": false
      },
      {
       "key": "50-70",
-      "value": 34.5,
+      "value": 33.6,
       "shown": 56.4,
       "target": 10,
-      "n": 139,
+      "n": 143,
       "met": false
      },
      {
@@ -3861,41 +3862,41 @@
       {
        "from": 0,
        "to": 0.1,
-       "n": 40336,
+       "n": 40371,
        "shownPct": 0.1,
-       "observedPct": 0.9,
+       "observedPct": 1,
        "met": true
       },
       {
        "from": 0.1,
        "to": 0.2,
-       "n": 721,
+       "n": 728,
        "shownPct": 11.6,
-       "observedPct": 12.2,
+       "observedPct": 12.1,
        "met": true
       },
       {
        "from": 0.2,
        "to": 0.3,
-       "n": 311,
+       "n": 319,
        "shownPct": 22.2,
-       "observedPct": 21.2,
+       "observedPct": 20.7,
        "met": true
       },
       {
        "from": 0.3,
        "to": 0.5,
-       "n": 687,
-       "shownPct": 37.5,
-       "observedPct": 26.8,
+       "n": 714,
+       "shownPct": 37.6,
+       "observedPct": 26.1,
        "met": false
       },
       {
        "from": 0.5,
        "to": 0.7,
-       "n": 139,
+       "n": 143,
        "shownPct": 56.4,
-       "observedPct": 34.5,
+       "observedPct": 33.6,
        "met": false
       },
       {
@@ -3921,37 +3922,37 @@
     "targetText": "within 10 points in every group with 10+ cases",
     "baseline": {
      "value": 57.1,
-     "n": 42254,
+     "n": 42335,
      "met": false,
      "parts": [
       {
        "key": "0-10",
-       "value": 1,
-       "n": 40527,
+       "value": 1.1,
+       "n": 40573,
        "met": true
       },
       {
        "key": "10-20",
-       "value": 12.1,
-       "n": 746,
+       "value": 12,
+       "n": 753,
        "met": true
       },
       {
        "key": "20-30",
-       "value": 23.5,
-       "n": 324,
+       "value": 22.9,
+       "n": 332,
        "met": true
       },
       {
        "key": "30-50",
-       "value": 31.7,
-       "n": 458,
+       "value": 30.6,
+       "n": 474,
        "met": true
       },
       {
        "key": "50-70",
-       "value": 34.5,
-       "n": 139,
+       "value": 33.6,
+       "n": 143,
        "met": false
       },
       {
@@ -3972,41 +3973,41 @@
        {
         "from": 0,
         "to": 0.1,
-        "n": 40527,
+        "n": 40573,
         "shownPct": 0.1,
-        "observedPct": 1,
+        "observedPct": 1.1,
         "met": true
        },
        {
         "from": 0.1,
         "to": 0.2,
-        "n": 746,
+        "n": 753,
         "shownPct": 11.6,
-        "observedPct": 12.1,
+        "observedPct": 12,
         "met": true
        },
        {
         "from": 0.2,
         "to": 0.3,
-        "n": 324,
+        "n": 332,
         "shownPct": 22.3,
-        "observedPct": 23.5,
+        "observedPct": 22.9,
         "met": true
        },
        {
         "from": 0.3,
         "to": 0.5,
-        "n": 458,
+        "n": 474,
         "shownPct": 33.6,
-        "observedPct": 31.7,
+        "observedPct": 30.6,
         "met": true
        },
        {
         "from": 0.5,
         "to": 0.7,
-        "n": 139,
+        "n": 143,
         "shownPct": 56.4,
-        "observedPct": 34.5,
+        "observedPct": 33.6,
         "met": false
        },
        {
@@ -4030,87 +4031,87 @@
       "groupsOk": 4
      }
     },
-    "runsLogged": 37416
+    "runsLogged": 37377
    }
   ],
   "live-v3": [
    {
     "id": 4,
     "key": "skill",
-    "value": 20.1,
+    "value": 21.1,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 4090,
+    "n": 6103,
     "parts": [
      {
       "key": "h1",
-      "value": 29.6,
+      "value": 29.2,
       "target": 30,
-      "n": 959,
+      "n": 1364,
       "met": false
      },
      {
       "key": "h3",
-      "value": 26.5,
+      "value": 26.4,
       "target": 30,
-      "n": 925,
+      "n": 1332,
       "met": false
      },
      {
       "key": "h6",
-      "value": 20.1,
+      "value": 21.1,
       "target": 30,
-      "n": 869,
+      "n": 1275,
       "met": false
      },
      {
       "key": "h12",
       "value": 6,
       "target": 20,
-      "n": 767,
+      "n": 1171,
       "met": false
      },
      {
       "key": "h24",
-      "value": -2.7,
+      "value": -4.3,
       "target": 10,
-      "n": 570,
+      "n": 961,
       "met": false
      },
      {
       "key": "worstPhase",
-      "value": 2.4,
+      "value": 3.1,
       "target": 0,
-      "n": 3973,
+      "n": 5939,
       "met": true
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 586,
-       "skill": 19.1,
+       "n": 924,
+       "skill": 18.7,
        "horizons": 5
       },
       "slow rise": {
-       "n": 361,
-       "skill": 13.6,
+       "n": 622,
+       "skill": 15.3,
        "horizons": 5
       },
       "calm": {
-       "n": 856,
-       "skill": 2.4,
+       "n": 1203,
+       "skill": 3.1,
        "horizons": 5
       },
       "slow fall": {
-       "n": 1462,
-       "skill": 10.1,
+       "n": 2014,
+       "skill": 11.7,
        "horizons": 5
       },
       "falling": {
-       "n": 708,
-       "skill": 23.3,
+       "n": 1176,
+       "skill": 20.6,
        "horizons": 5
       }
      }
@@ -4120,45 +4121,45 @@
    {
     "id": 5,
     "key": "bias",
-    "value": -0.38,
+    "value": -0.31,
     "unit": "ft",
     "target": 0.25,
     "met": false,
-    "n": 767,
+    "n": 1171,
     "parts": [
      {
       "key": "rising",
-      "value": 0.34,
+      "value": 0.51,
       "target": 0.25,
-      "n": 109,
+      "n": 183,
       "met": false
      },
      {
       "key": "slow rise",
-      "value": -0.4,
+      "value": -0.18,
       "target": 0.25,
-      "n": 65,
-      "met": false
+      "n": 118,
+      "met": true
      },
      {
       "key": "calm",
-      "value": -0.36,
+      "value": -0.4,
       "target": 0.25,
-      "n": 164,
+      "n": 235,
       "met": false
      },
      {
       "key": "slow fall",
-      "value": -0.56,
+      "value": -0.51,
       "target": 0.25,
-      "n": 278,
+      "n": 374,
       "met": false
      },
      {
       "key": "falling",
-      "value": -0.69,
+      "value": -0.64,
       "target": 0.25,
-      "n": 127,
+      "n": 228,
       "met": false
      }
     ],
@@ -4168,45 +4169,45 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 71.5,
+    "value": 73.3,
     "unit": "%",
     "target": "75-85",
     "met": false,
-    "n": 4090,
+    "n": 6103,
     "parts": [
      {
       "key": "h1",
-      "value": 75.7,
+      "value": 75.5,
       "target": "75-85",
-      "n": 959,
+      "n": 1364,
       "met": true
      },
      {
       "key": "h3",
-      "value": 74.5,
+      "value": 75.6,
       "target": "75-85",
-      "n": 925,
-      "met": false
+      "n": 1332,
+      "met": true
      },
      {
       "key": "h6",
-      "value": 70.8,
+      "value": 73.2,
       "target": "75-85",
-      "n": 869,
+      "n": 1275,
       "met": false
      },
      {
       "key": "h12",
-      "value": 69.8,
+      "value": 71.6,
       "target": "75-85",
-      "n": 767,
+      "n": 1171,
       "met": false
      },
      {
       "key": "h24",
-      "value": 63.3,
+      "value": 69.3,
       "target": "75-85",
-      "n": 570,
+      "n": 961,
       "met": false
      }
     ],
@@ -4216,17 +4217,17 @@
    {
     "id": 7,
     "key": "fastRises",
-    "value": 81.7,
+    "value": 79.4,
     "unit": "%",
     "target": 95,
     "met": false,
-    "n": 71,
+    "n": 97,
     "parts": [
      {
       "key": "called",
-      "value": 81.7,
+      "value": 79.4,
       "target": 95,
-      "n": 71,
+      "n": 97,
       "met": false
      }
     ],
@@ -4236,17 +4237,17 @@
    {
     "id": 8,
     "key": "risingRight",
-    "value": 71.2,
+    "value": 70.3,
     "unit": "%",
     "target": 75,
     "met": false,
-    "n": 177,
+    "n": 256,
     "parts": [
      {
       "key": "right",
-      "value": 71.2,
+      "value": 70.3,
       "target": 75,
-      "n": 177,
+      "n": 256,
       "met": false
      }
     ],
@@ -4258,80 +4259,80 @@
    {
     "id": 4,
     "key": "skill",
-    "value": 27.7,
+    "value": 27.2,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 63717,
+    "n": 63702,
     "parts": [
      {
       "key": "h1",
-      "value": 29.8,
+      "value": 29.4,
       "target": 30,
-      "n": 15056,
+      "n": 15044,
       "met": false
      },
      {
       "key": "h3",
-      "value": 30.1,
+      "value": 29.6,
       "target": 30,
-      "n": 14959,
-      "met": true
+      "n": 14952,
+      "met": false
      },
      {
       "key": "h6",
-      "value": 27.7,
+      "value": 27.2,
       "target": 30,
-      "n": 14819,
+      "n": 14822,
       "met": false
      },
      {
       "key": "h12",
-      "value": 22.2,
+      "value": 21.7,
       "target": 20,
-      "n": 9518,
+      "n": 9516,
       "met": true
      },
      {
       "key": "h24",
-      "value": 17.2,
+      "value": 15.3,
       "target": 10,
-      "n": 9365,
+      "n": 9368,
       "met": true
      },
      {
       "key": "worstPhase",
-      "value": 9.1,
+      "value": 8.8,
       "target": 0,
-      "n": 62825,
+      "n": 62795,
       "met": true
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 9335,
-       "skill": 27.1,
+       "n": 9655,
+       "skill": 26.6,
        "horizons": 5
       },
       "slow rise": {
-       "n": 7590,
-       "skill": 15.8,
+       "n": 7795,
+       "skill": 15.6,
        "horizons": 5
       },
       "calm": {
-       "n": 14448,
-       "skill": 9.1,
+       "n": 14348,
+       "skill": 8.8,
        "horizons": 5
       },
       "slow fall": {
-       "n": 19064,
-       "skill": 22.3,
+       "n": 18590,
+       "skill": 21.1,
        "horizons": 5
       },
       "falling": {
-       "n": 12388,
-       "skill": 34,
+       "n": 12407,
+       "skill": 33,
        "horizons": 5
       }
      }
@@ -4341,45 +4342,45 @@
    {
     "id": 5,
     "key": "bias",
-    "value": -0.26,
+    "value": -0.27,
     "unit": "ft",
     "target": 0.25,
     "met": false,
-    "n": 9518,
+    "n": 9516,
     "parts": [
      {
       "key": "rising",
-      "value": -0.18,
+      "value": -0.16,
       "target": 0.25,
-      "n": 1410,
+      "n": 1472,
       "met": true
      },
      {
       "key": "slow rise",
-      "value": -0.3,
+      "value": -0.29,
       "target": 0.25,
-      "n": 1150,
+      "n": 1186,
       "met": false
      },
      {
       "key": "calm",
-      "value": -0.19,
+      "value": -0.21,
       "target": 0.25,
-      "n": 2061,
+      "n": 2046,
       "met": true
      },
      {
       "key": "slow fall",
-      "value": -0.2,
+      "value": -0.21,
       "target": 0.25,
-      "n": 2908,
+      "n": 2812,
       "met": true
      },
      {
       "key": "falling",
-      "value": -0.5,
+      "value": -0.52,
       "target": 0.25,
-      "n": 1860,
+      "n": 1868,
       "met": false
      }
     ],
@@ -4389,45 +4390,45 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 77.2,
+    "value": 76.8,
     "unit": "%",
     "target": "75-85",
     "met": true,
-    "n": 63717,
+    "n": 63702,
     "parts": [
      {
       "key": "h1",
-      "value": 77.6,
+      "value": 77.2,
       "target": "75-85",
-      "n": 15056,
+      "n": 15044,
       "met": true
      },
      {
       "key": "h3",
-      "value": 77.8,
+      "value": 77.4,
       "target": "75-85",
-      "n": 14959,
+      "n": 14952,
       "met": true
      },
      {
       "key": "h6",
-      "value": 77.4,
+      "value": 77.2,
       "target": "75-85",
-      "n": 14819,
+      "n": 14822,
       "met": true
      },
      {
       "key": "h12",
-      "value": 76.5,
+      "value": 75.9,
       "target": "75-85",
-      "n": 9518,
+      "n": 9516,
       "met": true
      },
      {
       "key": "h24",
-      "value": 75.9,
+      "value": 75.3,
       "target": "75-85",
-      "n": 9365,
+      "n": 9368,
       "met": true
      }
     ],
@@ -4437,17 +4438,17 @@
    {
     "id": 7,
     "key": "fastRises",
-    "value": 78,
+    "value": 77.8,
     "unit": "%",
     "target": 95,
     "met": false,
-    "n": 900,
+    "n": 941,
     "parts": [
      {
       "key": "called",
-      "value": 78,
+      "value": 77.8,
       "target": 95,
-      "n": 900,
+      "n": 941,
       "met": false
      }
     ],
@@ -4457,17 +4458,17 @@
    {
     "id": 8,
     "key": "risingRight",
-    "value": 60.6,
+    "value": 60.8,
     "unit": "%",
     "target": 75,
     "met": false,
-    "n": 3197,
+    "n": 3293,
     "parts": [
      {
       "key": "right",
-      "value": 60.6,
+      "value": 60.8,
       "target": 75,
-      "n": 3197,
+      "n": 3293,
       "met": false
      }
     ],
@@ -4479,80 +4480,80 @@
    {
     "id": 4,
     "key": "skill",
-    "value": 29.4,
+    "value": 29,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 9808,
+    "n": 9873,
     "parts": [
      {
       "key": "h1",
-      "value": 22.4,
+      "value": 21.9,
       "target": 30,
-      "n": 2314,
+      "n": 2330,
       "met": false
      },
      {
       "key": "h3",
-      "value": 26.7,
+      "value": 26.2,
       "target": 30,
-      "n": 2311,
+      "n": 2322,
       "met": false
      },
      {
       "key": "h6",
-      "value": 29.4,
+      "value": 29,
       "target": 30,
-      "n": 2309,
+      "n": 2316,
       "met": false
      },
      {
       "key": "h12",
-      "value": 25.5,
+      "value": 25.2,
       "target": 20,
-      "n": 1455,
+      "n": 1472,
       "met": true
      },
      {
       "key": "h24",
-      "value": 23.9,
+      "value": 22.9,
       "target": 10,
-      "n": 1419,
+      "n": 1433,
       "met": true
      },
      {
       "key": "worstPhase",
-      "value": 6.7,
+      "value": 7.4,
       "target": 0,
-      "n": 7888,
+      "n": 7971,
       "met": true
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 702,
-       "skill": 24.2,
+       "n": 721,
+       "skill": 24.4,
        "horizons": 5
       },
       "slow rise": {
-       "n": 955,
-       "skill": 11.8,
+       "n": 992,
+       "skill": 12.2,
        "horizons": 5
       },
       "calm": {
-       "n": 2200,
-       "skill": 6.7,
+       "n": 2212,
+       "skill": 7.4,
        "horizons": 5
       },
       "slow fall": {
-       "n": 2676,
-       "skill": 26.8,
+       "n": 2697,
+       "skill": 24.9,
        "horizons": 5
       },
       "falling": {
-       "n": 1355,
-       "skill": 36.8,
+       "n": 1349,
+       "skill": 35.8,
        "horizons": 5
       }
      }
@@ -4566,34 +4567,34 @@
     "unit": "ft",
     "target": 0.25,
     "met": false,
-    "n": 1455,
+    "n": 1472,
     "parts": [
      {
       "key": "rising",
-      "value": -0.5,
+      "value": -0.48,
       "target": 0.25,
-      "n": 109,
+      "n": 112,
       "met": false
      },
      {
       "key": "slow rise",
-      "value": -0.14,
+      "value": -0.13,
       "target": 0.25,
-      "n": 161,
+      "n": 165,
       "met": true
      },
      {
       "key": "calm",
       "value": -0.19,
       "target": 0.25,
-      "n": 327,
+      "n": 331,
       "met": true
      },
      {
       "key": "slow fall",
-      "value": -0.07,
+      "value": -0.09,
       "target": 0.25,
-      "n": 378,
+      "n": 387,
       "met": true
      },
      {
@@ -4610,45 +4611,45 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 73.9,
+    "value": 74,
     "unit": "%",
     "target": "75-85",
     "met": false,
-    "n": 9808,
+    "n": 9873,
     "parts": [
      {
       "key": "h1",
-      "value": 71.2,
+      "value": 70.9,
       "target": "75-85",
-      "n": 2314,
+      "n": 2330,
       "met": false
      },
      {
       "key": "h3",
-      "value": 73.7,
+      "value": 74,
       "target": "75-85",
-      "n": 2311,
+      "n": 2322,
       "met": false
      },
      {
       "key": "h6",
-      "value": 76.2,
+      "value": 76.6,
       "target": "75-85",
-      "n": 2309,
+      "n": 2316,
       "met": true
      },
      {
       "key": "h12",
-      "value": 73.7,
+      "value": 74.1,
       "target": "75-85",
-      "n": 1455,
+      "n": 1472,
       "met": false
      },
      {
       "key": "h24",
-      "value": 74.7,
+      "value": 74.9,
       "target": "75-85",
-      "n": 1419,
+      "n": 1433,
       "met": false
      }
     ],
@@ -4658,17 +4659,17 @@
    {
     "id": 7,
     "key": "fastRises",
-    "value": 78.4,
+    "value": 78.8,
     "unit": "%",
     "target": 95,
     "met": false,
-    "n": 74,
+    "n": 80,
     "parts": [
      {
       "key": "called",
-      "value": 78.4,
+      "value": 78.8,
       "target": 95,
-      "n": 74,
+      "n": 80,
       "met": false
      }
     ],
@@ -4678,17 +4679,17 @@
    {
     "id": 8,
     "key": "risingRight",
-    "value": 55.1,
+    "value": 55.2,
     "unit": "%",
     "target": 75,
     "met": false,
-    "n": 354,
+    "n": 366,
     "parts": [
      {
       "key": "right",
-      "value": 55.1,
+      "value": 55.2,
       "target": 75,
-      "n": 354,
+      "n": 366,
       "met": false
      }
     ],
@@ -4700,31 +4701,31 @@
    {
     "id": 4,
     "key": "skill",
-    "value": 7.5,
+    "value": -5.7,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 119,
+    "n": 173,
     "parts": [
      {
       "key": "h1",
-      "value": -3.4,
+      "value": 2.1,
       "target": 30,
-      "n": 42,
+      "n": 60,
       "met": false
      },
      {
       "key": "h3",
-      "value": 2.1,
+      "value": -11.3,
       "target": 30,
-      "n": 40,
+      "n": 58,
       "met": false
      },
      {
       "key": "h6",
-      "value": 7.5,
+      "value": -5.7,
       "target": 30,
-      "n": 37,
+      "n": 55,
       "met": false
      },
      {
@@ -4743,38 +4744,38 @@
      },
      {
       "key": "worstPhase",
-      "value": -21.6,
+      "value": -45.2,
       "target": 0,
-      "n": 56,
+      "n": 155,
       "met": false
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 26,
-       "skill": 15.1,
-       "horizons": 1
+       "n": 41,
+       "skill": 33.8,
+       "horizons": 3
       },
       "slow rise": {
-       "n": 27,
-       "skill": null,
-       "horizons": 0
+       "n": 34,
+       "skill": -23.3,
+       "horizons": 2
       },
       "calm": {
-       "n": 12,
+       "n": 18,
        "skill": null,
        "horizons": 0
       },
       "slow fall": {
-       "n": 30,
-       "skill": -21.6,
+       "n": 48,
+       "skill": -45.2,
        "horizons": 3
       },
       "falling": {
-       "n": 24,
-       "skill": null,
-       "horizons": 0
+       "n": 32,
+       "skill": 16.8,
+       "horizons": 3
       }
      }
     },
@@ -4831,31 +4832,31 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 84.9,
+    "value": 89,
     "unit": "%",
     "target": "75-85",
     "met": false,
-    "n": 119,
+    "n": 173,
     "parts": [
      {
       "key": "h1",
-      "value": 81,
+      "value": 85,
       "target": "75-85",
-      "n": 42,
+      "n": 60,
       "met": true
      },
      {
       "key": "h3",
-      "value": 80,
+      "value": 86.2,
       "target": "75-85",
-      "n": 40,
-      "met": true
+      "n": 58,
+      "met": false
      },
      {
       "key": "h6",
-      "value": 94.6,
+      "value": 96.4,
       "target": "75-85",
-      "n": 37,
+      "n": 55,
       "met": false
      },
      {
@@ -4921,31 +4922,31 @@
    {
     "id": 4,
     "key": "skill",
-    "value": -65.2,
+    "value": -8.9,
     "unit": "%",
     "target": 30,
     "met": null,
-    "n": 18,
+    "n": 30,
     "parts": [
      {
       "key": "h1",
-      "value": -46,
+      "value": -19.2,
       "target": 30,
-      "n": 6,
+      "n": 10,
       "met": null
      },
      {
       "key": "h3",
-      "value": -85.8,
+      "value": -7.3,
       "target": 30,
-      "n": 6,
+      "n": 10,
       "met": null
      },
      {
       "key": "h6",
-      "value": -65.2,
+      "value": -8.9,
       "target": 30,
-      "n": 6,
+      "n": 10,
       "met": null
      },
      {
@@ -4988,12 +4989,12 @@
        "horizons": 0
       },
       "slow fall": {
-       "n": 0,
+       "n": 3,
        "skill": null,
        "horizons": 0
       },
       "falling": {
-       "n": 0,
+       "n": 9,
        "skill": null,
        "horizons": 0
       }
@@ -5052,31 +5053,31 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 88.9,
+    "value": 86.7,
     "unit": "%",
     "target": "75-85",
     "met": null,
-    "n": 18,
+    "n": 30,
     "parts": [
      {
       "key": "h1",
-      "value": 83.3,
+      "value": 70,
       "target": "75-85",
-      "n": 6,
+      "n": 10,
       "met": null
      },
      {
       "key": "h3",
-      "value": 83.3,
+      "value": 90,
       "target": "75-85",
-      "n": 6,
+      "n": 10,
       "met": null
      },
      {
       "key": "h6",
       "value": 100,
       "target": "75-85",
-      "n": 6,
+      "n": 10,
       "met": null
      },
      {
@@ -5142,80 +5143,80 @@
    {
     "id": 4,
     "key": "skill",
-    "value": 18.4,
+    "value": 18.3,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 73775,
+    "n": 73829,
     "parts": [
      {
       "key": "h1",
-      "value": 23.9,
+      "value": 23.7,
       "target": 30,
-      "n": 17425,
+      "n": 17429,
       "met": false
      },
      {
       "key": "h3",
-      "value": 22,
+      "value": 21.9,
       "target": 30,
-      "n": 17328,
+      "n": 17332,
       "met": false
      },
      {
       "key": "h6",
-      "value": 18.4,
+      "value": 18.3,
       "target": 30,
-      "n": 17187,
+      "n": 17197,
       "met": false
      },
      {
       "key": "h12",
       "value": 5,
       "target": 20,
-      "n": 11011,
+      "n": 11028,
       "met": false
      },
      {
       "key": "h24",
-      "value": 1.2,
+      "value": -0.3,
       "target": 10,
-      "n": 10824,
+      "n": 10843,
       "met": false
      },
      {
       "key": "worstPhase",
       "value": 5,
       "target": 0,
-      "n": 70851,
+      "n": 70904,
       "met": true
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 10053,
-       "skill": 15.5,
+       "n": 10392,
+       "skill": 15.6,
        "horizons": 5
       },
       "slow rise": {
-       "n": 8557,
-       "skill": 10.6,
+       "n": 8799,
+       "skill": 10.7,
        "horizons": 5
       },
       "calm": {
-       "n": 16669,
+       "n": 16581,
        "skill": 5,
        "horizons": 5
       },
       "slow fall": {
-       "n": 21804,
-       "skill": 14.6,
+       "n": 21351,
+       "skill": 14,
        "horizons": 5
       },
       "falling": {
-       "n": 13768,
-       "skill": 15.4,
+       "n": 13781,
+       "skill": 14.3,
        "horizons": 5
       }
      }
@@ -5225,45 +5226,45 @@
    {
     "id": 5,
     "key": "bias",
-    "value": -0.32,
+    "value": -0.33,
     "unit": "ft",
     "target": 0.25,
     "met": false,
-    "n": 11011,
+    "n": 11028,
     "parts": [
      {
       "key": "rising",
       "value": 0.27,
       "target": 0.25,
-      "n": 1519,
+      "n": 1584,
       "met": false
      },
      {
       "key": "slow rise",
       "value": -0.19,
       "target": 0.25,
-      "n": 1312,
+      "n": 1352,
       "met": true
      },
      {
       "key": "calm",
-      "value": -0.13,
+      "value": -0.15,
       "target": 0.25,
-      "n": 2389,
+      "n": 2378,
       "met": true
      },
      {
       "key": "slow fall",
-      "value": -0.18,
+      "value": -0.21,
       "target": 0.25,
-      "n": 3297,
+      "n": 3210,
       "met": true
      },
      {
       "key": "falling",
-      "value": -1.37,
+      "value": -1.38,
       "target": 0.25,
-      "n": 2055,
+      "n": 2063,
       "met": false
      }
     ],
@@ -5273,45 +5274,45 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 74.6,
+    "value": 74.3,
     "unit": "%",
     "target": "75-85",
     "met": false,
-    "n": 73775,
+    "n": 73829,
     "parts": [
      {
       "key": "h1",
-      "value": 75.7,
+      "value": 75.2,
       "target": "75-85",
-      "n": 17425,
+      "n": 17429,
       "met": true
      },
      {
       "key": "h3",
-      "value": 78.5,
+      "value": 78.2,
       "target": "75-85",
-      "n": 17328,
+      "n": 17332,
       "met": true
      },
      {
       "key": "h6",
-      "value": 76.8,
+      "value": 76.5,
       "target": "75-85",
-      "n": 17187,
+      "n": 17197,
       "met": true
      },
      {
       "key": "h12",
-      "value": 70,
+      "value": 69.7,
       "target": "75-85",
-      "n": 11011,
+      "n": 11028,
       "met": false
      },
      {
       "key": "h24",
-      "value": 68,
+      "value": 67.6,
       "target": "75-85",
-      "n": 10824,
+      "n": 10843,
       "met": false
      }
     ],
@@ -5321,17 +5322,17 @@
    {
     "id": 7,
     "key": "fastRises",
-    "value": 77.7,
+    "value": 77.9,
     "unit": "%",
     "target": 95,
     "met": false,
-    "n": 1739,
+    "n": 1821,
     "parts": [
      {
       "key": "called",
-      "value": 77.7,
+      "value": 77.9,
       "target": 95,
-      "n": 1739,
+      "n": 1821,
       "met": false
      }
     ],
@@ -5341,17 +5342,17 @@
    {
     "id": 8,
     "key": "risingRight",
-    "value": 59.7,
+    "value": 60.2,
     "unit": "%",
     "target": 75,
     "met": false,
-    "n": 7736,
+    "n": 7948,
     "parts": [
      {
       "key": "right",
-      "value": 59.7,
+      "value": 60.2,
       "target": 75,
-      "n": 7736,
+      "n": 7948,
       "met": false
      }
     ],
@@ -5363,80 +5364,80 @@
    {
     "id": 4,
     "key": "skill",
-    "value": 18.3,
+    "value": 18.2,
     "unit": "%",
     "target": 30,
     "met": false,
-    "n": 73775,
+    "n": 73829,
     "parts": [
      {
       "key": "h1",
-      "value": 23.8,
+      "value": 23.7,
       "target": 30,
-      "n": 17425,
+      "n": 17429,
       "met": false
      },
      {
       "key": "h3",
-      "value": 22,
+      "value": 21.8,
       "target": 30,
-      "n": 17328,
+      "n": 17332,
       "met": false
      },
      {
       "key": "h6",
-      "value": 18.3,
+      "value": 18.2,
       "target": 30,
-      "n": 17187,
+      "n": 17197,
       "met": false
      },
      {
       "key": "h12",
-      "value": 11,
+      "value": 11.1,
       "target": 20,
-      "n": 11011,
+      "n": 11028,
       "met": false
      },
      {
       "key": "h24",
-      "value": 4.9,
+      "value": 3.9,
       "target": 10,
-      "n": 10824,
+      "n": 10843,
       "met": false
      },
      {
       "key": "worstPhase",
-      "value": 4.7,
+      "value": 4.8,
       "target": 0,
-      "n": 70851,
+      "n": 70904,
       "met": true
      }
     ],
     "detail": {
      "phases": {
       "rising": {
-       "n": 10053,
-       "skill": 15.3,
+       "n": 10392,
+       "skill": 15.5,
        "horizons": 5
       },
       "slow rise": {
-       "n": 8557,
-       "skill": 10.5,
+       "n": 8799,
+       "skill": 10.6,
        "horizons": 5
       },
       "calm": {
-       "n": 16669,
-       "skill": 4.7,
+       "n": 16581,
+       "skill": 4.8,
        "horizons": 5
       },
       "slow fall": {
-       "n": 21804,
-       "skill": 13.4,
+       "n": 21351,
+       "skill": 13.1,
        "horizons": 5
       },
       "falling": {
-       "n": 13768,
-       "skill": 23.9,
+       "n": 13781,
+       "skill": 23.1,
        "horizons": 5
       }
      }
@@ -5446,45 +5447,45 @@
    {
     "id": 5,
     "key": "bias",
-    "value": -0.14,
+    "value": -0.15,
     "unit": "ft",
     "target": 0.25,
     "met": false,
-    "n": 11011,
+    "n": 11028,
     "parts": [
      {
       "key": "rising",
-      "value": 0.29,
+      "value": 0.28,
       "target": 0.25,
-      "n": 1519,
+      "n": 1584,
       "met": false
      },
      {
       "key": "slow rise",
       "value": -0.19,
       "target": 0.25,
-      "n": 1312,
+      "n": 1352,
       "met": true
      },
      {
       "key": "calm",
-      "value": -0.13,
+      "value": -0.15,
       "target": 0.25,
-      "n": 2389,
+      "n": 2378,
       "met": true
      },
      {
       "key": "slow fall",
-      "value": -0.06,
+      "value": -0.09,
       "target": 0.25,
-      "n": 3297,
+      "n": 3210,
       "met": true
      },
      {
       "key": "falling",
-      "value": -0.62,
+      "value": -0.63,
       "target": 0.25,
-      "n": 2055,
+      "n": 2063,
       "met": false
      }
     ],
@@ -5494,45 +5495,45 @@
    {
     "id": 6,
     "key": "coverage",
-    "value": 75.2,
+    "value": 74.9,
     "unit": "%",
     "target": "75-85",
     "met": false,
-    "n": 73775,
+    "n": 73829,
     "parts": [
      {
       "key": "h1",
-      "value": 75.7,
+      "value": 75.2,
       "target": "75-85",
-      "n": 17425,
+      "n": 17429,
       "met": true
      },
      {
       "key": "h3",
-      "value": 78.5,
+      "value": 78.1,
       "target": "75-85",
-      "n": 17328,
+      "n": 17332,
       "met": true
      },
      {
       "key": "h6",
-      "value": 76.8,
+      "value": 76.4,
       "target": "75-85",
-      "n": 17187,
+      "n": 17197,
       "met": true
      },
      {
       "key": "h12",
-      "value": 71.8,
+      "value": 71.5,
       "target": "75-85",
-      "n": 11011,
+      "n": 11028,
       "met": false
      },
      {
       "key": "h24",
-      "value": 70,
+      "value": 70.1,
       "target": "75-85",
-      "n": 10824,
+      "n": 10843,
       "met": false
      }
     ],
@@ -5542,17 +5543,17 @@
    {
     "id": 7,
     "key": "fastRises",
-    "value": 77.7,
+    "value": 77.9,
     "unit": "%",
     "target": 95,
     "met": false,
-    "n": 1739,
+    "n": 1821,
     "parts": [
      {
       "key": "called",
-      "value": 77.7,
+      "value": 77.9,
       "target": 95,
-      "n": 1739,
+      "n": 1821,
       "met": false
      }
     ],
@@ -5562,17 +5563,17 @@
    {
     "id": 8,
     "key": "risingRight",
-    "value": 59.7,
+    "value": 60.1,
     "unit": "%",
     "target": 75,
     "met": false,
-    "n": 7739,
+    "n": 7951,
     "parts": [
      {
       "key": "right",
-      "value": 59.7,
+      "value": 60.1,
       "target": 75,
-      "n": 7739,
+      "n": 7951,
       "met": false
      }
     ],
@@ -5659,39 +5660,39 @@
    "name": "Falling rivers follow their own recession",
    "from": "2026-11-05T07:46:00Z",
    "what": "When a river is falling and little rain is forecast, the 3 to 24 hour levels now follow how that gauge has fallen after past high water, instead of holding the level too high.",
-   "runs": 37087,
+   "runs": 36630,
    "days": 29,
    "liveUntil": "2026-12-11T08:51:00Z",
    "kpis": [
     {
      "id": 1,
      "key": "warned",
-     "value": 38.1,
+     "value": 36.4,
      "unit": "%",
      "target": 80,
      "met": false,
-     "n": 42,
+     "n": 44,
      "parts": [
       {
        "key": "caught",
-       "value": 38.1,
+       "value": 36.4,
        "target": 80,
-       "n": 42,
+       "n": 44,
        "met": false
       }
      ],
      "detail": {
-      "events": 42,
+      "events": 44,
       "caught": 16,
-      "medianLeadH": 3,
+      "medianLeadH": 2.9,
       "medianLeadWhenCaughtH": 6.6,
       "byStep": {
        "alert": {
-        "n": 33,
+        "n": 34,
         "caught": 13
        },
        "minor": {
-        "n": 7,
+        "n": 8,
         "caught": 3
        },
        "major": {
@@ -5705,22 +5706,6 @@
        "fastH": 2
       },
       "list": [
-       {
-        "station": "Moraketiya",
-        "step": "alert",
-        "at": "2026-11-21T09:32:21.000Z",
-        "leadH": 10,
-        "needH": 6,
-        "caught": true
-       },
-       {
-        "station": "Moraketiya",
-        "step": "alert",
-        "at": "2026-11-24T13:33:20.000Z",
-        "leadH": 1,
-        "needH": 6,
-        "caught": false
-       },
        {
         "station": "Dunamale",
         "step": "alert",
@@ -6024,6 +6009,22 @@
         "leadH": 0,
         "needH": 12,
         "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "minor",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
        }
       ]
      },
@@ -6032,38 +6033,38 @@
     {
      "id": 2,
      "key": "falseAlarms",
-     "value": 86.6,
+     "value": 86.3,
      "unit": "%",
      "target": 60,
      "met": false,
-     "n": 147,
+     "n": 146,
      "parts": [
       {
        "key": "possible",
-       "value": 86.6,
+       "value": 86.3,
        "target": 60,
-       "n": 97,
+       "n": 95,
        "met": false
       },
       {
        "key": "likely",
-       "value": 54,
+       "value": 54.9,
        "target": 25,
-       "n": 50,
+       "n": 51,
        "met": false
       }
      ],
      "detail": {
-      "falseAlarms": 111,
-      "gaugeDays": 804,
+      "falseAlarms": 110,
+      "gaugeDays": 786,
       "falseAlarmsPerGaugeDay": 0.14,
       "possible": {
-       "n": 97,
-       "didNot": 84
+       "n": 95,
+       "didNot": 82
       },
       "likely": {
-       "n": 50,
-       "didNot": 27
+       "n": 51,
+       "didNot": 28
       }
      },
      "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
@@ -6075,30 +6076,30 @@
      "unit": "%",
      "target": 10,
      "met": false,
-     "n": 40786,
+     "n": 39902,
      "parts": [
       {
        "key": "0-10",
-       "value": 1,
+       "value": 1.1,
        "shown": 0.1,
        "target": 10,
-       "n": 39073,
+       "n": 38209,
        "met": true
       },
       {
        "key": "10-20",
-       "value": 12,
+       "value": 12.3,
        "shown": 11.6,
        "target": 10,
-       "n": 740,
+       "n": 724,
        "met": true
       },
       {
        "key": "20-30",
-       "value": 23.5,
+       "value": 24,
        "shown": 22.3,
        "target": 10,
-       "n": 324,
+       "n": 317,
        "met": true
       },
       {
@@ -6111,10 +6112,10 @@
       },
       {
        "key": "50-70",
-       "value": 33.1,
+       "value": 32.4,
        "shown": 56.5,
        "target": 10,
-       "n": 136,
+       "n": 139,
        "met": false
       },
       {
@@ -6139,25 +6140,25 @@
        {
         "from": 0,
         "to": 0.1,
-        "n": 39073,
+        "n": 38209,
         "shownPct": 0.1,
-        "observedPct": 1,
+        "observedPct": 1.1,
         "met": true
        },
        {
         "from": 0.1,
         "to": 0.2,
-        "n": 740,
+        "n": 724,
         "shownPct": 11.6,
-        "observedPct": 12,
+        "observedPct": 12.3,
         "met": true
        },
        {
         "from": 0.2,
         "to": 0.3,
-        "n": 324,
+        "n": 317,
         "shownPct": 22.3,
-        "observedPct": 23.5,
+        "observedPct": 24,
         "met": true
        },
        {
@@ -6171,9 +6172,9 @@
        {
         "from": 0.5,
         "to": 0.7,
-        "n": 136,
+        "n": 139,
         "shownPct": 56.5,
-        "observedPct": 33.1,
+        "observedPct": 32.4,
         "met": false
        },
        {
@@ -6201,80 +6202,80 @@
     {
      "id": 4,
      "key": "skill",
-     "value": 17.9,
+     "value": 17.3,
      "unit": "%",
      "target": 30,
      "met": false,
-     "n": 69774,
+     "n": 67815,
      "parts": [
       {
        "key": "h1",
-       "value": 23.1,
+       "value": 22.7,
        "target": 30,
-       "n": 16484,
+       "n": 16083,
        "met": false
       },
       {
        "key": "h3",
-       "value": 21.3,
+       "value": 20.9,
        "target": 30,
-       "n": 16421,
+       "n": 16018,
        "met": false
       },
       {
        "key": "h6",
-       "value": 17.9,
+       "value": 17.3,
        "target": 30,
-       "n": 16336,
+       "n": 15940,
        "met": false
       },
       {
        "key": "h12",
-       "value": 10.9,
+       "value": 10.3,
        "target": 20,
-       "n": 10261,
+       "n": 9874,
        "met": false
       },
       {
        "key": "h24",
-       "value": 5,
+       "value": 4.2,
        "target": 10,
-       "n": 10272,
+       "n": 9900,
        "met": false
       },
       {
        "key": "worstPhase",
        "value": 5.2,
        "target": 0,
-       "n": 66962,
+       "n": 65049,
        "met": true
       }
      ],
      "detail": {
       "phases": {
        "rising": {
-        "n": 9472,
-        "skill": 14.4,
+        "n": 9473,
+        "skill": 14.3,
         "horizons": 5
        },
        "slow rise": {
-        "n": 8201,
-        "skill": 10,
+        "n": 8182,
+        "skill": 9.9,
         "horizons": 5
        },
        "calm": {
-        "n": 15833,
+        "n": 15398,
         "skill": 5.2,
         "horizons": 5
        },
        "slow fall": {
-        "n": 20386,
-        "skill": 13.4,
+        "n": 19381,
+        "skill": 12.8,
         "horizons": 5
        },
        "falling": {
-        "n": 13070,
-        "skill": 23.5,
+        "n": 12615,
+        "skill": 22.1,
         "horizons": 5
        }
       }
@@ -6284,45 +6285,45 @@
     {
      "id": 5,
      "key": "bias",
-     "value": -0.12,
+     "value": -0.13,
      "unit": "ft",
      "target": 0.25,
      "met": false,
-     "n": 10261,
+     "n": 9874,
      "parts": [
       {
        "key": "rising",
        "value": 0.3,
        "target": 0.25,
-       "n": 1411,
+       "n": 1402,
        "met": false
       },
       {
        "key": "slow rise",
        "value": -0.18,
        "target": 0.25,
-       "n": 1248,
+       "n": 1235,
        "met": true
       },
       {
        "key": "calm",
-       "value": -0.11,
+       "value": -0.12,
        "target": 0.25,
-       "n": 2229,
+       "n": 2147,
        "met": true
       },
       {
        "key": "slow fall",
-       "value": -0.02,
+       "value": -0.04,
        "target": 0.25,
-       "n": 3027,
+       "n": 2844,
        "met": true
       },
       {
        "key": "falling",
-       "value": -0.64,
+       "value": -0.66,
        "target": 0.25,
-       "n": 1930,
+       "n": 1837,
        "met": false
       }
      ],
@@ -6332,45 +6333,45 @@
     {
      "id": 6,
      "key": "coverage",
-     "value": 75.4,
+     "value": 75,
      "unit": "%",
      "target": "75-85",
      "met": false,
-     "n": 69774,
+     "n": 67815,
      "parts": [
       {
        "key": "h1",
-       "value": 75.6,
+       "value": 75.2,
        "target": "75-85",
-       "n": 16484,
+       "n": 16083,
        "met": true
       },
       {
        "key": "h3",
-       "value": 78.7,
+       "value": 78.3,
        "target": "75-85",
-       "n": 16421,
+       "n": 16018,
        "met": true
       },
       {
        "key": "h6",
-       "value": 77.2,
+       "value": 76.7,
        "target": "75-85",
-       "n": 16336,
+       "n": 15940,
        "met": true
       },
       {
        "key": "h12",
-       "value": 72,
+       "value": 71.5,
        "target": "75-85",
-       "n": 10261,
+       "n": 9874,
        "met": false
       },
       {
        "key": "h24",
-       "value": 70.5,
+       "value": 70.1,
        "target": "75-85",
-       "n": 10272,
+       "n": 9900,
        "met": false
       }
      ],
@@ -6380,17 +6381,17 @@
     {
      "id": 7,
      "key": "fastRises",
-     "value": 77.5,
+     "value": 77.7,
      "unit": "%",
      "target": 95,
      "met": false,
-     "n": 1668,
+     "n": 1724,
      "parts": [
       {
        "key": "called",
-       "value": 77.5,
+       "value": 77.7,
        "target": 95,
-       "n": 1668,
+       "n": 1724,
        "met": false
       }
      ],
@@ -6400,17 +6401,17 @@
     {
      "id": 8,
      "key": "risingRight",
-     "value": 59.5,
+     "value": 59.9,
      "unit": "%",
      "target": 75,
      "met": false,
-     "n": 7533,
+     "n": 7651,
      "parts": [
       {
        "key": "right",
-       "value": 59.5,
+       "value": 59.9,
        "target": 75,
-       "n": 7533,
+       "n": 7651,
        "met": false
       }
      ],
@@ -6443,37 +6444,37 @@
       },
       {
        "key": "flaggedShare",
-       "value": 1.8,
+       "value": 1.7,
        "target": null,
-       "n": 37087,
+       "n": 36630,
        "met": null
       }
      ],
      "detail": {
-      "runs": 37087,
-      "flaggedRuns": 656
+      "runs": 36630,
+      "flaggedRuns": 639
      },
      "targetText": "forecasts in all 24 hours of every day"
     },
     {
      "id": 10,
      "key": "people",
-     "value": 71.9,
+     "value": 72.4,
      "unit": "%",
      "target": 70,
      "met": true,
-     "n": 256,
+     "n": 261,
      "parts": [
       {
        "key": "agree",
-       "value": 71.9,
+       "value": 72.4,
        "target": 70,
-       "n": 256,
+       "n": 261,
        "met": true
       }
      ],
      "detail": {
-      "yes": 184,
+      "yes": 189,
       "worse": 54,
       "better": 18,
       "source": "answers"
@@ -6493,8 +6494,8 @@
    "name": "Big rivers: a newer level model",
    "from": "2026-12-11T08:51:00Z",
    "what": "On 18 big-river gauges the levels and flood chances now come from a newer model that reads the gauge's recent readings, the gauges upstream and the rain over the catchment. Run for a month beside the earlier forecast, its levels were about a tenth closer and it warned of slightly more floods in time. Fast tributaries keep the earlier forecast.",
-   "runs": 981,
-   "days": 3,
+   "runs": 1399,
+   "days": 4,
    "liveUntil": null,
    "kpis": [
     {
@@ -6562,38 +6563,38 @@
     {
      "id": 2,
      "key": "falseAlarms",
-     "value": 0,
+     "value": 75,
      "unit": "%",
      "target": 60,
      "met": null,
-     "n": 2,
+     "n": 6,
      "parts": [
       {
        "key": "possible",
-       "value": 0,
+       "value": 75,
        "target": 60,
-       "n": 1,
+       "n": 4,
        "met": null
       },
       {
        "key": "likely",
-       "value": 0,
+       "value": 50,
        "target": 25,
-       "n": 1,
+       "n": 2,
        "met": null
       }
      ],
      "detail": {
-      "falseAlarms": 0,
-      "gaugeDays": 54,
-      "falseAlarmsPerGaugeDay": 0,
+      "falseAlarms": 4,
+      "gaugeDays": 72,
+      "falseAlarmsPerGaugeDay": 0.06,
       "possible": {
-       "n": 1,
-       "didNot": 0
+       "n": 4,
+       "didNot": 3
       },
       "likely": {
-       "n": 1,
-       "didNot": 0
+       "n": 2,
+       "didNot": 1
       }
      },
      "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
@@ -6601,50 +6602,50 @@
     {
      "id": 3,
      "key": "honest",
-     "value": 100,
+     "value": 50,
      "unit": "%",
      "target": 10,
-     "met": true,
-     "n": 1468,
+     "met": false,
+     "n": 2433,
      "parts": [
       {
        "key": "0-10",
-       "value": 1.3,
+       "value": 0.8,
        "shown": 0.1,
        "target": 10,
-       "n": 1454,
+       "n": 2364,
        "met": true
       },
       {
        "key": "10-20",
-       "value": 16.7,
-       "shown": 12.5,
+       "value": 3.4,
+       "shown": 12.6,
        "target": 10,
-       "n": 6,
-       "met": null
+       "n": 29,
+       "met": true
       },
       {
        "key": "20-30",
-       "value": null,
-       "shown": null,
+       "value": 0,
+       "shown": 22.3,
        "target": 10,
-       "n": 0,
-       "met": null
+       "n": 15,
+       "met": false
       },
       {
        "key": "30-50",
-       "value": 100,
-       "shown": 30,
+       "value": 20,
+       "shown": 33.5,
        "target": 10,
-       "n": 4,
-       "met": null
+       "n": 20,
+       "met": false
       },
       {
        "key": "50-70",
-       "value": 100,
-       "shown": 51.7,
+       "value": 75,
+       "shown": 53.8,
        "target": 10,
-       "n": 3,
+       "n": 4,
        "met": null
       },
       {
@@ -6669,41 +6670,41 @@
        {
         "from": 0,
         "to": 0.1,
-        "n": 1454,
+        "n": 2364,
         "shownPct": 0.1,
-        "observedPct": 1.3,
+        "observedPct": 0.8,
         "met": true
        },
        {
         "from": 0.1,
         "to": 0.2,
-        "n": 6,
-        "shownPct": 12.5,
-        "observedPct": 16.7,
-        "met": null
+        "n": 29,
+        "shownPct": 12.6,
+        "observedPct": 3.4,
+        "met": true
        },
        {
         "from": 0.2,
         "to": 0.3,
-        "n": 0,
-        "shownPct": null,
-        "observedPct": null,
-        "met": null
+        "n": 15,
+        "shownPct": 22.3,
+        "observedPct": 0,
+        "met": false
        },
        {
         "from": 0.3,
         "to": 0.5,
-        "n": 4,
-        "shownPct": 30,
-        "observedPct": 100,
-        "met": null
+        "n": 20,
+        "shownPct": 33.5,
+        "observedPct": 20,
+        "met": false
        },
        {
         "from": 0.5,
         "to": 0.7,
-        "n": 3,
-        "shownPct": 51.7,
-        "observedPct": 100,
+        "n": 4,
+        "shownPct": 53.8,
+        "observedPct": 75,
         "met": null
        },
        {
@@ -6723,88 +6724,88 @@
         "met": null
        }
       ],
-      "groupsJudged": 1,
-      "groupsOk": 1
+      "groupsJudged": 4,
+      "groupsOk": 2
      },
      "targetText": "within 10 points in every group with 10+ cases"
     },
     {
      "id": 4,
      "key": "skill",
-     "value": 27.2,
+     "value": 29.3,
      "unit": "%",
      "target": 30,
      "met": false,
-     "n": 4001,
+     "n": 6014,
      "parts": [
       {
        "key": "h1",
-       "value": 36.9,
+       "value": 35.3,
        "target": 30,
-       "n": 941,
+       "n": 1346,
        "met": true
       },
       {
        "key": "h3",
-       "value": 34.3,
+       "value": 33.8,
        "target": 30,
-       "n": 907,
+       "n": 1314,
        "met": true
       },
       {
        "key": "h6",
-       "value": 27.2,
+       "value": 29.3,
        "target": 30,
-       "n": 851,
+       "n": 1257,
        "met": false
       },
       {
        "key": "h12",
-       "value": 15.9,
+       "value": 19.7,
        "target": 20,
-       "n": 750,
+       "n": 1154,
        "met": false
       },
       {
        "key": "h24",
-       "value": 5.8,
+       "value": 2.6,
        "target": 10,
-       "n": 552,
+       "n": 943,
        "met": false
       },
       {
        "key": "worstPhase",
-       "value": 2,
+       "value": 4.1,
        "target": 0,
-       "n": 3889,
+       "n": 5855,
        "met": true
       }
      ],
      "detail": {
       "phases": {
        "rising": {
-        "n": 581,
-        "skill": 35.6,
+        "n": 919,
+        "skill": 31,
         "horizons": 5
        },
        "slow rise": {
-        "n": 356,
-        "skill": 21.9,
+        "n": 617,
+        "skill": 21.8,
         "horizons": 5
        },
        "calm": {
-        "n": 836,
-        "skill": 2,
+        "n": 1183,
+        "skill": 4.1,
         "horizons": 5
        },
        "slow fall": {
-        "n": 1418,
-        "skill": 15.4,
+        "n": 1970,
+        "skill": 16.7,
         "horizons": 5
        },
        "falling": {
-        "n": 698,
-        "skill": 34.9,
+        "n": 1166,
+        "skill": 35,
         "horizons": 5
        }
       }
@@ -6814,45 +6815,45 @@
     {
      "id": 5,
      "key": "bias",
-     "value": -0.45,
+     "value": -0.35,
      "unit": "ft",
      "target": 0.25,
      "met": false,
-     "n": 750,
+     "n": 1154,
      "parts": [
       {
        "key": "rising",
-       "value": -0.16,
+       "value": 0,
        "target": 0.25,
-       "n": 108,
+       "n": 182,
        "met": true
       },
       {
        "key": "slow rise",
-       "value": -0.47,
+       "value": -0.28,
        "target": 0.25,
-       "n": 64,
+       "n": 117,
        "met": false
       },
       {
        "key": "calm",
-       "value": -0.38,
+       "value": -0.43,
        "target": 0.25,
-       "n": 160,
+       "n": 231,
        "met": false
       },
       {
        "key": "slow fall",
-       "value": -0.56,
+       "value": -0.49,
        "target": 0.25,
-       "n": 270,
+       "n": 366,
        "met": false
       },
       {
        "key": "falling",
-       "value": -0.54,
+       "value": -0.41,
        "target": 0.25,
-       "n": 125,
+       "n": 226,
        "met": false
       }
      ],
@@ -6862,45 +6863,45 @@
     {
      "id": 6,
      "key": "coverage",
-     "value": 72.1,
+     "value": 74.3,
      "unit": "%",
      "target": "75-85",
      "met": false,
-     "n": 4001,
+     "n": 6014,
      "parts": [
       {
        "key": "h1",
-       "value": 77.4,
+       "value": 76.3,
        "target": "75-85",
-       "n": 941,
+       "n": 1346,
        "met": true
       },
       {
        "key": "h3",
-       "value": 75.4,
+       "value": 76.6,
        "target": "75-85",
-       "n": 907,
+       "n": 1314,
        "met": true
       },
       {
        "key": "h6",
-       "value": 70.2,
+       "value": 74.2,
        "target": "75-85",
-       "n": 851,
+       "n": 1257,
        "met": false
       },
       {
        "key": "h12",
-       "value": 70.3,
+       "value": 72.5,
        "target": "75-85",
-       "n": 750,
+       "n": 1154,
        "met": false
       },
       {
        "key": "h24",
-       "value": 62.9,
+       "value": 70.4,
        "target": "75-85",
-       "n": 552,
+       "n": 943,
        "met": false
       }
      ],
@@ -6910,17 +6911,17 @@
     {
      "id": 7,
      "key": "fastRises",
-     "value": 81.7,
+     "value": 81.4,
      "unit": "%",
      "target": 95,
      "met": false,
-     "n": 71,
+     "n": 97,
      "parts": [
       {
        "key": "called",
-       "value": 81.7,
+       "value": 81.4,
        "target": 95,
-       "n": 71,
+       "n": 97,
        "met": false
       }
      ],
@@ -6930,17 +6931,17 @@
     {
      "id": 8,
      "key": "risingRight",
-     "value": 67.5,
+     "value": 66.7,
      "unit": "%",
      "target": 75,
      "met": false,
-     "n": 203,
+     "n": 297,
      "parts": [
       {
        "key": "right",
-       "value": 67.5,
+       "value": 66.7,
        "target": 75,
-       "n": 203,
+       "n": 297,
        "met": false
       }
      ],
@@ -6954,57 +6955,57 @@
      "unit": "hours",
      "target": 24,
      "met": false,
-     "n": 3,
+     "n": 4,
      "parts": [
       {
        "key": "hours",
        "value": 24,
        "target": 24,
-       "n": 3,
+       "n": 4,
        "met": false,
        "worst": 9
       },
       {
        "key": "gaugesPerHour",
-       "value": 17,
+       "value": 18,
        "target": null,
-       "n": 57,
+       "n": 81,
        "met": null
       },
       {
        "key": "flaggedShare",
-       "value": 1.2,
+       "value": 0.9,
        "target": null,
-       "n": 981,
+       "n": 1399,
        "met": null
       }
      ],
      "detail": {
-      "runs": 981,
-      "flaggedRuns": 12
+      "runs": 1399,
+      "flaggedRuns": 13
      },
      "targetText": "forecasts in all 24 hours of every day"
     },
     {
      "id": 10,
      "key": "people",
-     "value": 100,
+     "value": 92.9,
      "unit": "%",
      "target": 70,
-     "met": null,
-     "n": 8,
+     "met": true,
+     "n": 14,
      "parts": [
       {
        "key": "agree",
-       "value": 100,
+       "value": 92.9,
        "target": 70,
-       "n": 8,
-       "met": null
+       "n": 14,
+       "met": true
       }
      ],
      "detail": {
-      "yes": 8,
-      "worse": 0,
+      "yes": 13,
+      "worse": 1,
       "better": 0,
       "source": "answers"
      },
@@ -7013,9 +7014,9 @@
    ],
    "summary": {
     "met": 1,
-    "assessable": 7,
+    "assessable": 8,
     "total": 10,
-    "notJudged": 3
+    "notJudged": 2
    }
   }
  ],
