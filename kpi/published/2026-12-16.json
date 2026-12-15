@@ -1,0 +1,7033 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-15T20:11:59.977Z",
+ "kpiSpec": 1,
+ "nowUsed": "2026-12-15T20:11:59.977Z",
+ "codeSha": "01743298937143a17d1a0e3467a899a197bf8991",
+ "versionsHash": "f1311796227ebfe5",
+ "daysRequested": 30,
+ "daysFound": 29,
+ "daysMissing": [
+  "2026-11-22"
+ ],
+ "outcomesFinal": {
+  "2026-11-16": true,
+  "2026-11-17": true,
+  "2026-11-18": true,
+  "2026-11-19": true,
+  "2026-11-20": true,
+  "2026-11-21": true,
+  "2026-11-23": true,
+  "2026-11-24": true,
+  "2026-11-25": true,
+  "2026-11-26": true,
+  "2026-11-27": true,
+  "2026-11-28": true,
+  "2026-11-29": true,
+  "2026-11-30": true,
+  "2026-12-01": true,
+  "2026-12-02": true,
+  "2026-12-03": true,
+  "2026-12-04": true,
+  "2026-12-05": true,
+  "2026-12-06": true,
+  "2026-12-07": true,
+  "2026-12-08": true,
+  "2026-12-09": true,
+  "2026-12-10": true,
+  "2026-12-11": true,
+  "2026-12-12": true,
+  "2026-12-13": true,
+  "2026-12-14": true,
+  "2026-12-15": false
+ },
+ "asOf": "2026-12-15",
+ "window": {
+  "from": "2026-11-16",
+  "to": "2026-12-15",
+  "days": 29,
+  "requested": 30,
+  "daysWithReadings": 29
+ },
+ "feedbackSource": "d1",
+ "runs": 37940,
+ "events": 48,
+ "summary": {
+  "met": 1,
+  "assessable": 10,
+  "total": 10,
+  "notJudged": 0
+ },
+ "kpis": [
+  {
+   "id": 1,
+   "key": "warned",
+   "value": 37.5,
+   "unit": "%",
+   "target": 80,
+   "met": false,
+   "n": 48,
+   "parts": [
+    {
+     "key": "caught",
+     "value": 37.5,
+     "target": 80,
+     "n": 48,
+     "met": false
+    }
+   ],
+   "detail": {
+    "events": 48,
+    "caught": 18,
+    "medianLeadH": 3,
+    "medianLeadWhenCaughtH": 6.6,
+    "byStep": {
+     "alert": {
+      "n": 37,
+      "caught": 15
+     },
+     "minor": {
+      "n": 9,
+      "caught": 3
+     },
+     "major": {
+      "n": 2,
+      "caught": 0
+     }
+    },
+    "leadNeeded": {
+     "bigAlertH": 6,
+     "bigOtherH": 12,
+     "fastH": 2
+    },
+    "list": [
+     {
+      "station": "Moraketiya",
+      "step": "alert",
+      "at": "2026-11-26T12:38:31.000Z",
+      "leadH": 1,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Holombuwa",
+      "step": "alert",
+      "at": "2026-11-26T13:31:48.000Z",
+      "leadH": 3.9,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Panadugama",
+      "step": "alert",
+      "at": "2026-11-27T17:37:18.000Z",
+      "leadH": 5.8,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Urawa",
+      "step": "alert",
+      "at": "2026-11-29T11:33:58.000Z",
+      "leadH": 1,
+      "needH": 2,
+      "caught": false
+     },
+     {
+      "station": "Panadugama",
+      "step": "minor",
+      "at": "2026-11-29T15:37:47.000Z",
+      "leadH": 5.1,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Thalgahagoda",
+      "step": "alert",
+      "at": "2026-11-29T20:35:15.000Z",
+      "leadH": 0,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Magura",
+      "step": "alert",
+      "at": "2026-12-02T12:33:21.000Z",
+      "leadH": 3.9,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Panadugama",
+      "step": "alert",
+      "at": "2026-12-02T13:31:44.000Z",
+      "leadH": 3.9,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Dunamale",
+      "step": "alert",
+      "at": "2026-12-02T18:33:14.000Z",
+      "leadH": 5.7,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Thalgahagoda",
+      "step": "alert",
+      "at": "2026-12-03T12:36:32.000Z",
+      "leadH": 6,
+      "needH": 6,
+      "caught": true
+     },
+     {
+      "station": "Panadugama",
+      "step": "alert",
+      "at": "2026-12-03T13:41:54.000Z",
+      "leadH": 28.1,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Thawalama",
+      "step": "alert",
+      "at": "2026-12-03T15:33:39.000Z",
+      "leadH": 2.9,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Magura",
+      "step": "alert",
+      "at": "2026-12-03T15:38:06.000Z",
+      "leadH": 3.7,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Panadugama",
+      "step": "alert",
+      "at": "2026-12-04T13:40:30.000Z",
+      "leadH": 52,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Manampitiya",
+      "step": "alert",
+      "at": "2026-12-05T12:31:27.000Z",
+      "leadH": 3.9,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Panadugama",
+      "step": "alert",
+      "at": "2026-12-05T13:33:07.000Z",
+      "leadH": 2,
+      "needH": 2,
+      "caught": false
+     },
+     {
+      "station": "Padiyathalawa",
+      "step": "alert",
+      "at": "2026-12-05T15:35:20.000Z",
+      "leadH": 1,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Thalgahagoda",
+      "step": "alert",
+      "at": "2026-12-06T05:48:10.000Z",
+      "leadH": 0,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Panadugama",
+      "step": "alert",
+      "at": "2026-12-06T12:31:57.000Z",
+      "leadH": 3,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Urawa",
+      "step": "alert",
+      "at": "2026-12-06T12:32:04.000Z",
+      "leadH": 0,
+      "needH": 2,
+      "caught": false
+     },
+     {
+      "station": "Panadugama",
+      "step": "minor",
+      "at": "2026-12-06T17:31:31.000Z",
+      "leadH": 6.9,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Manampitiya",
+      "step": "minor",
+      "at": "2026-12-06T17:32:03.000Z",
+      "leadH": 17,
+      "needH": 12,
+      "caught": true
+     },
+     {
+      "station": "Horowpothana",
+      "step": "alert",
+      "at": "2026-12-06T17:34:34.000Z",
+      "leadH": 11.8,
+      "needH": 6,
+      "caught": true
+     },
+     {
+      "station": "Thalgahagoda",
+      "step": "minor",
+      "at": "2026-12-07T06:30:26.000Z",
+      "leadH": 2.9,
+      "needH": 12,
+      "caught": false
+     },
+     {
+      "station": "Moragaswewa",
+      "step": "alert",
+      "at": "2026-12-07T16:34:14.000Z",
+      "leadH": 12,
+      "needH": 6,
+      "caught": true
+     },
+     {
+      "station": "Padiyathalawa",
+      "step": "alert",
+      "at": "2026-12-08T09:33:20.000Z",
+      "leadH": 0,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Moragaswewa",
+      "step": "minor",
+      "at": "2026-12-08T10:31:12.000Z",
+      "leadH": 5,
+      "needH": 12,
+      "caught": false
+     },
+     {
+      "station": "Peradeniya",
+      "step": "alert",
+      "at": "2026-12-08T10:31:16.000Z",
+      "leadH": 0,
+      "needH": 2,
+      "caught": false
+     },
+     {
+      "station": "Thaldena",
+      "step": "alert",
+      "at": "2026-12-08T14:34:53.000Z",
+      "leadH": 0,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Padiyathalawa",
+      "step": "minor",
+      "at": "2026-12-08T17:37:58.000Z",
+      "leadH": 0,
+      "needH": 12,
+      "caught": false
+     },
+     {
+      "station": "Moragaswewa",
+      "step": "major",
+      "at": "2026-12-08T18:31:44.000Z",
+      "leadH": 0,
+      "needH": 12,
+      "caught": false
+     },
+     {
+      "station": "Padiyathalawa",
+      "step": "alert",
+      "at": "2026-12-09T01:57:42.000Z",
+      "leadH": 1.3,
+      "needH": 6,
+      "caught": false
+     },
+     {
+      "station": "Padiyathalawa",
+      "step": "minor",
+      "at": "2026-12-09T01:57:42.000Z",
+      "leadH": 1.3,
+      "needH": 12,
+      "caught": false
+     },
+     {
+      "station": "Padiyathalawa",
+      "step": "major",
+      "at": "2026-12-09T02:33:41.000Z",
+      "leadH": 0,
+      "needH": 12,
+      "caught": false
+     },
+     {
+      "station": "Manampitiya",
+      "step": "alert",
+      "at": "2026-12-12T18:36:21.000Z",
+      "leadH": 54.9,
+      "needH": 6,
+      "caught": true
+     },
+     {
+      "station": "Manampitiya",
+      "step": "minor",
+      "at": "2026-12-13T00:31:11.000Z",
+      "leadH": 3.9,
+      "needH": 12,
+      "caught": false
+     },
+     {
+      "station": "Urawa",
+      "step": "alert",
+      "at": "2026-12-14T14:47:01.000Z",
+      "leadH": 0,
+      "needH": 2,
+      "caught": false
+     },
+     {
+      "station": "Urawa",
+      "step": "minor",
+      "at": "2026-12-14T14:47:01.000Z",
+      "leadH": 0,
+      "needH": 2,
+      "caught": false
+     },
+     {
+      "station": "Panadugama",
+      "step": "alert",
+      "at": "2026-12-14T23:43:29.000Z",
+      "leadH": 3,
+      "needH": 2,
+      "caught": true
+     },
+     {
+      "station": "Moraketiya",
+      "step": "alert",
+      "at": "2026-12-15T01:42:43.000Z",
+      "leadH": 0,
+      "needH": 6,
+      "caught": false
+     }
+    ]
+   },
+   "targetText": "at least 80% warned in time"
+  },
+  {
+   "id": 2,
+   "key": "falseAlarms",
+   "value": 85.3,
+   "unit": "%",
+   "target": 60,
+   "met": false,
+   "n": 156,
+   "parts": [
+    {
+     "key": "possible",
+     "value": 85.3,
+     "target": 60,
+     "n": 102,
+     "met": false
+    },
+    {
+     "key": "likely",
+     "value": 53.7,
+     "target": 25,
+     "n": 54,
+     "met": false
+    }
+   ],
+   "detail": {
+    "falseAlarms": 116,
+    "gaugeDays": 836,
+    "falseAlarmsPerGaugeDay": 0.14,
+    "possible": {
+     "n": 102,
+     "didNot": 87
+    },
+    "likely": {
+     "n": 54,
+     "didNot": 29
+    }
+   },
+   "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
+  },
+  {
+   "id": 3,
+   "key": "honest",
+   "value": 57.1,
+   "unit": "%",
+   "target": 10,
+   "met": false,
+   "n": 42336,
+   "parts": [
+    {
+     "key": "0-10",
+     "value": 1.2,
+     "shown": 0.1,
+     "target": 10,
+     "n": 40550,
+     "met": true
+    },
+    {
+     "key": "10-20",
+     "value": 12,
+     "shown": 11.6,
+     "target": 10,
+     "n": 777,
+     "met": true
+    },
+    {
+     "key": "20-30",
+     "value": 22.9,
+     "shown": 22.3,
+     "target": 10,
+     "n": 340,
+     "met": true
+    },
+    {
+     "key": "30-50",
+     "value": 31.3,
+     "shown": 33.5,
+     "target": 10,
+     "n": 470,
+     "met": true
+    },
+    {
+     "key": "50-70",
+     "value": 35.3,
+     "shown": 56.6,
+     "target": 10,
+     "n": 139,
+     "met": false
+    },
+    {
+     "key": "70-90",
+     "value": 43.9,
+     "shown": 75.4,
+     "target": 10,
+     "n": 41,
+     "met": false
+    },
+    {
+     "key": "90-100",
+     "value": 68.4,
+     "shown": 95.8,
+     "target": 10,
+     "n": 19,
+     "met": false
+    }
+   ],
+   "detail": {
+    "bins": [
+     {
+      "from": 0,
+      "to": 0.1,
+      "n": 40550,
+      "shownPct": 0.1,
+      "observedPct": 1.2,
+      "met": true
+     },
+     {
+      "from": 0.1,
+      "to": 0.2,
+      "n": 777,
+      "shownPct": 11.6,
+      "observedPct": 12,
+      "met": true
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 340,
+      "shownPct": 22.3,
+      "observedPct": 22.9,
+      "met": true
+     },
+     {
+      "from": 0.3,
+      "to": 0.5,
+      "n": 470,
+      "shownPct": 33.5,
+      "observedPct": 31.3,
+      "met": true
+     },
+     {
+      "from": 0.5,
+      "to": 0.7,
+      "n": 139,
+      "shownPct": 56.6,
+      "observedPct": 35.3,
+      "met": false
+     },
+     {
+      "from": 0.7,
+      "to": 0.9,
+      "n": 41,
+      "shownPct": 75.4,
+      "observedPct": 43.9,
+      "met": false
+     },
+     {
+      "from": 0.9,
+      "to": 1,
+      "n": 19,
+      "shownPct": 95.8,
+      "observedPct": 68.4,
+      "met": false
+     }
+    ],
+    "groupsJudged": 7,
+    "groupsOk": 4
+   },
+   "targetText": "within 10 points in every group with 10+ cases"
+  },
+  {
+   "id": 4,
+   "key": "skill",
+   "value": 19,
+   "unit": "%",
+   "target": 30,
+   "met": false,
+   "n": 73895,
+   "parts": [
+    {
+     "key": "h1",
+     "value": 24.6,
+     "target": 30,
+     "n": 17430,
+     "met": false
+    },
+    {
+     "key": "h3",
+     "value": 22.8,
+     "target": 30,
+     "n": 17341,
+     "met": false
+    },
+    {
+     "key": "h6",
+     "value": 19,
+     "target": 30,
+     "n": 17210,
+     "met": false
+    },
+    {
+     "key": "h12",
+     "value": 12.3,
+     "target": 20,
+     "n": 11050,
+     "met": false
+    },
+    {
+     "key": "h24",
+     "value": 4,
+     "target": 10,
+     "n": 10864,
+     "met": false
+    },
+    {
+     "key": "worstPhase",
+     "value": 5.4,
+     "target": 0,
+     "n": 70950,
+     "met": true
+    }
+   ],
+   "detail": {
+    "phases": {
+     "rising": {
+      "n": 10869,
+      "skill": 17.2,
+      "horizons": 5
+     },
+     "slow rise": {
+      "n": 8917,
+      "skill": 10.7,
+      "horizons": 5
+     },
+     "calm": {
+      "n": 16260,
+      "skill": 5.4,
+      "horizons": 5
+     },
+     "slow fall": {
+      "n": 20732,
+      "skill": 12.8,
+      "horizons": 5
+     },
+     "falling": {
+      "n": 14172,
+      "skill": 23.8,
+      "horizons": 5
+     }
+    }
+   },
+   "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+  },
+  {
+   "id": 5,
+   "key": "bias",
+   "value": -0.19,
+   "unit": "ft",
+   "target": 0.25,
+   "met": false,
+   "n": 11050,
+   "parts": [
+    {
+     "key": "rising",
+     "value": 0.23,
+     "target": 0.25,
+     "n": 1669,
+     "met": true
+    },
+    {
+     "key": "slow rise",
+     "value": -0.22,
+     "target": 0.25,
+     "n": 1371,
+     "met": true
+    },
+    {
+     "key": "calm",
+     "value": -0.17,
+     "target": 0.25,
+     "n": 2351,
+     "met": true
+    },
+    {
+     "key": "slow fall",
+     "value": -0.17,
+     "target": 0.25,
+     "n": 3114,
+     "met": true
+    },
+    {
+     "key": "falling",
+     "value": -0.64,
+     "target": 0.25,
+     "n": 2097,
+     "met": false
+    }
+   ],
+   "detail": {},
+   "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+  },
+  {
+   "id": 6,
+   "key": "coverage",
+   "value": 74.4,
+   "unit": "%",
+   "target": "75-85",
+   "met": false,
+   "n": 73895,
+   "parts": [
+    {
+     "key": "h1",
+     "value": 74.9,
+     "target": "75-85",
+     "n": 17430,
+     "met": false
+    },
+    {
+     "key": "h3",
+     "value": 77.7,
+     "target": "75-85",
+     "n": 17341,
+     "met": true
+    },
+    {
+     "key": "h6",
+     "value": 75.8,
+     "target": "75-85",
+     "n": 17210,
+     "met": true
+    },
+    {
+     "key": "h12",
+     "value": 71.1,
+     "target": "75-85",
+     "n": 11050,
+     "met": false
+    },
+    {
+     "key": "h24",
+     "value": 69.3,
+     "target": "75-85",
+     "n": 10864,
+     "met": false
+    }
+   ],
+   "detail": {},
+   "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+  },
+  {
+   "id": 7,
+   "key": "fastRises",
+   "value": 78.8,
+   "unit": "%",
+   "target": 95,
+   "met": false,
+   "n": 1890,
+   "parts": [
+    {
+     "key": "called",
+     "value": 78.8,
+     "target": 95,
+     "n": 1890,
+     "met": false
+    }
+   ],
+   "detail": {},
+   "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+  },
+  {
+   "id": 8,
+   "key": "risingRight",
+   "value": 60.6,
+   "unit": "%",
+   "target": 75,
+   "met": false,
+   "n": 8131,
+   "parts": [
+    {
+     "key": "right",
+     "value": 60.6,
+     "target": 75,
+     "n": 8131,
+     "met": false
+    }
+   ],
+   "detail": {},
+   "targetText": "at least 75% of Rising calls were followed by a rise"
+  },
+  {
+   "id": 9,
+   "key": "inputs",
+   "value": 24,
+   "unit": "hours",
+   "target": 24,
+   "met": false,
+   "n": 29,
+   "parts": [
+    {
+     "key": "hours",
+     "value": 24,
+     "target": 24,
+     "n": 29,
+     "met": false,
+     "worst": 7
+    },
+    {
+     "key": "gaugesPerHour",
+     "value": 57,
+     "target": null,
+     "n": 668,
+     "met": null
+    },
+    {
+     "key": "flaggedShare",
+     "value": 1.6,
+     "target": null,
+     "n": 37940,
+     "met": null
+    }
+   ],
+   "detail": {
+    "runs": 37940,
+    "flaggedRuns": 626
+   },
+   "targetText": "forecasts in all 24 hours of every day"
+  },
+  {
+   "id": 10,
+   "key": "people",
+   "value": 74.4,
+   "unit": "%",
+   "target": 70,
+   "met": true,
+   "n": 254,
+   "parts": [
+    {
+     "key": "agree",
+     "value": 74.4,
+     "target": 70,
+     "n": 254,
+     "met": true
+    }
+   ],
+   "detail": {
+    "yes": 189,
+    "worse": 46,
+    "better": 19,
+    "source": "answers"
+   },
+   "targetText": "at least 70% of people say the forecast matches what they see"
+  }
+ ],
+ "stormDays": [
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-21",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14",
+  "2026-12-15"
+ ],
+ "storm": {
+  "days": 20,
+  "kpis": [
+   {
+    "id": 1,
+    "key": "warned",
+    "value": 40.9,
+    "unit": "%",
+    "target": 80,
+    "met": false,
+    "n": 44,
+    "parts": [
+     {
+      "key": "caught",
+      "value": 40.9,
+      "target": 80,
+      "n": 44,
+      "met": false
+     }
+    ],
+    "detail": {
+     "events": 44,
+     "caught": 18,
+     "medianLeadH": 3,
+     "medianLeadWhenCaughtH": 6.6,
+     "byStep": {
+      "alert": {
+       "n": 33,
+       "caught": 15
+      },
+      "minor": {
+       "n": 9,
+       "caught": 3
+      },
+      "major": {
+       "n": 2,
+       "caught": 0
+      }
+     },
+     "leadNeeded": {
+      "bigAlertH": 6,
+      "bigOtherH": 12,
+      "fastH": 2
+     },
+     "list": [
+      {
+       "station": "Dunamale",
+       "step": "alert",
+       "at": "2026-11-24T15:33:14.000Z",
+       "leadH": 4.9,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Peradeniya",
+       "step": "alert",
+       "at": "2026-11-25T14:34:28.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Dunamale",
+       "step": "alert",
+       "at": "2026-11-25T15:33:50.000Z",
+       "leadH": 28.9,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Magura",
+       "step": "alert",
+       "at": "2026-11-26T12:30:49.000Z",
+       "leadH": 1.7,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Moraketiya",
+       "step": "alert",
+       "at": "2026-11-26T12:38:31.000Z",
+       "leadH": 1,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Holombuwa",
+       "step": "alert",
+       "at": "2026-11-26T13:31:48.000Z",
+       "leadH": 3.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-11-27T17:37:18.000Z",
+       "leadH": 5.8,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-11-29T11:33:58.000Z",
+       "leadH": 1,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "minor",
+       "at": "2026-11-29T15:37:47.000Z",
+       "leadH": 5.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Magura",
+       "step": "alert",
+       "at": "2026-12-02T12:33:21.000Z",
+       "leadH": 3.9,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-02T13:31:44.000Z",
+       "leadH": 3.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Dunamale",
+       "step": "alert",
+       "at": "2026-12-02T18:33:14.000Z",
+       "leadH": 5.7,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-12-03T12:36:32.000Z",
+       "leadH": 6,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-03T13:41:54.000Z",
+       "leadH": 28.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Thawalama",
+       "step": "alert",
+       "at": "2026-12-03T15:33:39.000Z",
+       "leadH": 2.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Magura",
+       "step": "alert",
+       "at": "2026-12-03T15:38:06.000Z",
+       "leadH": 3.7,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-04T13:40:30.000Z",
+       "leadH": 52,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-12-06T05:48:10.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-06T12:31:57.000Z",
+       "leadH": 3,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-06T12:32:04.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "minor",
+       "at": "2026-12-06T17:31:31.000Z",
+       "leadH": 6.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "minor",
+       "at": "2026-12-06T17:32:03.000Z",
+       "leadH": 17,
+       "needH": 12,
+       "caught": true
+      },
+      {
+       "station": "Horowpothana",
+       "step": "alert",
+       "at": "2026-12-06T17:34:34.000Z",
+       "leadH": 11.8,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "minor",
+       "at": "2026-12-07T06:30:26.000Z",
+       "leadH": 2.9,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "alert",
+       "at": "2026-12-07T16:34:14.000Z",
+       "leadH": 12,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-08T09:33:20.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "minor",
+       "at": "2026-12-08T10:31:12.000Z",
+       "leadH": 5,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Peradeniya",
+       "step": "alert",
+       "at": "2026-12-08T10:31:16.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Thaldena",
+       "step": "alert",
+       "at": "2026-12-08T14:34:53.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "minor",
+       "at": "2026-12-08T17:37:58.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "major",
+       "at": "2026-12-08T18:31:44.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-09T01:57:42.000Z",
+       "leadH": 1.3,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "minor",
+       "at": "2026-12-09T01:57:42.000Z",
+       "leadH": 1.3,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "major",
+       "at": "2026-12-09T02:33:41.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Manampitiya",
+       "step": "alert",
+       "at": "2026-12-12T18:36:21.000Z",
+       "leadH": 24,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "minor",
+       "at": "2026-12-13T00:31:11.000Z",
+       "leadH": 3.9,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "minor",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-14T23:43:29.000Z",
+       "leadH": 3,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Moraketiya",
+       "step": "alert",
+       "at": "2026-12-15T01:42:43.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      }
+     ]
+    },
+    "targetText": "at least 80% warned in time"
+   },
+   {
+    "id": 2,
+    "key": "falseAlarms",
+    "value": 83.5,
+    "unit": "%",
+    "target": 60,
+    "met": false,
+    "n": 139,
+    "parts": [
+     {
+      "key": "possible",
+      "value": 83.5,
+      "target": 60,
+      "n": 91,
+      "met": false
+     },
+     {
+      "key": "likely",
+      "value": 54.2,
+      "target": 25,
+      "n": 48,
+      "met": false
+     }
+    ],
+    "detail": {
+     "falseAlarms": 102,
+     "gaugeDays": 576,
+     "falseAlarmsPerGaugeDay": 0.18,
+     "possible": {
+      "n": 91,
+      "didNot": 76
+     },
+     "likely": {
+      "n": 48,
+      "didNot": 26
+     }
+    },
+    "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
+   },
+   {
+    "id": 3,
+    "key": "honest",
+    "value": 57.1,
+    "unit": "%",
+    "target": 10,
+    "met": false,
+    "n": 29312,
+    "parts": [
+     {
+      "key": "0-10",
+      "value": 1.6,
+      "shown": 0.1,
+      "target": 10,
+      "n": 27713,
+      "met": true
+     },
+     {
+      "key": "10-20",
+      "value": 12.6,
+      "shown": 11.6,
+      "target": 10,
+      "n": 690,
+      "met": true
+     },
+     {
+      "key": "20-30",
+      "value": 26.6,
+      "shown": 22.2,
+      "target": 10,
+      "n": 289,
+      "met": true
+     },
+     {
+      "key": "30-50",
+      "value": 31.7,
+      "shown": 33.3,
+      "target": 10,
+      "n": 429,
+      "met": true
+     },
+     {
+      "key": "50-70",
+      "value": 35.1,
+      "shown": 56.8,
+      "target": 10,
+      "n": 134,
+      "met": false
+     },
+     {
+      "key": "70-90",
+      "value": 41,
+      "shown": 75.3,
+      "target": 10,
+      "n": 39,
+      "met": false
+     },
+     {
+      "key": "90-100",
+      "value": 66.7,
+      "shown": 95.8,
+      "target": 10,
+      "n": 18,
+      "met": false
+     }
+    ],
+    "detail": {
+     "bins": [
+      {
+       "from": 0,
+       "to": 0.1,
+       "n": 27713,
+       "shownPct": 0.1,
+       "observedPct": 1.6,
+       "met": true
+      },
+      {
+       "from": 0.1,
+       "to": 0.2,
+       "n": 690,
+       "shownPct": 11.6,
+       "observedPct": 12.6,
+       "met": true
+      },
+      {
+       "from": 0.2,
+       "to": 0.3,
+       "n": 289,
+       "shownPct": 22.2,
+       "observedPct": 26.6,
+       "met": true
+      },
+      {
+       "from": 0.3,
+       "to": 0.5,
+       "n": 429,
+       "shownPct": 33.3,
+       "observedPct": 31.7,
+       "met": true
+      },
+      {
+       "from": 0.5,
+       "to": 0.7,
+       "n": 134,
+       "shownPct": 56.8,
+       "observedPct": 35.1,
+       "met": false
+      },
+      {
+       "from": 0.7,
+       "to": 0.9,
+       "n": 39,
+       "shownPct": 75.3,
+       "observedPct": 41,
+       "met": false
+      },
+      {
+       "from": 0.9,
+       "to": 1,
+       "n": 18,
+       "shownPct": 95.8,
+       "observedPct": 66.7,
+       "met": false
+      }
+     ],
+     "groupsJudged": 7,
+     "groupsOk": 4
+    },
+    "targetText": "within 10 points in every group with 10+ cases"
+   },
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 18.6,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 51954,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 25.6,
+      "target": 30,
+      "n": 12331,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 22.6,
+      "target": 30,
+      "n": 12239,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 18.6,
+      "target": 30,
+      "n": 12125,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 11.3,
+      "target": 20,
+      "n": 7730,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 1.2,
+      "target": 10,
+      "n": 7529,
+      "met": false
+     },
+     {
+      "key": "worstPhase",
+      "value": 5.2,
+      "target": 0,
+      "n": 49994,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 9627,
+       "skill": 17.6,
+       "horizons": 5
+      },
+      "slow rise": {
+       "n": 6779,
+       "skill": 11.2,
+       "horizons": 5
+      },
+      "calm": {
+       "n": 9813,
+       "skill": 5.2,
+       "horizons": 5
+      },
+      "slow fall": {
+       "n": 12625,
+       "skill": 11.3,
+       "horizons": 5
+      },
+      "falling": {
+       "n": 11150,
+       "skill": 21.2,
+       "horizons": 5
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.33,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 7730,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.25,
+      "target": 0.25,
+      "n": 1495,
+      "met": true
+     },
+     {
+      "key": "slow rise",
+      "value": -0.3,
+      "target": 0.25,
+      "n": 1046,
+      "met": false
+     },
+     {
+      "key": "calm",
+      "value": -0.36,
+      "target": 0.25,
+      "n": 1451,
+      "met": false
+     },
+     {
+      "key": "slow fall",
+      "value": -0.43,
+      "target": 0.25,
+      "n": 1827,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.81,
+      "target": 0.25,
+      "n": 1612,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 71.3,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 51954,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 72.8,
+      "target": "75-85",
+      "n": 12331,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 74,
+      "target": "75-85",
+      "n": 12239,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 72,
+      "target": "75-85",
+      "n": 12125,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 67.6,
+      "target": "75-85",
+      "n": 7730,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 67,
+      "target": "75-85",
+      "n": 7529,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 80.9,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 1701,
+    "parts": [
+     {
+      "key": "called",
+      "value": 80.9,
+      "target": 95,
+      "n": 1701,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 63.1,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 6653,
+    "parts": [
+     {
+      "key": "right",
+      "value": 63.1,
+      "target": 75,
+      "n": 6653,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   },
+   {
+    "id": 9,
+    "key": "inputs",
+    "value": 24,
+    "unit": "hours",
+    "target": 24,
+    "met": false,
+    "n": 20,
+    "parts": [
+     {
+      "key": "hours",
+      "value": 24,
+      "target": 24,
+      "n": 20,
+      "met": false,
+      "worst": 13
+     },
+     {
+      "key": "gaugesPerHour",
+      "value": 56,
+      "target": null,
+      "n": 469,
+      "met": null
+     },
+     {
+      "key": "flaggedShare",
+      "value": 1.6,
+      "target": null,
+      "n": 26711,
+      "met": null
+     }
+    ],
+    "detail": {
+     "runs": 26711,
+     "flaggedRuns": 423
+    },
+    "targetText": "forecasts in all 24 hours of every day"
+   },
+   {
+    "id": 10,
+    "key": "people",
+    "value": 76.3,
+    "unit": "%",
+    "target": 70,
+    "met": true,
+    "n": 219,
+    "parts": [
+     {
+      "key": "agree",
+      "value": 76.3,
+      "target": 70,
+      "n": 219,
+      "met": true
+     }
+    ],
+    "detail": {
+     "yes": 167,
+     "worse": 35,
+     "better": 17,
+     "source": "answers"
+    },
+    "targetText": "at least 70% of people say the forecast matches what they see"
+   }
+  ],
+  "summary": {
+   "met": 1,
+   "assessable": 10,
+   "total": 10,
+   "notJudged": 0
+  }
+ },
+ "variants": {
+  "copy": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 19,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 73895,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 24.6,
+      "target": 30,
+      "n": 17430,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 22.8,
+      "target": 30,
+      "n": 17341,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 19,
+      "target": 30,
+      "n": 17210,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 12.3,
+      "target": 20,
+      "n": 11050,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 4,
+      "target": 10,
+      "n": 10864,
+      "met": false
+     },
+     {
+      "key": "worstPhase",
+      "value": 5.4,
+      "target": 0,
+      "n": 70950,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 10869,
+       "skill": 17.2,
+       "horizons": 5
+      },
+      "slow rise": {
+       "n": 8917,
+       "skill": 10.7,
+       "horizons": 5
+      },
+      "calm": {
+       "n": 16260,
+       "skill": 5.4,
+       "horizons": 5
+      },
+      "slow fall": {
+       "n": 20732,
+       "skill": 12.8,
+       "horizons": 5
+      },
+      "falling": {
+       "n": 14172,
+       "skill": 23.8,
+       "horizons": 5
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.19,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 11050,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.23,
+      "target": 0.25,
+      "n": 1669,
+      "met": true
+     },
+     {
+      "key": "slow rise",
+      "value": -0.22,
+      "target": 0.25,
+      "n": 1371,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.17,
+      "target": 0.25,
+      "n": 2351,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.17,
+      "target": 0.25,
+      "n": 3114,
+      "met": true
+     },
+     {
+      "key": "falling",
+      "value": -0.64,
+      "target": 0.25,
+      "n": 2097,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 74.4,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 73895,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 74.9,
+      "target": "75-85",
+      "n": 17430,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 77.7,
+      "target": "75-85",
+      "n": 17341,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 75.8,
+      "target": "75-85",
+      "n": 17210,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 71.1,
+      "target": "75-85",
+      "n": 11050,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 69.3,
+      "target": "75-85",
+      "n": 10864,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 78.8,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 1890,
+    "parts": [
+     {
+      "key": "called",
+      "value": 78.8,
+      "target": 95,
+      "n": 1890,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 60.6,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 8131,
+    "parts": [
+     {
+      "key": "right",
+      "value": 60.6,
+      "target": 75,
+      "n": 8131,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "ground-rain": [
+   {
+    "id": 1,
+    "key": "warned",
+    "value": 45.8,
+    "unit": "%",
+    "target": 80,
+    "met": false,
+    "n": 48,
+    "parts": [
+     {
+      "key": "caught",
+      "value": 45.8,
+      "target": 80,
+      "n": 48,
+      "met": false
+     }
+    ],
+    "detail": {
+     "events": 48,
+     "caught": 22,
+     "medianLeadH": 3.4,
+     "medianLeadWhenCaughtH": 6.5,
+     "byStep": {
+      "alert": {
+       "n": 37,
+       "caught": 19
+      },
+      "minor": {
+       "n": 9,
+       "caught": 3
+      },
+      "major": {
+       "n": 2,
+       "caught": 0
+      }
+     },
+     "leadNeeded": {
+      "bigAlertH": 6,
+      "bigOtherH": 12,
+      "fastH": 2
+     },
+     "list": [
+      {
+       "station": "Moraketiya",
+       "step": "alert",
+       "at": "2026-11-26T12:38:31.000Z",
+       "leadH": 1,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Holombuwa",
+       "step": "alert",
+       "at": "2026-11-26T13:31:48.000Z",
+       "leadH": 6,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-11-27T17:37:18.000Z",
+       "leadH": 5.8,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-11-29T11:33:58.000Z",
+       "leadH": 2.7,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "minor",
+       "at": "2026-11-29T15:37:47.000Z",
+       "leadH": 5.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-11-29T20:35:15.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Magura",
+       "step": "alert",
+       "at": "2026-12-02T12:33:21.000Z",
+       "leadH": 3.9,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-02T13:31:44.000Z",
+       "leadH": 3.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Dunamale",
+       "step": "alert",
+       "at": "2026-12-02T18:33:14.000Z",
+       "leadH": 5.7,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-12-03T12:36:32.000Z",
+       "leadH": 6,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-03T13:41:54.000Z",
+       "leadH": 28.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Thawalama",
+       "step": "alert",
+       "at": "2026-12-03T15:33:39.000Z",
+       "leadH": 4,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Magura",
+       "step": "alert",
+       "at": "2026-12-03T15:38:06.000Z",
+       "leadH": 3.7,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-04T13:40:30.000Z",
+       "leadH": 52,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "alert",
+       "at": "2026-12-05T12:31:27.000Z",
+       "leadH": 3.9,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-05T13:33:07.000Z",
+       "leadH": 2,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-05T15:35:20.000Z",
+       "leadH": 1,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-12-06T05:48:10.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-06T12:31:57.000Z",
+       "leadH": 3,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-06T12:32:04.000Z",
+       "leadH": 2.8,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "minor",
+       "at": "2026-12-06T17:31:31.000Z",
+       "leadH": 6.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "minor",
+       "at": "2026-12-06T17:32:03.000Z",
+       "leadH": 17,
+       "needH": 12,
+       "caught": true
+      },
+      {
+       "station": "Horowpothana",
+       "step": "alert",
+       "at": "2026-12-06T17:34:34.000Z",
+       "leadH": 11.8,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "minor",
+       "at": "2026-12-07T06:30:26.000Z",
+       "leadH": 2.9,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "alert",
+       "at": "2026-12-07T16:34:14.000Z",
+       "leadH": 12,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-08T09:33:20.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "minor",
+       "at": "2026-12-08T10:31:12.000Z",
+       "leadH": 5,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Peradeniya",
+       "step": "alert",
+       "at": "2026-12-08T10:31:16.000Z",
+       "leadH": 1,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Thaldena",
+       "step": "alert",
+       "at": "2026-12-08T14:34:53.000Z",
+       "leadH": 0.8,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "minor",
+       "at": "2026-12-08T17:37:58.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "major",
+       "at": "2026-12-08T18:31:44.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-09T01:57:42.000Z",
+       "leadH": 1.3,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "minor",
+       "at": "2026-12-09T01:57:42.000Z",
+       "leadH": 1.3,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "major",
+       "at": "2026-12-09T02:33:41.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Manampitiya",
+       "step": "alert",
+       "at": "2026-12-12T18:36:21.000Z",
+       "leadH": 54.9,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "minor",
+       "at": "2026-12-13T00:31:11.000Z",
+       "leadH": 3.9,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 2.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "minor",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-14T23:43:29.000Z",
+       "leadH": 3,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Moraketiya",
+       "step": "alert",
+       "at": "2026-12-15T01:42:43.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      }
+     ]
+    },
+    "targetText": "at least 80% warned in time",
+    "baseline": {
+     "value": 37.5,
+     "n": 48,
+     "met": false,
+     "parts": [
+      {
+       "key": "caught",
+       "value": 37.5,
+       "n": 48,
+       "met": false
+      }
+     ],
+     "detail": {
+      "events": 48,
+      "caught": 18,
+      "medianLeadH": 3,
+      "medianLeadWhenCaughtH": 6.6,
+      "byStep": {
+       "alert": {
+        "n": 37,
+        "caught": 15
+       },
+       "minor": {
+        "n": 9,
+        "caught": 3
+       },
+       "major": {
+        "n": 2,
+        "caught": 0
+       }
+      },
+      "leadNeeded": {
+       "bigAlertH": 6,
+       "bigOtherH": 12,
+       "fastH": 2
+      },
+      "list": [
+       {
+        "station": "Moraketiya",
+        "step": "alert",
+        "at": "2026-11-26T12:38:31.000Z",
+        "leadH": 1,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Holombuwa",
+        "step": "alert",
+        "at": "2026-11-26T13:31:48.000Z",
+        "leadH": 3.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-11-27T17:37:18.000Z",
+        "leadH": 5.8,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-11-29T11:33:58.000Z",
+        "leadH": 1,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "minor",
+        "at": "2026-11-29T15:37:47.000Z",
+        "leadH": 5.1,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-11-29T20:35:15.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Magura",
+        "step": "alert",
+        "at": "2026-12-02T12:33:21.000Z",
+        "leadH": 3.9,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-02T13:31:44.000Z",
+        "leadH": 3.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Dunamale",
+        "step": "alert",
+        "at": "2026-12-02T18:33:14.000Z",
+        "leadH": 5.7,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-12-03T12:36:32.000Z",
+        "leadH": 6,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-03T13:41:54.000Z",
+        "leadH": 28.1,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Thawalama",
+        "step": "alert",
+        "at": "2026-12-03T15:33:39.000Z",
+        "leadH": 2.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Magura",
+        "step": "alert",
+        "at": "2026-12-03T15:38:06.000Z",
+        "leadH": 3.7,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-04T13:40:30.000Z",
+        "leadH": 52,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "alert",
+        "at": "2026-12-05T12:31:27.000Z",
+        "leadH": 3.9,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-05T13:33:07.000Z",
+        "leadH": 2,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-05T15:35:20.000Z",
+        "leadH": 1,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-12-06T05:48:10.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-06T12:31:57.000Z",
+        "leadH": 3,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-06T12:32:04.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "minor",
+        "at": "2026-12-06T17:31:31.000Z",
+        "leadH": 6.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "minor",
+        "at": "2026-12-06T17:32:03.000Z",
+        "leadH": 17,
+        "needH": 12,
+        "caught": true
+       },
+       {
+        "station": "Horowpothana",
+        "step": "alert",
+        "at": "2026-12-06T17:34:34.000Z",
+        "leadH": 11.8,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "minor",
+        "at": "2026-12-07T06:30:26.000Z",
+        "leadH": 2.9,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "alert",
+        "at": "2026-12-07T16:34:14.000Z",
+        "leadH": 12,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-08T09:33:20.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "minor",
+        "at": "2026-12-08T10:31:12.000Z",
+        "leadH": 5,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Peradeniya",
+        "step": "alert",
+        "at": "2026-12-08T10:31:16.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Thaldena",
+        "step": "alert",
+        "at": "2026-12-08T14:34:53.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "minor",
+        "at": "2026-12-08T17:37:58.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "major",
+        "at": "2026-12-08T18:31:44.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-09T01:57:42.000Z",
+        "leadH": 1.3,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "minor",
+        "at": "2026-12-09T01:57:42.000Z",
+        "leadH": 1.3,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "major",
+        "at": "2026-12-09T02:33:41.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Manampitiya",
+        "step": "alert",
+        "at": "2026-12-12T18:36:21.000Z",
+        "leadH": 54.9,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "minor",
+        "at": "2026-12-13T00:31:11.000Z",
+        "leadH": 3.9,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "minor",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-14T23:43:29.000Z",
+        "leadH": 3,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Moraketiya",
+        "step": "alert",
+        "at": "2026-12-15T01:42:43.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       }
+      ]
+     }
+    },
+    "runsLogged": 37288
+   },
+   {
+    "id": 2,
+    "key": "falseAlarms",
+    "value": 83.9,
+    "unit": "%",
+    "target": 60,
+    "met": false,
+    "n": 191,
+    "parts": [
+     {
+      "key": "possible",
+      "value": 83.9,
+      "target": 60,
+      "n": 137,
+      "met": false
+     },
+     {
+      "key": "likely",
+      "value": 53.7,
+      "target": 25,
+      "n": 54,
+      "met": false
+     }
+    ],
+    "detail": {
+     "falseAlarms": 144,
+     "gaugeDays": 836,
+     "falseAlarmsPerGaugeDay": 0.17,
+     "possible": {
+      "n": 137,
+      "didNot": 115
+     },
+     "likely": {
+      "n": 54,
+      "didNot": 29
+     }
+    },
+    "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen",
+    "baseline": {
+     "value": 85.3,
+     "n": 156,
+     "met": false,
+     "parts": [
+      {
+       "key": "possible",
+       "value": 85.3,
+       "n": 102,
+       "met": false
+      },
+      {
+       "key": "likely",
+       "value": 53.7,
+       "n": 54,
+       "met": false
+      }
+     ],
+     "detail": {
+      "falseAlarms": 116,
+      "gaugeDays": 836,
+      "falseAlarmsPerGaugeDay": 0.14,
+      "possible": {
+       "n": 102,
+       "didNot": 87
+      },
+      "likely": {
+       "n": 54,
+       "didNot": 29
+      }
+     }
+    },
+    "runsLogged": 37288
+   },
+   {
+    "id": 3,
+    "key": "honest",
+    "value": 57.1,
+    "unit": "%",
+    "target": 10,
+    "met": false,
+    "n": 42336,
+    "parts": [
+     {
+      "key": "0-10",
+      "value": 1.1,
+      "shown": 0.1,
+      "target": 10,
+      "n": 40398,
+      "met": true
+     },
+     {
+      "key": "10-20",
+      "value": 11.9,
+      "shown": 11.6,
+      "target": 10,
+      "n": 756,
+      "met": true
+     },
+     {
+      "key": "20-30",
+      "value": 20.8,
+      "shown": 22.2,
+      "target": 10,
+      "n": 327,
+      "met": true
+     },
+     {
+      "key": "30-50",
+      "value": 29.3,
+      "shown": 36.8,
+      "target": 10,
+      "n": 656,
+      "met": true
+     },
+     {
+      "key": "50-70",
+      "value": 35.3,
+      "shown": 56.6,
+      "target": 10,
+      "n": 139,
+      "met": false
+     },
+     {
+      "key": "70-90",
+      "value": 43.9,
+      "shown": 75.4,
+      "target": 10,
+      "n": 41,
+      "met": false
+     },
+     {
+      "key": "90-100",
+      "value": 68.4,
+      "shown": 95.8,
+      "target": 10,
+      "n": 19,
+      "met": false
+     }
+    ],
+    "detail": {
+     "bins": [
+      {
+       "from": 0,
+       "to": 0.1,
+       "n": 40398,
+       "shownPct": 0.1,
+       "observedPct": 1.1,
+       "met": true
+      },
+      {
+       "from": 0.1,
+       "to": 0.2,
+       "n": 756,
+       "shownPct": 11.6,
+       "observedPct": 11.9,
+       "met": true
+      },
+      {
+       "from": 0.2,
+       "to": 0.3,
+       "n": 327,
+       "shownPct": 22.2,
+       "observedPct": 20.8,
+       "met": true
+      },
+      {
+       "from": 0.3,
+       "to": 0.5,
+       "n": 656,
+       "shownPct": 36.8,
+       "observedPct": 29.3,
+       "met": true
+      },
+      {
+       "from": 0.5,
+       "to": 0.7,
+       "n": 139,
+       "shownPct": 56.6,
+       "observedPct": 35.3,
+       "met": false
+      },
+      {
+       "from": 0.7,
+       "to": 0.9,
+       "n": 41,
+       "shownPct": 75.4,
+       "observedPct": 43.9,
+       "met": false
+      },
+      {
+       "from": 0.9,
+       "to": 1,
+       "n": 19,
+       "shownPct": 95.8,
+       "observedPct": 68.4,
+       "met": false
+      }
+     ],
+     "groupsJudged": 7,
+     "groupsOk": 4
+    },
+    "targetText": "within 10 points in every group with 10+ cases",
+    "baseline": {
+     "value": 57.1,
+     "n": 42336,
+     "met": false,
+     "parts": [
+      {
+       "key": "0-10",
+       "value": 1.2,
+       "n": 40550,
+       "met": true
+      },
+      {
+       "key": "10-20",
+       "value": 12,
+       "n": 777,
+       "met": true
+      },
+      {
+       "key": "20-30",
+       "value": 22.9,
+       "n": 340,
+       "met": true
+      },
+      {
+       "key": "30-50",
+       "value": 31.3,
+       "n": 470,
+       "met": true
+      },
+      {
+       "key": "50-70",
+       "value": 35.3,
+       "n": 139,
+       "met": false
+      },
+      {
+       "key": "70-90",
+       "value": 43.9,
+       "n": 41,
+       "met": false
+      },
+      {
+       "key": "90-100",
+       "value": 68.4,
+       "n": 19,
+       "met": false
+      }
+     ],
+     "detail": {
+      "bins": [
+       {
+        "from": 0,
+        "to": 0.1,
+        "n": 40550,
+        "shownPct": 0.1,
+        "observedPct": 1.2,
+        "met": true
+       },
+       {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 777,
+        "shownPct": 11.6,
+        "observedPct": 12,
+        "met": true
+       },
+       {
+        "from": 0.2,
+        "to": 0.3,
+        "n": 340,
+        "shownPct": 22.3,
+        "observedPct": 22.9,
+        "met": true
+       },
+       {
+        "from": 0.3,
+        "to": 0.5,
+        "n": 470,
+        "shownPct": 33.5,
+        "observedPct": 31.3,
+        "met": true
+       },
+       {
+        "from": 0.5,
+        "to": 0.7,
+        "n": 139,
+        "shownPct": 56.6,
+        "observedPct": 35.3,
+        "met": false
+       },
+       {
+        "from": 0.7,
+        "to": 0.9,
+        "n": 41,
+        "shownPct": 75.4,
+        "observedPct": 43.9,
+        "met": false
+       },
+       {
+        "from": 0.9,
+        "to": 1,
+        "n": 19,
+        "shownPct": 95.8,
+        "observedPct": 68.4,
+        "met": false
+       }
+      ],
+      "groupsJudged": 7,
+      "groupsOk": 4
+     }
+    },
+    "runsLogged": 37288
+   }
+  ],
+  "ground-rain-wide": [
+   {
+    "id": 1,
+    "key": "warned",
+    "value": 45.8,
+    "unit": "%",
+    "target": 80,
+    "met": false,
+    "n": 48,
+    "parts": [
+     {
+      "key": "caught",
+      "value": 45.8,
+      "target": 80,
+      "n": 48,
+      "met": false
+     }
+    ],
+    "detail": {
+     "events": 48,
+     "caught": 22,
+     "medianLeadH": 3.4,
+     "medianLeadWhenCaughtH": 6.5,
+     "byStep": {
+      "alert": {
+       "n": 37,
+       "caught": 19
+      },
+      "minor": {
+       "n": 9,
+       "caught": 3
+      },
+      "major": {
+       "n": 2,
+       "caught": 0
+      }
+     },
+     "leadNeeded": {
+      "bigAlertH": 6,
+      "bigOtherH": 12,
+      "fastH": 2
+     },
+     "list": [
+      {
+       "station": "Moraketiya",
+       "step": "alert",
+       "at": "2026-11-26T12:38:31.000Z",
+       "leadH": 1,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Holombuwa",
+       "step": "alert",
+       "at": "2026-11-26T13:31:48.000Z",
+       "leadH": 6,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-11-27T17:37:18.000Z",
+       "leadH": 5.8,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-11-29T11:33:58.000Z",
+       "leadH": 2.7,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "minor",
+       "at": "2026-11-29T15:37:47.000Z",
+       "leadH": 5.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-11-29T20:35:15.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Magura",
+       "step": "alert",
+       "at": "2026-12-02T12:33:21.000Z",
+       "leadH": 3.9,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-02T13:31:44.000Z",
+       "leadH": 3.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Dunamale",
+       "step": "alert",
+       "at": "2026-12-02T18:33:14.000Z",
+       "leadH": 5.7,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-12-03T12:36:32.000Z",
+       "leadH": 6,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-03T13:41:54.000Z",
+       "leadH": 28.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Thawalama",
+       "step": "alert",
+       "at": "2026-12-03T15:33:39.000Z",
+       "leadH": 4,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Magura",
+       "step": "alert",
+       "at": "2026-12-03T15:38:06.000Z",
+       "leadH": 3.7,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-04T13:40:30.000Z",
+       "leadH": 52,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "alert",
+       "at": "2026-12-05T12:31:27.000Z",
+       "leadH": 3.9,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-05T13:33:07.000Z",
+       "leadH": 2,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-05T15:35:20.000Z",
+       "leadH": 1,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "alert",
+       "at": "2026-12-06T05:48:10.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-06T12:31:57.000Z",
+       "leadH": 3,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-06T12:32:04.000Z",
+       "leadH": 2.8,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Panadugama",
+       "step": "minor",
+       "at": "2026-12-06T17:31:31.000Z",
+       "leadH": 6.9,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "minor",
+       "at": "2026-12-06T17:32:03.000Z",
+       "leadH": 17,
+       "needH": 12,
+       "caught": true
+      },
+      {
+       "station": "Horowpothana",
+       "step": "alert",
+       "at": "2026-12-06T17:34:34.000Z",
+       "leadH": 11.8,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Thalgahagoda",
+       "step": "minor",
+       "at": "2026-12-07T06:30:26.000Z",
+       "leadH": 2.9,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "alert",
+       "at": "2026-12-07T16:34:14.000Z",
+       "leadH": 12,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-08T09:33:20.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "minor",
+       "at": "2026-12-08T10:31:12.000Z",
+       "leadH": 5,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Peradeniya",
+       "step": "alert",
+       "at": "2026-12-08T10:31:16.000Z",
+       "leadH": 1,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Thaldena",
+       "step": "alert",
+       "at": "2026-12-08T14:34:53.000Z",
+       "leadH": 0.8,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "minor",
+       "at": "2026-12-08T17:37:58.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Moragaswewa",
+       "step": "major",
+       "at": "2026-12-08T18:31:44.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "alert",
+       "at": "2026-12-09T01:57:42.000Z",
+       "leadH": 1.3,
+       "needH": 6,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "minor",
+       "at": "2026-12-09T01:57:42.000Z",
+       "leadH": 1.3,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Padiyathalawa",
+       "step": "major",
+       "at": "2026-12-09T02:33:41.000Z",
+       "leadH": 0,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Manampitiya",
+       "step": "alert",
+       "at": "2026-12-12T18:36:21.000Z",
+       "leadH": 54.9,
+       "needH": 6,
+       "caught": true
+      },
+      {
+       "station": "Manampitiya",
+       "step": "minor",
+       "at": "2026-12-13T00:31:11.000Z",
+       "leadH": 3.9,
+       "needH": 12,
+       "caught": false
+      },
+      {
+       "station": "Urawa",
+       "step": "alert",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 2.1,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Urawa",
+       "step": "minor",
+       "at": "2026-12-14T14:47:01.000Z",
+       "leadH": 0,
+       "needH": 2,
+       "caught": false
+      },
+      {
+       "station": "Panadugama",
+       "step": "alert",
+       "at": "2026-12-14T23:43:29.000Z",
+       "leadH": 3,
+       "needH": 2,
+       "caught": true
+      },
+      {
+       "station": "Moraketiya",
+       "step": "alert",
+       "at": "2026-12-15T01:42:43.000Z",
+       "leadH": 0,
+       "needH": 6,
+       "caught": false
+      }
+     ]
+    },
+    "targetText": "at least 80% warned in time",
+    "baseline": {
+     "value": 37.5,
+     "n": 48,
+     "met": false,
+     "parts": [
+      {
+       "key": "caught",
+       "value": 37.5,
+       "n": 48,
+       "met": false
+      }
+     ],
+     "detail": {
+      "events": 48,
+      "caught": 18,
+      "medianLeadH": 3,
+      "medianLeadWhenCaughtH": 6.6,
+      "byStep": {
+       "alert": {
+        "n": 37,
+        "caught": 15
+       },
+       "minor": {
+        "n": 9,
+        "caught": 3
+       },
+       "major": {
+        "n": 2,
+        "caught": 0
+       }
+      },
+      "leadNeeded": {
+       "bigAlertH": 6,
+       "bigOtherH": 12,
+       "fastH": 2
+      },
+      "list": [
+       {
+        "station": "Moraketiya",
+        "step": "alert",
+        "at": "2026-11-26T12:38:31.000Z",
+        "leadH": 1,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Holombuwa",
+        "step": "alert",
+        "at": "2026-11-26T13:31:48.000Z",
+        "leadH": 3.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-11-27T17:37:18.000Z",
+        "leadH": 5.8,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-11-29T11:33:58.000Z",
+        "leadH": 1,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "minor",
+        "at": "2026-11-29T15:37:47.000Z",
+        "leadH": 5.1,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-11-29T20:35:15.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Magura",
+        "step": "alert",
+        "at": "2026-12-02T12:33:21.000Z",
+        "leadH": 3.9,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-02T13:31:44.000Z",
+        "leadH": 3.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Dunamale",
+        "step": "alert",
+        "at": "2026-12-02T18:33:14.000Z",
+        "leadH": 5.7,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-12-03T12:36:32.000Z",
+        "leadH": 6,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-03T13:41:54.000Z",
+        "leadH": 28.1,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Thawalama",
+        "step": "alert",
+        "at": "2026-12-03T15:33:39.000Z",
+        "leadH": 2.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Magura",
+        "step": "alert",
+        "at": "2026-12-03T15:38:06.000Z",
+        "leadH": 3.7,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-04T13:40:30.000Z",
+        "leadH": 52,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "alert",
+        "at": "2026-12-05T12:31:27.000Z",
+        "leadH": 3.9,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-05T13:33:07.000Z",
+        "leadH": 2,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-05T15:35:20.000Z",
+        "leadH": 1,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-12-06T05:48:10.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-06T12:31:57.000Z",
+        "leadH": 3,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-06T12:32:04.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "minor",
+        "at": "2026-12-06T17:31:31.000Z",
+        "leadH": 6.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "minor",
+        "at": "2026-12-06T17:32:03.000Z",
+        "leadH": 17,
+        "needH": 12,
+        "caught": true
+       },
+       {
+        "station": "Horowpothana",
+        "step": "alert",
+        "at": "2026-12-06T17:34:34.000Z",
+        "leadH": 11.8,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "minor",
+        "at": "2026-12-07T06:30:26.000Z",
+        "leadH": 2.9,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "alert",
+        "at": "2026-12-07T16:34:14.000Z",
+        "leadH": 12,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-08T09:33:20.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "minor",
+        "at": "2026-12-08T10:31:12.000Z",
+        "leadH": 5,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Peradeniya",
+        "step": "alert",
+        "at": "2026-12-08T10:31:16.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Thaldena",
+        "step": "alert",
+        "at": "2026-12-08T14:34:53.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "minor",
+        "at": "2026-12-08T17:37:58.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "major",
+        "at": "2026-12-08T18:31:44.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-09T01:57:42.000Z",
+        "leadH": 1.3,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "minor",
+        "at": "2026-12-09T01:57:42.000Z",
+        "leadH": 1.3,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "major",
+        "at": "2026-12-09T02:33:41.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Manampitiya",
+        "step": "alert",
+        "at": "2026-12-12T18:36:21.000Z",
+        "leadH": 54.9,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "minor",
+        "at": "2026-12-13T00:31:11.000Z",
+        "leadH": 3.9,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "minor",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-14T23:43:29.000Z",
+        "leadH": 3,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Moraketiya",
+        "step": "alert",
+        "at": "2026-12-15T01:42:43.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       }
+      ]
+     }
+    },
+    "runsLogged": 37288
+   },
+   {
+    "id": 2,
+    "key": "falseAlarms",
+    "value": 84.6,
+    "unit": "%",
+    "target": 60,
+    "met": false,
+    "n": 197,
+    "parts": [
+     {
+      "key": "possible",
+      "value": 84.6,
+      "target": 60,
+      "n": 143,
+      "met": false
+     },
+     {
+      "key": "likely",
+      "value": 53.7,
+      "target": 25,
+      "n": 54,
+      "met": false
+     }
+    ],
+    "detail": {
+     "falseAlarms": 150,
+     "gaugeDays": 836,
+     "falseAlarmsPerGaugeDay": 0.18,
+     "possible": {
+      "n": 143,
+      "didNot": 121
+     },
+     "likely": {
+      "n": 54,
+      "didNot": 29
+     }
+    },
+    "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen",
+    "baseline": {
+     "value": 85.3,
+     "n": 156,
+     "met": false,
+     "parts": [
+      {
+       "key": "possible",
+       "value": 85.3,
+       "n": 102,
+       "met": false
+      },
+      {
+       "key": "likely",
+       "value": 53.7,
+       "n": 54,
+       "met": false
+      }
+     ],
+     "detail": {
+      "falseAlarms": 116,
+      "gaugeDays": 836,
+      "falseAlarmsPerGaugeDay": 0.14,
+      "possible": {
+       "n": 102,
+       "didNot": 87
+      },
+      "likely": {
+       "n": 54,
+       "didNot": 29
+      }
+     }
+    },
+    "runsLogged": 37288
+   },
+   {
+    "id": 3,
+    "key": "honest",
+    "value": 42.9,
+    "unit": "%",
+    "target": 10,
+    "met": false,
+    "n": 42336,
+    "parts": [
+     {
+      "key": "0-10",
+      "value": 1.1,
+      "shown": 0.1,
+      "target": 10,
+      "n": 40335,
+      "met": true
+     },
+     {
+      "key": "10-20",
+      "value": 12,
+      "shown": 11.6,
+      "target": 10,
+      "n": 751,
+      "met": true
+     },
+     {
+      "key": "20-30",
+      "value": 20.8,
+      "shown": 22.2,
+      "target": 10,
+      "n": 327,
+      "met": true
+     },
+     {
+      "key": "30-50",
+      "value": 26.5,
+      "shown": 37.6,
+      "target": 10,
+      "n": 724,
+      "met": false
+     },
+     {
+      "key": "50-70",
+      "value": 35.3,
+      "shown": 56.6,
+      "target": 10,
+      "n": 139,
+      "met": false
+     },
+     {
+      "key": "70-90",
+      "value": 43.9,
+      "shown": 75.4,
+      "target": 10,
+      "n": 41,
+      "met": false
+     },
+     {
+      "key": "90-100",
+      "value": 68.4,
+      "shown": 95.8,
+      "target": 10,
+      "n": 19,
+      "met": false
+     }
+    ],
+    "detail": {
+     "bins": [
+      {
+       "from": 0,
+       "to": 0.1,
+       "n": 40335,
+       "shownPct": 0.1,
+       "observedPct": 1.1,
+       "met": true
+      },
+      {
+       "from": 0.1,
+       "to": 0.2,
+       "n": 751,
+       "shownPct": 11.6,
+       "observedPct": 12,
+       "met": true
+      },
+      {
+       "from": 0.2,
+       "to": 0.3,
+       "n": 327,
+       "shownPct": 22.2,
+       "observedPct": 20.8,
+       "met": true
+      },
+      {
+       "from": 0.3,
+       "to": 0.5,
+       "n": 724,
+       "shownPct": 37.6,
+       "observedPct": 26.5,
+       "met": false
+      },
+      {
+       "from": 0.5,
+       "to": 0.7,
+       "n": 139,
+       "shownPct": 56.6,
+       "observedPct": 35.3,
+       "met": false
+      },
+      {
+       "from": 0.7,
+       "to": 0.9,
+       "n": 41,
+       "shownPct": 75.4,
+       "observedPct": 43.9,
+       "met": false
+      },
+      {
+       "from": 0.9,
+       "to": 1,
+       "n": 19,
+       "shownPct": 95.8,
+       "observedPct": 68.4,
+       "met": false
+      }
+     ],
+     "groupsJudged": 7,
+     "groupsOk": 3
+    },
+    "targetText": "within 10 points in every group with 10+ cases",
+    "baseline": {
+     "value": 57.1,
+     "n": 42336,
+     "met": false,
+     "parts": [
+      {
+       "key": "0-10",
+       "value": 1.2,
+       "n": 40550,
+       "met": true
+      },
+      {
+       "key": "10-20",
+       "value": 12,
+       "n": 777,
+       "met": true
+      },
+      {
+       "key": "20-30",
+       "value": 22.9,
+       "n": 340,
+       "met": true
+      },
+      {
+       "key": "30-50",
+       "value": 31.3,
+       "n": 470,
+       "met": true
+      },
+      {
+       "key": "50-70",
+       "value": 35.3,
+       "n": 139,
+       "met": false
+      },
+      {
+       "key": "70-90",
+       "value": 43.9,
+       "n": 41,
+       "met": false
+      },
+      {
+       "key": "90-100",
+       "value": 68.4,
+       "n": 19,
+       "met": false
+      }
+     ],
+     "detail": {
+      "bins": [
+       {
+        "from": 0,
+        "to": 0.1,
+        "n": 40550,
+        "shownPct": 0.1,
+        "observedPct": 1.2,
+        "met": true
+       },
+       {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 777,
+        "shownPct": 11.6,
+        "observedPct": 12,
+        "met": true
+       },
+       {
+        "from": 0.2,
+        "to": 0.3,
+        "n": 340,
+        "shownPct": 22.3,
+        "observedPct": 22.9,
+        "met": true
+       },
+       {
+        "from": 0.3,
+        "to": 0.5,
+        "n": 470,
+        "shownPct": 33.5,
+        "observedPct": 31.3,
+        "met": true
+       },
+       {
+        "from": 0.5,
+        "to": 0.7,
+        "n": 139,
+        "shownPct": 56.6,
+        "observedPct": 35.3,
+        "met": false
+       },
+       {
+        "from": 0.7,
+        "to": 0.9,
+        "n": 41,
+        "shownPct": 75.4,
+        "observedPct": 43.9,
+        "met": false
+       },
+       {
+        "from": 0.9,
+        "to": 1,
+        "n": 19,
+        "shownPct": 95.8,
+        "observedPct": 68.4,
+        "met": false
+       }
+      ],
+      "groupsJudged": 7,
+      "groupsOk": 4
+     }
+    },
+    "runsLogged": 37288
+   }
+  ],
+  "live-v3": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 24.8,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 8017,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 33.5,
+      "target": 30,
+      "n": 1743,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 31.2,
+      "target": 30,
+      "n": 1714,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 24.8,
+      "target": 30,
+      "n": 1657,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 7.8,
+      "target": 20,
+      "n": 1553,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": -4.9,
+      "target": 10,
+      "n": 1350,
+      "met": false
+     },
+     {
+      "key": "worstPhase",
+      "value": 6.4,
+      "target": 0,
+      "n": 7801,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 1321,
+       "skill": 24.5,
+       "horizons": 5
+      },
+      "slow rise": {
+       "n": 860,
+       "skill": 12.8,
+       "horizons": 5
+      },
+      "calm": {
+       "n": 1488,
+       "skill": 6.4,
+       "horizons": 5
+      },
+      "slow fall": {
+       "n": 2536,
+       "skill": 11.1,
+       "horizons": 5
+      },
+      "falling": {
+       "n": 1596,
+       "skill": 23.6,
+       "horizons": 5
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.4,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 1553,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.53,
+      "target": 0.25,
+      "n": 270,
+      "met": false
+     },
+     {
+      "key": "slow rise",
+      "value": -0.28,
+      "target": 0.25,
+      "n": 168,
+      "met": false
+     },
+     {
+      "key": "calm",
+      "value": -0.39,
+      "target": 0.25,
+      "n": 289,
+      "met": false
+     },
+     {
+      "key": "slow fall",
+      "value": -0.8,
+      "target": 0.25,
+      "n": 488,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.74,
+      "target": 0.25,
+      "n": 294,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 70.5,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 8017,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 74.4,
+      "target": "75-85",
+      "n": 1743,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 74,
+      "target": "75-85",
+      "n": 1714,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 71,
+      "target": "75-85",
+      "n": 1657,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 67,
+      "target": "75-85",
+      "n": 1553,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 64.1,
+      "target": "75-85",
+      "n": 1350,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 83.6,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 134,
+    "parts": [
+     {
+      "key": "called",
+      "value": 83.6,
+      "target": 95,
+      "n": 134,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 72.3,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 357,
+    "parts": [
+     {
+      "key": "right",
+      "value": 72.3,
+      "target": 75,
+      "n": 357,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "lvl-lin-d4": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 27.7,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 63649,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 30.1,
+      "target": 30,
+      "n": 15019,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 30.4,
+      "target": 30,
+      "n": 14937,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 27.7,
+      "target": 30,
+      "n": 14813,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 22,
+      "target": 20,
+      "n": 9505,
+      "met": true
+     },
+     {
+      "key": "h24",
+      "value": 13.9,
+      "target": 10,
+      "n": 9375,
+      "met": true
+     },
+     {
+      "key": "worstPhase",
+      "value": 9,
+      "target": 0,
+      "n": 62745,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 10060,
+       "skill": 27.5,
+       "horizons": 5
+      },
+      "slow rise": {
+       "n": 7885,
+       "skill": 15.5,
+       "horizons": 5
+      },
+      "calm": {
+       "n": 14026,
+       "skill": 9,
+       "horizons": 5
+      },
+      "slow fall": {
+       "n": 18031,
+       "skill": 19.9,
+       "horizons": 5
+      },
+      "falling": {
+       "n": 12743,
+       "skill": 33.2,
+       "horizons": 5
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.31,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 9505,
+    "parts": [
+     {
+      "key": "rising",
+      "value": -0.17,
+      "target": 0.25,
+      "n": 1541,
+      "met": true
+     },
+     {
+      "key": "slow rise",
+      "value": -0.31,
+      "target": 0.25,
+      "n": 1198,
+      "met": false
+     },
+     {
+      "key": "calm",
+      "value": -0.23,
+      "target": 0.25,
+      "n": 2013,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.29,
+      "target": 0.25,
+      "n": 2722,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.53,
+      "target": 0.25,
+      "n": 1899,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 76.2,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 63649,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 76.9,
+      "target": "75-85",
+      "n": 15019,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 77.1,
+      "target": "75-85",
+      "n": 14937,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 76.7,
+      "target": "75-85",
+      "n": 14813,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 75.1,
+      "target": "75-85",
+      "n": 9505,
+      "met": true
+     },
+     {
+      "key": "h24",
+      "value": 74.1,
+      "target": "75-85",
+      "n": 9375,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 78.1,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 983,
+    "parts": [
+     {
+      "key": "called",
+      "value": 78.1,
+      "target": 95,
+      "n": 983,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 61.4,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 3391,
+    "parts": [
+     {
+      "key": "right",
+      "value": 61.4,
+      "target": 75,
+      "n": 3391,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "lvl-lin-d4-deg": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 30,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 9992,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 22.6,
+      "target": 30,
+      "n": 2356,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 26.8,
+      "target": 30,
+      "n": 2346,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 30,
+      "target": 30,
+      "n": 2338,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 26,
+      "target": 20,
+      "n": 1505,
+      "met": true
+     },
+     {
+      "key": "h24",
+      "value": 21.8,
+      "target": 10,
+      "n": 1447,
+      "met": true
+     },
+     {
+      "key": "worstPhase",
+      "value": 6.7,
+      "target": 0,
+      "n": 8067,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 793,
+       "skill": 26.8,
+       "horizons": 5
+      },
+      "slow rise": {
+       "n": 1020,
+       "skill": 11.8,
+       "horizons": 5
+      },
+      "calm": {
+       "n": 2213,
+       "skill": 6.7,
+       "horizons": 5
+      },
+      "slow fall": {
+       "n": 2637,
+       "skill": 24,
+       "horizons": 5
+      },
+      "falling": {
+       "n": 1404,
+       "skill": 36.3,
+       "horizons": 5
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.17,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 1505,
+    "parts": [
+     {
+      "key": "rising",
+      "value": -0.48,
+      "target": 0.25,
+      "n": 128,
+      "met": false
+     },
+     {
+      "key": "slow rise",
+      "value": -0.17,
+      "target": 0.25,
+      "n": 172,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.2,
+      "target": 0.25,
+      "n": 337,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.08,
+      "target": 0.25,
+      "n": 381,
+      "met": true
+     },
+     {
+      "key": "falling",
+      "value": -0.14,
+      "target": 0.25,
+      "n": 193,
+      "met": true
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 73.5,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 9992,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 70.1,
+      "target": "75-85",
+      "n": 2356,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 73.4,
+      "target": "75-85",
+      "n": 2346,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 76.1,
+      "target": "75-85",
+      "n": 2338,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 74.3,
+      "target": "75-85",
+      "n": 1505,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 74.1,
+      "target": "75-85",
+      "n": 1447,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 79.8,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 89,
+    "parts": [
+     {
+      "key": "called",
+      "value": 79.8,
+      "target": 95,
+      "n": 89,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 56.3,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 384,
+    "parts": [
+     {
+      "key": "right",
+      "value": 56.3,
+      "target": 75,
+      "n": 384,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "lvl-lin-d4-tod": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": -7.7,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 245,
+    "parts": [
+     {
+      "key": "h1",
+      "value": -2.8,
+      "target": 30,
+      "n": 84,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": -16.7,
+      "target": 30,
+      "n": 82,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": -7.7,
+      "target": 30,
+      "n": 79,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": null,
+      "target": 20,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "h24",
+      "value": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": -44.6,
+      "target": 0,
+      "n": 218,
+      "met": false
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 49,
+       "skill": 25.7,
+       "horizons": 3
+      },
+      "slow rise": {
+       "n": 56,
+       "skill": -44.6,
+       "horizons": 3
+      },
+      "calm": {
+       "n": 27,
+       "skill": null,
+       "horizons": 0
+      },
+      "slow fall": {
+       "n": 72,
+       "skill": -34.5,
+       "horizons": 3
+      },
+      "falling": {
+       "n": 41,
+       "skill": 18.3,
+       "horizons": 3
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": null,
+    "unit": "ft",
+    "target": 0.25,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "rising",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "slow rise",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "calm",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "slow fall",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "falling",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 87.3,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 245,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 84.5,
+      "target": "75-85",
+      "n": 84,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 84.1,
+      "target": "75-85",
+      "n": 82,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 93.7,
+      "target": "75-85",
+      "n": 79,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": null,
+      "target": "75-85",
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "h24",
+      "value": null,
+      "target": "75-85",
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": null,
+    "unit": "%",
+    "target": 95,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "called",
+      "value": null,
+      "target": 95,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": null,
+    "unit": "%",
+    "target": 75,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "right",
+      "value": null,
+      "target": 75,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "lvl-lin-d4-tod-deg": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": -8.9,
+    "unit": "%",
+    "target": 30,
+    "met": null,
+    "n": 30,
+    "parts": [
+     {
+      "key": "h1",
+      "value": -19.2,
+      "target": 30,
+      "n": 10,
+      "met": null
+     },
+     {
+      "key": "h3",
+      "value": -7.3,
+      "target": 30,
+      "n": 10,
+      "met": null
+     },
+     {
+      "key": "h6",
+      "value": -8.9,
+      "target": 30,
+      "n": 10,
+      "met": null
+     },
+     {
+      "key": "h12",
+      "value": null,
+      "target": 20,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "h24",
+      "value": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": null,
+      "target": 0,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 0,
+       "skill": null,
+       "horizons": 0
+      },
+      "slow rise": {
+       "n": 9,
+       "skill": null,
+       "horizons": 0
+      },
+      "calm": {
+       "n": 9,
+       "skill": null,
+       "horizons": 0
+      },
+      "slow fall": {
+       "n": 3,
+       "skill": null,
+       "horizons": 0
+      },
+      "falling": {
+       "n": 9,
+       "skill": null,
+       "horizons": 0
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": null,
+    "unit": "ft",
+    "target": 0.25,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "rising",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "slow rise",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "calm",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "slow fall",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "falling",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 86.7,
+    "unit": "%",
+    "target": "75-85",
+    "met": null,
+    "n": 30,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 70,
+      "target": "75-85",
+      "n": 10,
+      "met": null
+     },
+     {
+      "key": "h3",
+      "value": 90,
+      "target": "75-85",
+      "n": 10,
+      "met": null
+     },
+     {
+      "key": "h6",
+      "value": 100,
+      "target": "75-85",
+      "n": 10,
+      "met": null
+     },
+     {
+      "key": "h12",
+      "value": null,
+      "target": "75-85",
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "h24",
+      "value": null,
+      "target": "75-85",
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": null,
+    "unit": "%",
+    "target": 95,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "called",
+      "value": null,
+      "target": 95,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": null,
+    "unit": "%",
+    "target": 75,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "right",
+      "value": null,
+      "target": 75,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "recession-v1": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 19,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 73895,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 24.6,
+      "target": 30,
+      "n": 17430,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 22.8,
+      "target": 30,
+      "n": 17341,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 19,
+      "target": 30,
+      "n": 17210,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 6.1,
+      "target": 20,
+      "n": 11050,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": -0.5,
+      "target": 10,
+      "n": 10864,
+      "met": false
+     },
+     {
+      "key": "worstPhase",
+      "value": 5.4,
+      "target": 0,
+      "n": 70950,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 10869,
+       "skill": 17.2,
+       "horizons": 5
+      },
+      "slow rise": {
+       "n": 8917,
+       "skill": 10.7,
+       "horizons": 5
+      },
+      "calm": {
+       "n": 16260,
+       "skill": 5.4,
+       "horizons": 5
+      },
+      "slow fall": {
+       "n": 20732,
+       "skill": 13.3,
+       "horizons": 5
+      },
+      "falling": {
+       "n": 14172,
+       "skill": 15.3,
+       "horizons": 5
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.37,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 11050,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.23,
+      "target": 0.25,
+      "n": 1669,
+      "met": true
+     },
+     {
+      "key": "slow rise",
+      "value": -0.22,
+      "target": 0.25,
+      "n": 1371,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.17,
+      "target": 0.25,
+      "n": 2351,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.29,
+      "target": 0.25,
+      "n": 3114,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -1.39,
+      "target": 0.25,
+      "n": 2097,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 73.7,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 73895,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 74.9,
+      "target": "75-85",
+      "n": 17430,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 77.7,
+      "target": "75-85",
+      "n": 17341,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 75.8,
+      "target": "75-85",
+      "n": 17210,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 69.1,
+      "target": "75-85",
+      "n": 11050,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 66.7,
+      "target": "75-85",
+      "n": 10864,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 78.8,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 1890,
+    "parts": [
+     {
+      "key": "called",
+      "value": 78.8,
+      "target": 95,
+      "n": 1890,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 60.6,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 8131,
+    "parts": [
+     {
+      "key": "right",
+      "value": 60.6,
+      "target": 75,
+      "n": 8131,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "wet-core": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 19,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 73895,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 24.6,
+      "target": 30,
+      "n": 17430,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 22.8,
+      "target": 30,
+      "n": 17341,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 19,
+      "target": 30,
+      "n": 17210,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 12.2,
+      "target": 20,
+      "n": 11050,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 3.8,
+      "target": 10,
+      "n": 10864,
+      "met": false
+     },
+     {
+      "key": "worstPhase",
+      "value": 5.3,
+      "target": 0,
+      "n": 70950,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 10869,
+       "skill": 17.1,
+       "horizons": 5
+      },
+      "slow rise": {
+       "n": 8917,
+       "skill": 10.6,
+       "horizons": 5
+      },
+      "calm": {
+       "n": 16260,
+       "skill": 5.3,
+       "horizons": 5
+      },
+      "slow fall": {
+       "n": 20732,
+       "skill": 12.8,
+       "horizons": 5
+      },
+      "falling": {
+       "n": 14172,
+       "skill": 23.7,
+       "horizons": 5
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.19,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 11050,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.25,
+      "target": 0.25,
+      "n": 1669,
+      "met": true
+     },
+     {
+      "key": "slow rise",
+      "value": -0.21,
+      "target": 0.25,
+      "n": 1371,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.17,
+      "target": 0.25,
+      "n": 2351,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.17,
+      "target": 0.25,
+      "n": 3114,
+      "met": true
+     },
+     {
+      "key": "falling",
+      "value": -0.63,
+      "target": 0.25,
+      "n": 2097,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 74.3,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 73895,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 74.9,
+      "target": "75-85",
+      "n": 17430,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 77.7,
+      "target": "75-85",
+      "n": 17341,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 75.8,
+      "target": "75-85",
+      "n": 17210,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 71,
+      "target": "75-85",
+      "n": 11050,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 69.2,
+      "target": "75-85",
+      "n": 10864,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 78.8,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 1890,
+    "parts": [
+     {
+      "key": "called",
+      "value": 78.8,
+      "target": 95,
+      "n": 1890,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 60.6,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 8134,
+    "parts": [
+     {
+      "key": "right",
+      "value": 60.6,
+      "target": 75,
+      "n": 8134,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ]
+ },
+ "versions": [
+  {
+   "id": "launch",
+   "name": "First forecast",
+   "from": "2026-10-22T00:00:00Z",
+   "what": "The first forecasts: a rain-based model for the next hours, and a simple trend line for gauges without a model.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "gauge-only",
+   "name": "Gauge-only model",
+   "from": "2026-10-24T11:32:32Z",
+   "what": "The next 1, 3 and 6 hours now come from the river's own recent movement (fitted on 11 months of readings) instead of extending the trend.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "storm-v3",
+   "name": "Storm model v3",
+   "from": "2026-10-26T05:13:20Z",
+   "what": "Heavy rain over the catchment now lifts the 12 and 24 hour forecasts, and the stated range widens when a storm is under way.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "storm-v4",
+   "name": "Storm model v4",
+   "from": "2026-10-26T08:53:54Z",
+   "what": "In storms the forecast reads the rain the satellite actually measured, timing rain beside the gauge and rain upstream separately.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "glitch-filter",
+   "name": "Sensor-glitch filter",
+   "from": "2026-10-29T06:37:17Z",
+   "what": "One-reading spikes and frozen sensors are cleaned out of the readings the forecast learns from, so a faulty gauge no longer distorts it.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "rise-override",
+   "name": "Rising when the river just rose",
+   "from": "2026-10-29T10:00:00Z",
+   "what": "When a river has just risen 3 cm or more in the last hour, the \"Next hour\" line says Rising even if the forecast had expected it to hold, so fast rises are not missed.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "gauge-first-rain",
+   "name": "Rain gauges first",
+   "from": "2026-11-02T12:00:00Z",
+   "what": "In storms the forecast reads the rain measured by the rain gauges inside the catchment first, and the satellite only where no gauge is reporting.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "measured-wins",
+   "name": "Next hour follows what was measured",
+   "from": "2026-11-04T07:30:00Z",
+   "what": "When the forecast points the other way from the river's last 3 hours (for example it fell but the model expects a turn up), the \"Next hour\" word now follows what was measured and a short note says what the forecast expects.",
+   "runs": 0,
+   "kpis": null,
+   "summary": null
+  },
+  {
+   "id": "recession-v2",
+   "name": "Falling rivers follow their own recession",
+   "from": "2026-11-05T07:46:00Z",
+   "what": "When a river is falling and little rain is forecast, the 3 to 24 hour levels now follow how that gauge has fallen after past high water, instead of holding the level too high.",
+   "runs": 36129,
+   "days": 29,
+   "liveUntil": "2026-12-11T08:51:00Z",
+   "kpis": [
+    {
+     "id": 1,
+     "key": "warned",
+     "value": 37.8,
+     "unit": "%",
+     "target": 80,
+     "met": false,
+     "n": 45,
+     "parts": [
+      {
+       "key": "caught",
+       "value": 37.8,
+       "target": 80,
+       "n": 45,
+       "met": false
+      }
+     ],
+     "detail": {
+      "events": 45,
+      "caught": 17,
+      "medianLeadH": 2.9,
+      "medianLeadWhenCaughtH": 6.2,
+      "byStep": {
+       "alert": {
+        "n": 35,
+        "caught": 14
+       },
+       "minor": {
+        "n": 8,
+        "caught": 3
+       },
+       "major": {
+        "n": 2,
+        "caught": 0
+       }
+      },
+      "leadNeeded": {
+       "bigAlertH": 6,
+       "bigOtherH": 12,
+       "fastH": 2
+      },
+      "list": [
+       {
+        "station": "Peradeniya",
+        "step": "alert",
+        "at": "2026-11-25T14:34:28.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Dunamale",
+        "step": "alert",
+        "at": "2026-11-25T15:33:50.000Z",
+        "leadH": 28.9,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Magura",
+        "step": "alert",
+        "at": "2026-11-26T12:30:49.000Z",
+        "leadH": 1.7,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Moraketiya",
+        "step": "alert",
+        "at": "2026-11-26T12:38:31.000Z",
+        "leadH": 1,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Holombuwa",
+        "step": "alert",
+        "at": "2026-11-26T13:31:48.000Z",
+        "leadH": 3.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-11-27T17:37:18.000Z",
+        "leadH": 5.8,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-11-29T11:33:58.000Z",
+        "leadH": 1,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "minor",
+        "at": "2026-11-29T15:37:47.000Z",
+        "leadH": 5.1,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-11-29T20:35:15.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Magura",
+        "step": "alert",
+        "at": "2026-12-02T12:33:21.000Z",
+        "leadH": 3.9,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-02T13:31:44.000Z",
+        "leadH": 3.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Dunamale",
+        "step": "alert",
+        "at": "2026-12-02T18:33:14.000Z",
+        "leadH": 5.7,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-12-03T12:36:32.000Z",
+        "leadH": 6,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-03T13:41:54.000Z",
+        "leadH": 28.1,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Thawalama",
+        "step": "alert",
+        "at": "2026-12-03T15:33:39.000Z",
+        "leadH": 2.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Magura",
+        "step": "alert",
+        "at": "2026-12-03T15:38:06.000Z",
+        "leadH": 3.7,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-04T13:40:30.000Z",
+        "leadH": 52,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "alert",
+        "at": "2026-12-05T12:31:27.000Z",
+        "leadH": 3.9,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-05T13:33:07.000Z",
+        "leadH": 2,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-05T15:35:20.000Z",
+        "leadH": 1,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "alert",
+        "at": "2026-12-06T05:48:10.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-06T12:31:57.000Z",
+        "leadH": 3,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-06T12:32:04.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "minor",
+        "at": "2026-12-06T17:31:31.000Z",
+        "leadH": 6.9,
+        "needH": 2,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "minor",
+        "at": "2026-12-06T17:32:03.000Z",
+        "leadH": 17,
+        "needH": 12,
+        "caught": true
+       },
+       {
+        "station": "Horowpothana",
+        "step": "alert",
+        "at": "2026-12-06T17:34:34.000Z",
+        "leadH": 11.8,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Thalgahagoda",
+        "step": "minor",
+        "at": "2026-12-07T06:30:26.000Z",
+        "leadH": 2.9,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "alert",
+        "at": "2026-12-07T16:34:14.000Z",
+        "leadH": 12,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-08T09:33:20.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "minor",
+        "at": "2026-12-08T10:31:12.000Z",
+        "leadH": 5,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Peradeniya",
+        "step": "alert",
+        "at": "2026-12-08T10:31:16.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Thaldena",
+        "step": "alert",
+        "at": "2026-12-08T14:34:53.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "minor",
+        "at": "2026-12-08T17:37:58.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Moragaswewa",
+        "step": "major",
+        "at": "2026-12-08T18:31:44.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "alert",
+        "at": "2026-12-09T01:57:42.000Z",
+        "leadH": 1.3,
+        "needH": 6,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "minor",
+        "at": "2026-12-09T01:57:42.000Z",
+        "leadH": 1.3,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Padiyathalawa",
+        "step": "major",
+        "at": "2026-12-09T02:33:41.000Z",
+        "leadH": 0,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "alert",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Urawa",
+        "step": "minor",
+        "at": "2026-12-14T14:47:01.000Z",
+        "leadH": 0,
+        "needH": 2,
+        "caught": false
+       },
+       {
+        "station": "Panadugama",
+        "step": "alert",
+        "at": "2026-12-14T23:43:29.000Z",
+        "leadH": 3,
+        "needH": 2,
+        "caught": true
+       }
+      ]
+     },
+     "targetText": "at least 80% warned in time"
+    },
+    {
+     "id": 2,
+     "key": "falseAlarms",
+     "value": 85.4,
+     "unit": "%",
+     "target": 60,
+     "met": false,
+     "n": 148,
+     "parts": [
+      {
+       "key": "possible",
+       "value": 85.4,
+       "target": 60,
+       "n": 96,
+       "met": false
+      },
+      {
+       "key": "likely",
+       "value": 53.8,
+       "target": 25,
+       "n": 52,
+       "met": false
+      }
+     ],
+     "detail": {
+      "falseAlarms": 110,
+      "gaugeDays": 770,
+      "falseAlarmsPerGaugeDay": 0.14,
+      "possible": {
+       "n": 96,
+       "didNot": 82
+      },
+      "likely": {
+       "n": 52,
+       "didNot": 28
+      }
+     },
+     "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
+    },
+    {
+     "id": 3,
+     "key": "honest",
+     "value": 57.1,
+     "unit": "%",
+     "target": 10,
+     "met": false,
+     "n": 38935,
+     "parts": [
+      {
+       "key": "0-10",
+       "value": 1.2,
+       "shown": 0.1,
+       "target": 10,
+       "n": 37253,
+       "met": true
+      },
+      {
+       "key": "10-20",
+       "value": 12.7,
+       "shown": 11.6,
+       "target": 10,
+       "n": 724,
+       "met": true
+      },
+      {
+       "key": "20-30",
+       "value": 24.5,
+       "shown": 22.3,
+       "target": 10,
+       "n": 318,
+       "met": true
+      },
+      {
+       "key": "30-50",
+       "value": 32.1,
+       "shown": 33.5,
+       "target": 10,
+       "n": 446,
+       "met": true
+      },
+      {
+       "key": "50-70",
+       "value": 34.1,
+       "shown": 56.7,
+       "target": 10,
+       "n": 135,
+       "met": false
+      },
+      {
+       "key": "70-90",
+       "value": 42.5,
+       "shown": 75.1,
+       "target": 10,
+       "n": 40,
+       "met": false
+      },
+      {
+       "key": "90-100",
+       "value": 68.4,
+       "shown": 95.8,
+       "target": 10,
+       "n": 19,
+       "met": false
+      }
+     ],
+     "detail": {
+      "bins": [
+       {
+        "from": 0,
+        "to": 0.1,
+        "n": 37253,
+        "shownPct": 0.1,
+        "observedPct": 1.2,
+        "met": true
+       },
+       {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 724,
+        "shownPct": 11.6,
+        "observedPct": 12.7,
+        "met": true
+       },
+       {
+        "from": 0.2,
+        "to": 0.3,
+        "n": 318,
+        "shownPct": 22.3,
+        "observedPct": 24.5,
+        "met": true
+       },
+       {
+        "from": 0.3,
+        "to": 0.5,
+        "n": 446,
+        "shownPct": 33.5,
+        "observedPct": 32.1,
+        "met": true
+       },
+       {
+        "from": 0.5,
+        "to": 0.7,
+        "n": 135,
+        "shownPct": 56.7,
+        "observedPct": 34.1,
+        "met": false
+       },
+       {
+        "from": 0.7,
+        "to": 0.9,
+        "n": 40,
+        "shownPct": 75.1,
+        "observedPct": 42.5,
+        "met": false
+       },
+       {
+        "from": 0.9,
+        "to": 1,
+        "n": 19,
+        "shownPct": 95.8,
+        "observedPct": 68.4,
+        "met": false
+       }
+      ],
+      "groupsJudged": 7,
+      "groupsOk": 4
+     },
+     "targetText": "within 10 points in every group with 10+ cases"
+    },
+    {
+     "id": 4,
+     "key": "skill",
+     "value": 17.3,
+     "unit": "%",
+     "target": 30,
+     "met": false,
+     "n": 65967,
+     "parts": [
+      {
+       "key": "h1",
+       "value": 22.8,
+       "target": 30,
+       "n": 15705,
+       "met": false
+      },
+      {
+       "key": "h3",
+       "value": 20.9,
+       "target": 30,
+       "n": 15645,
+       "met": false
+      },
+      {
+       "key": "h6",
+       "value": 17.3,
+       "target": 30,
+       "n": 15571,
+       "met": false
+      },
+      {
+       "key": "h12",
+       "value": 10.1,
+       "target": 20,
+       "n": 9514,
+       "met": false
+      },
+      {
+       "key": "h24",
+       "value": 4,
+       "target": 10,
+       "n": 9532,
+       "met": false
+      },
+      {
+       "key": "worstPhase",
+       "value": 5.1,
+       "target": 0,
+       "n": 63233,
+       "met": true
+      }
+     ],
+     "detail": {
+      "phases": {
+       "rising": {
+        "n": 9553,
+        "skill": 14.3,
+        "horizons": 5
+       },
+       "slow rise": {
+        "n": 8062,
+        "skill": 9.8,
+        "horizons": 5
+       },
+       "calm": {
+        "n": 14792,
+        "skill": 5.1,
+        "horizons": 5
+       },
+       "slow fall": {
+        "n": 18240,
+        "skill": 12.2,
+        "horizons": 5
+       },
+       "falling": {
+        "n": 12586,
+        "skill": 22,
+        "horizons": 5
+       }
+      }
+     },
+     "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+    },
+    {
+     "id": 5,
+     "key": "bias",
+     "value": -0.15,
+     "unit": "ft",
+     "target": 0.25,
+     "met": false,
+     "n": 9514,
+     "parts": [
+      {
+       "key": "rising",
+       "value": 0.3,
+       "target": 0.25,
+       "n": 1400,
+       "met": false
+      },
+      {
+       "key": "slow rise",
+       "value": -0.2,
+       "target": 0.25,
+       "n": 1204,
+       "met": true
+      },
+      {
+       "key": "calm",
+       "value": -0.13,
+       "target": 0.25,
+       "n": 2066,
+       "met": true
+      },
+      {
+       "key": "slow fall",
+       "value": -0.07,
+       "target": 0.25,
+       "n": 2634,
+       "met": true
+      },
+      {
+       "key": "falling",
+       "value": -0.67,
+       "target": 0.25,
+       "n": 1805,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+    },
+    {
+     "id": 6,
+     "key": "coverage",
+     "value": 74.5,
+     "unit": "%",
+     "target": "75-85",
+     "met": false,
+     "n": 65967,
+     "parts": [
+      {
+       "key": "h1",
+       "value": 74.8,
+       "target": "75-85",
+       "n": 15705,
+       "met": false
+      },
+      {
+       "key": "h3",
+       "value": 77.8,
+       "target": "75-85",
+       "n": 15645,
+       "met": true
+      },
+      {
+       "key": "h6",
+       "value": 76,
+       "target": "75-85",
+       "n": 15571,
+       "met": true
+      },
+      {
+       "key": "h12",
+       "value": 70.9,
+       "target": "75-85",
+       "n": 9514,
+       "met": false
+      },
+      {
+       "key": "h24",
+       "value": 69.7,
+       "target": "75-85",
+       "n": 9532,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+    },
+    {
+     "id": 7,
+     "key": "fastRises",
+     "value": 78.3,
+     "unit": "%",
+     "target": 95,
+     "met": false,
+     "n": 1756,
+     "parts": [
+      {
+       "key": "called",
+       "value": 78.3,
+       "target": 95,
+       "n": 1756,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+    },
+    {
+     "id": 8,
+     "key": "risingRight",
+     "value": 60.2,
+     "unit": "%",
+     "target": 75,
+     "met": false,
+     "n": 7729,
+     "parts": [
+      {
+       "key": "right",
+       "value": 60.2,
+       "target": 75,
+       "n": 7729,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "at least 75% of Rising calls were followed by a rise"
+    },
+    {
+     "id": 9,
+     "key": "inputs",
+     "value": 24,
+     "unit": "hours",
+     "target": 24,
+     "met": false,
+     "n": 29,
+     "parts": [
+      {
+       "key": "hours",
+       "value": 24,
+       "target": 24,
+       "n": 29,
+       "met": false,
+       "worst": 7
+      },
+      {
+       "key": "gaugesPerHour",
+       "value": 56,
+       "target": null,
+       "n": 668,
+       "met": null
+      },
+      {
+       "key": "flaggedShare",
+       "value": 1.7,
+       "target": null,
+       "n": 36129,
+       "met": null
+      }
+     ],
+     "detail": {
+      "runs": 36129,
+      "flaggedRuns": 601
+     },
+     "targetText": "forecasts in all 24 hours of every day"
+    },
+    {
+     "id": 10,
+     "key": "people",
+     "value": 72.1,
+     "unit": "%",
+     "target": 70,
+     "met": true,
+     "n": 262,
+     "parts": [
+      {
+       "key": "agree",
+       "value": 72.1,
+       "target": 70,
+       "n": 262,
+       "met": true
+      }
+     ],
+     "detail": {
+      "yes": 189,
+      "worse": 54,
+      "better": 19,
+      "source": "answers"
+     },
+     "targetText": "at least 70% of people say the forecast matches what they see"
+    }
+   ],
+   "summary": {
+    "met": 1,
+    "assessable": 10,
+    "total": 10,
+    "notJudged": 0
+   }
+  },
+  {
+   "id": "level-model",
+   "name": "Big rivers: a newer level model",
+   "from": "2026-12-11T08:51:00Z",
+   "what": "On 18 big-river gauges the levels and flood chances now come from a newer model that reads the gauge's recent readings, the gauges upstream and the rain over the catchment. Run for a month beside the earlier forecast, its levels were about a tenth closer and it warned of slightly more floods in time. Fast tributaries keep the earlier forecast.",
+   "runs": 1811,
+   "days": 5,
+   "liveUntil": null,
+   "kpis": [
+    {
+     "id": 1,
+     "key": "warned",
+     "value": 33.3,
+     "unit": "%",
+     "target": 80,
+     "met": null,
+     "n": 3,
+     "parts": [
+      {
+       "key": "caught",
+       "value": 33.3,
+       "target": 80,
+       "n": 3,
+       "met": null
+      }
+     ],
+     "detail": {
+      "events": 3,
+      "caught": 1,
+      "medianLeadH": 3.9,
+      "medianLeadWhenCaughtH": 33.1,
+      "byStep": {
+       "alert": {
+        "n": 2,
+        "caught": 1
+       },
+       "minor": {
+        "n": 1,
+        "caught": 0
+       },
+       "major": {
+        "n": 0,
+        "caught": 0
+       }
+      },
+      "leadNeeded": {
+       "bigAlertH": 6,
+       "bigOtherH": 12,
+       "fastH": 2
+      },
+      "list": [
+       {
+        "station": "Manampitiya",
+        "step": "alert",
+        "at": "2026-12-12T18:36:21.000Z",
+        "leadH": 33.1,
+        "needH": 6,
+        "caught": true
+       },
+       {
+        "station": "Manampitiya",
+        "step": "minor",
+        "at": "2026-12-13T00:31:11.000Z",
+        "leadH": 3.9,
+        "needH": 12,
+        "caught": false
+       },
+       {
+        "station": "Moraketiya",
+        "step": "alert",
+        "at": "2026-12-15T01:42:43.000Z",
+        "leadH": 0,
+        "needH": 6,
+        "caught": false
+       }
+      ]
+     },
+     "targetText": "at least 80% warned in time"
+    },
+    {
+     "id": 2,
+     "key": "falseAlarms",
+     "value": 83.3,
+     "unit": "%",
+     "target": 60,
+     "met": null,
+     "n": 8,
+     "parts": [
+      {
+       "key": "possible",
+       "value": 83.3,
+       "target": 60,
+       "n": 6,
+       "met": null
+      },
+      {
+       "key": "likely",
+       "value": 50,
+       "target": 25,
+       "n": 2,
+       "met": null
+      }
+     ],
+     "detail": {
+      "falseAlarms": 6,
+      "gaugeDays": 90,
+      "falseAlarmsPerGaugeDay": 0.07,
+      "possible": {
+       "n": 6,
+       "didNot": 5
+      },
+      "likely": {
+       "n": 2,
+       "didNot": 1
+      }
+     },
+     "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
+    },
+    {
+     "id": 3,
+     "key": "honest",
+     "value": 25,
+     "unit": "%",
+     "target": 10,
+     "met": false,
+     "n": 3401,
+     "parts": [
+      {
+       "key": "0-10",
+       "value": 1.2,
+       "shown": 0.1,
+       "target": 10,
+       "n": 3297,
+       "met": true
+      },
+      {
+       "key": "10-20",
+       "value": 1.9,
+       "shown": 12.5,
+       "target": 10,
+       "n": 53,
+       "met": false
+      },
+      {
+       "key": "20-30",
+       "value": 0,
+       "shown": 21.6,
+       "target": 10,
+       "n": 22,
+       "met": false
+      },
+      {
+       "key": "30-50",
+       "value": 16.7,
+       "shown": 33.5,
+       "target": 10,
+       "n": 24,
+       "met": false
+      },
+      {
+       "key": "50-70",
+       "value": 75,
+       "shown": 53.8,
+       "target": 10,
+       "n": 4,
+       "met": null
+      },
+      {
+       "key": "70-90",
+       "value": 100,
+       "shown": 85,
+       "target": 10,
+       "n": 1,
+       "met": null
+      },
+      {
+       "key": "90-100",
+       "value": null,
+       "shown": null,
+       "target": 10,
+       "n": 0,
+       "met": null
+      }
+     ],
+     "detail": {
+      "bins": [
+       {
+        "from": 0,
+        "to": 0.1,
+        "n": 3297,
+        "shownPct": 0.1,
+        "observedPct": 1.2,
+        "met": true
+       },
+       {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 53,
+        "shownPct": 12.5,
+        "observedPct": 1.9,
+        "met": false
+       },
+       {
+        "from": 0.2,
+        "to": 0.3,
+        "n": 22,
+        "shownPct": 21.6,
+        "observedPct": 0,
+        "met": false
+       },
+       {
+        "from": 0.3,
+        "to": 0.5,
+        "n": 24,
+        "shownPct": 33.5,
+        "observedPct": 16.7,
+        "met": false
+       },
+       {
+        "from": 0.5,
+        "to": 0.7,
+        "n": 4,
+        "shownPct": 53.8,
+        "observedPct": 75,
+        "met": null
+       },
+       {
+        "from": 0.7,
+        "to": 0.9,
+        "n": 1,
+        "shownPct": 85,
+        "observedPct": 100,
+        "met": null
+       },
+       {
+        "from": 0.9,
+        "to": 1,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       }
+      ],
+      "groupsJudged": 4,
+      "groupsOk": 1
+     },
+     "targetText": "within 10 points in every group with 10+ cases"
+    },
+    {
+     "id": 4,
+     "key": "skill",
+     "value": 32.8,
+     "unit": "%",
+     "target": 30,
+     "met": false,
+     "n": 7928,
+     "parts": [
+      {
+       "key": "h1",
+       "value": 39.7,
+       "target": 30,
+       "n": 1725,
+       "met": true
+      },
+      {
+       "key": "h3",
+       "value": 38.2,
+       "target": 30,
+       "n": 1696,
+       "met": true
+      },
+      {
+       "key": "h6",
+       "value": 32.8,
+       "target": 30,
+       "n": 1639,
+       "met": true
+      },
+      {
+       "key": "h12",
+       "value": 23.8,
+       "target": 20,
+       "n": 1536,
+       "met": true
+      },
+      {
+       "key": "h24",
+       "value": 3.9,
+       "target": 10,
+       "n": 1332,
+       "met": false
+      },
+      {
+       "key": "worstPhase",
+       "value": 7.4,
+       "target": 0,
+       "n": 7717,
+       "met": true
+      }
+     ],
+     "detail": {
+      "phases": {
+       "rising": {
+        "n": 1316,
+        "skill": 36.4,
+        "horizons": 5
+       },
+       "slow rise": {
+        "n": 855,
+        "skill": 19.2,
+        "horizons": 5
+       },
+       "calm": {
+        "n": 1468,
+        "skill": 7.4,
+        "horizons": 5
+       },
+       "slow fall": {
+        "n": 2492,
+        "skill": 17.3,
+        "horizons": 5
+       },
+       "falling": {
+        "n": 1586,
+        "skill": 38.4,
+        "horizons": 5
+       }
+      }
+     },
+     "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+    },
+    {
+     "id": 5,
+     "key": "bias",
+     "value": -0.48,
+     "unit": "ft",
+     "target": 0.25,
+     "met": false,
+     "n": 1536,
+     "parts": [
+      {
+       "key": "rising",
+       "value": -0.14,
+       "target": 0.25,
+       "n": 269,
+       "met": true
+      },
+      {
+       "key": "slow rise",
+       "value": -0.4,
+       "target": 0.25,
+       "n": 167,
+       "met": false
+      },
+      {
+       "key": "calm",
+       "value": -0.44,
+       "target": 0.25,
+       "n": 285,
+       "met": false
+      },
+      {
+       "key": "slow fall",
+       "value": -0.76,
+       "target": 0.25,
+       "n": 480,
+       "met": false
+      },
+      {
+       "key": "falling",
+       "value": -0.44,
+       "target": 0.25,
+       "n": 292,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+    },
+    {
+     "id": 6,
+     "key": "coverage",
+     "value": 73.5,
+     "unit": "%",
+     "target": "75-85",
+     "met": false,
+     "n": 7928,
+     "parts": [
+      {
+       "key": "h1",
+       "value": 75.7,
+       "target": "75-85",
+       "n": 1725,
+       "met": true
+      },
+      {
+       "key": "h3",
+       "value": 76.4,
+       "target": "75-85",
+       "n": 1696,
+       "met": true
+      },
+      {
+       "key": "h6",
+       "value": 74.7,
+       "target": "75-85",
+       "n": 1639,
+       "met": false
+      },
+      {
+       "key": "h12",
+       "value": 72.8,
+       "target": "75-85",
+       "n": 1536,
+       "met": false
+      },
+      {
+       "key": "h24",
+       "value": 66.4,
+       "target": "75-85",
+       "n": 1332,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+    },
+    {
+     "id": 7,
+     "key": "fastRises",
+     "value": 85.1,
+     "unit": "%",
+     "target": 95,
+     "met": false,
+     "n": 134,
+     "parts": [
+      {
+       "key": "called",
+       "value": 85.1,
+       "target": 95,
+       "n": 134,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+    },
+    {
+     "id": 8,
+     "key": "risingRight",
+     "value": 68.2,
+     "unit": "%",
+     "target": 75,
+     "met": false,
+     "n": 402,
+     "parts": [
+      {
+       "key": "right",
+       "value": 68.2,
+       "target": 75,
+       "n": 402,
+       "met": false
+      }
+     ],
+     "detail": {},
+     "targetText": "at least 75% of Rising calls were followed by a rise"
+    },
+    {
+     "id": 9,
+     "key": "inputs",
+     "value": 24,
+     "unit": "hours",
+     "target": 24,
+     "met": false,
+     "n": 5,
+     "parts": [
+      {
+       "key": "hours",
+       "value": 24,
+       "target": 24,
+       "n": 5,
+       "met": false,
+       "worst": 9
+      },
+      {
+       "key": "gaugesPerHour",
+       "value": 18,
+       "target": null,
+       "n": 105,
+       "met": null
+      },
+      {
+       "key": "flaggedShare",
+       "value": 1.4,
+       "target": null,
+       "n": 1811,
+       "met": null
+      }
+     ],
+     "detail": {
+      "runs": 1811,
+      "flaggedRuns": 25
+     },
+     "targetText": "forecasts in all 24 hours of every day"
+    },
+    {
+     "id": 10,
+     "key": "people",
+     "value": 84.2,
+     "unit": "%",
+     "target": 70,
+     "met": true,
+     "n": 19,
+     "parts": [
+      {
+       "key": "agree",
+       "value": 84.2,
+       "target": 70,
+       "n": 19,
+       "met": true
+      }
+     ],
+     "detail": {
+      "yes": 16,
+      "worse": 2,
+      "better": 1,
+      "source": "answers"
+     },
+     "targetText": "at least 70% of people say the forecast matches what they see"
+    }
+   ],
+   "summary": {
+    "met": 1,
+    "assessable": 8,
+    "total": 10,
+    "notJudged": 2
+   }
+  }
+ ],
+ "systems": {}
+}
