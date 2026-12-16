@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T08:51:41.141Z",
-  "asOf": "2026-12-16",
+  "updatedAt": "2026-12-16T18:51:17.054Z",
+  "asOf": "2026-12-17",
   "minimums": {
     "answers": 3,
     "days": 2,
@@ -40,8 +40,8 @@
         "yes": 6,
         "worse": 1,
         "better": 1,
-        "errN": 3,
-        "meanErrFt": -0.12
+        "errN": 2,
+        "meanErrFt": -0.23
       },
       "falling": {
         "n": 9,
@@ -73,18 +73,14 @@
         "days": 8,
         "yes": 21,
         "worse": 7,
-        "better": 1,
-        "errN": 2,
-        "meanErrFt": 0.15
+        "better": 1
       },
       "falling": {
         "n": 24,
         "days": 13,
         "yes": 18,
         "worse": 4,
-        "better": 2,
-        "errN": 2,
-        "meanErrFt": 0.02
+        "better": 2
       }
     },
     "Holombuwa": {
@@ -189,8 +185,8 @@
         "yes": 13,
         "worse": 2,
         "better": 1,
-        "errN": 2,
-        "meanErrFt": 0.41
+        "errN": 1,
+        "meanErrFt": 0.42
       },
       "falling": {
         "n": 4,
@@ -220,9 +216,7 @@
         "days": 7,
         "yes": 10,
         "worse": 3,
-        "better": 0,
-        "errN": 5,
-        "meanErrFt": -0.14
+        "better": 0
       },
       "falling": {
         "n": 15,
@@ -230,8 +224,8 @@
         "yes": 9,
         "worse": 5,
         "better": 1,
-        "errN": 7,
-        "meanErrFt": -0.01
+        "errN": 4,
+        "meanErrFt": -0.11
       }
     },
     "Moragaswewa": {
@@ -255,8 +249,8 @@
         "yes": 16,
         "worse": 2,
         "better": 5,
-        "errN": 15,
-        "meanErrFt": 0.24
+        "errN": 7,
+        "meanErrFt": -0.03
       },
       "falling": {
         "n": 10,
@@ -266,14 +260,6 @@
         "better": 1,
         "errN": 8,
         "meanErrFt": -0.11
-      },
-      "streetLevel": {
-        "ft": 18.4,
-        "n": 3,
-        "days": 3,
-        "defaultFt": 19.7,
-        "clamped": false,
-        "dryBelowN": 0
       }
     },
     "Rathnapura": {
@@ -290,9 +276,7 @@
         "days": 3,
         "yes": 3,
         "worse": 0,
-        "better": 0,
-        "errN": 1,
-        "meanErrFt": 0.04
+        "better": 0
       },
       "falling": {
         "n": 2,
@@ -406,9 +390,7 @@
         "days": 4,
         "yes": 0,
         "worse": 3,
-        "better": 1,
-        "errN": 1,
-        "meanErrFt": -0.03
+        "better": 1
       }
     },
     "Kalawellawa (Millakanda)": {
@@ -601,8 +583,8 @@
         "yes": 21,
         "worse": 2,
         "better": 1,
-        "errN": 9,
-        "meanErrFt": 0.03
+        "errN": 6,
+        "meanErrFt": 0.05
       },
       "falling": {
         "n": 11,
@@ -1045,23 +1027,15 @@
     },
     {
       "kind": "streetLevel",
+      "station": "Moragaswewa",
+      "n": 2,
+      "days": 2,
+      "needN": 3,
+      "needDays": 2
+    },
+    {
+      "kind": "streetLevel",
       "station": "Dunamale",
-      "n": 2,
-      "days": 2,
-      "needN": 3,
-      "needDays": 2
-    },
-    {
-      "kind": "streetLevel",
-      "station": "Peradeniya",
-      "n": 2,
-      "days": 2,
-      "needN": 3,
-      "needDays": 2
-    },
-    {
-      "kind": "streetLevel",
-      "station": "Manampitiya",
       "n": 2,
       "days": 2,
       "needN": 3,
@@ -1080,6 +1054,14 @@
       "zone": "colombo-east",
       "n": 2,
       "days": 2,
+      "needN": 3,
+      "needDays": 2
+    },
+    {
+      "kind": "streetLevel",
+      "station": "Peradeniya",
+      "n": 1,
+      "days": 1,
       "needN": 3,
       "needDays": 2
     },
@@ -1122,25 +1104,33 @@
       "days": 1,
       "needN": 3,
       "needDays": 2
+    },
+    {
+      "kind": "streetLevel",
+      "station": "Manampitiya",
+      "n": 1,
+      "days": 1,
+      "needN": 3,
+      "needDays": 2
     }
   ],
   "forecast": {
     "window": {
       "from": "2026-12-08",
       "to": "2026-12-16",
-      "points": 15364
+      "points": 15363
     },
     "horizons": {
       "1": {
-        "n": 4850,
+        "n": 5125,
         "maeBase": 0.11,
-        "maeFit": 0.11,
+        "maeFit": 0.12,
         "gainPct": -1,
         "maePooled": 0.11,
-        "pooledGainPct": -1
+        "pooledGainPct": 0
       },
       "3": {
-        "n": 4806,
+        "n": 5083,
         "maeBase": 0.27,
         "maeFit": 0.27,
         "gainPct": 0,
@@ -1148,15 +1138,15 @@
         "pooledGainPct": 0
       },
       "6": {
-        "n": 4716,
-        "maeBase": 0.5,
-        "maeFit": 0.5,
+        "n": 4990,
+        "maeBase": 0.49,
+        "maeFit": 0.49,
         "gainPct": -1,
-        "maePooled": 0.5,
+        "maePooled": 0.49,
         "pooledGainPct": -1
       }
     },
-    "gaugesPassingOwnTest": 2,
+    "gaugesPassingOwnTest": 1,
     "useful": false,
     "wired": false
   }
