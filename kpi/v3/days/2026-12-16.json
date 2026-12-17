@@ -1,23 +1,59 @@
 {
  "day": "2026-12-16",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
-  "runs": 656,
-  "shownArchive": 1869,
-  "shownRecomputed": 87,
-  "chancePModel": 1869,
-  "chanceProbability": 87
+  "runs": 648,
+  "shownArchive": 1848,
+  "shownRecomputed": 84,
+  "chancePModel": 1848,
+  "chanceProbability": 84
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Thalgahagoda|alert": {
+    "6": 3.08,
+    "57": 0.851
+   },
+   "Manampitiya|alert": {
+    "7": 1.014,
+    "8": 1.993,
+    "10": 2.01,
+    "13": 0.978,
+    "14": 1.036,
+    "19": 0.978,
+    "23": 1,
+    "30": 0.992,
+    "36": 0.982,
+    "37": 1.017,
+    "40": 0.962,
+    "42": 2.032,
+    "43": 0.973,
+    "45": 1.968,
+    "51": 1.022,
+    "53": 1.001
+   },
+   "Panadugama|alert": {
+    "5": 1.095,
+    "6": 0.972,
+    "11": 2.019,
+    "19": 1.014,
+    "20": 1.023,
+    "28": 2.059,
+    "33": 0.985,
+    "35": 1.939
+   },
+   "Panadugama|minor": {
+    "5": 4.983
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 13,
+   "wrong": 13,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -56,8 +92,8 @@
    ]
   },
   "tidal": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 1,
+   "wrong": 1,
    "unknown": 0,
    "gauges": [
     "Nagalagam Street",
@@ -68,21 +104,54 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     605,
+     0.4,
+     0
+    ],
+    "5+in10": [
+     3,
+     1.65,
+     0
+    ],
+    "2-4in10": [
+     11,
+     4,
+     0
+    ],
+    "1in10": [
+     9,
+     1.1,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     640,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     640,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,23 +159,19 @@
   }
  },
  "nh": {
-  "hours": 1134,
+  "hours": 1109,
   "fast": 18,
   "fastRising": 9,
   "rising": 101,
   "risingRight": 42,
-  "still": 1043,
+  "still": 1018,
   "stillRising": 59,
-  "archiveWords": 545,
-  "rebuiltWords": 589,
+  "archiveWords": 540,
+  "rebuiltWords": 569,
   "catch": {
    "Horowpothana": {
-    "0": [
-     1,
-     0
-    ],
     "-2": [
-     6,
+     2,
      0
     ],
     "-1": [
@@ -134,10 +199,6 @@
      0
     ],
     "-3": [
-     1,
-     0
-    ],
-    "-19": [
      1,
      0
     ]
@@ -1546,6 +1607,10 @@
     "-47": [
      1,
      0
+    ],
+    "-53": [
+     1,
+     0
     ]
    },
    "Wey Ganga (Kahawaththa)": {
@@ -2082,11 +2147,7 @@
    },
    "Yaka Wewa": {
     "0": [
-     19,
-     0
-    ],
-    "-3": [
-     3,
+     2,
      0
     ]
    },
@@ -2567,7 +2628,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-16T20:11:55.961Z",
+ "generatedAt": "2026-12-17T20:11:54.699Z",
  "codeSha": "01743298937143a17d1a0e3467a899a197bf8991",
  "versionsHash": "f1311796227ebfe5"
 }
