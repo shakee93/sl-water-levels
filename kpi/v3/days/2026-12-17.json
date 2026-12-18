@@ -1,6 +1,6 @@
 {
  "day": "2026-12-17",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 671,
@@ -10,14 +10,30 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Manampitiya|alert": {
+    "6": 1.009,
+    "8": 2.163,
+    "9": 2.081,
+    "10": 0.978,
+    "11": 3.931,
+    "14": 0.958,
+    "16": 1.055,
+    "21": 0.973,
+    "27": 1.004,
+    "28": 2.016
+   },
+   "Panadugama|alert": {
+    "5": 1.919
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 4,
+   "wrong": 4,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -68,21 +84,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     650,
+     0.3,
+     0
+    ],
+    "1in10": [
+     11,
+     1.2,
+     0
+    ],
+    "2-4in10": [
+     4,
+     1.1,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     665,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     665,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,15 +134,15 @@
   }
  },
  "nh": {
-  "hours": 1124,
+  "hours": 1122,
   "fast": 12,
   "fastRising": 8,
   "rising": 125,
   "risingRight": 55,
-  "still": 996,
+  "still": 993,
   "stillRising": 70,
-  "archiveWords": 581,
-  "rebuiltWords": 543,
+  "archiveWords": 583,
+  "rebuiltWords": 539,
   "catch": {
    "Nakkala": {
     "0": [
@@ -314,7 +358,7 @@
    },
    "Thaldena": {
     "0": [
-     1,
+     2,
      0
     ],
     "1": [
@@ -2072,7 +2116,7 @@
    },
    "Thanthirimale": {
     "0": [
-     5,
+     3,
      0
     ],
     "-7": [
@@ -2084,14 +2128,6 @@
      0
     ],
     "-17": [
-     2,
-     0
-    ],
-    "-10": [
-     1,
-     0
-    ],
-    "-3": [
      1,
      0
     ]
@@ -2112,12 +2148,16 @@
     "-27": [
      1,
      0
+    ],
+    "-3": [
+     1,
+     0
     ]
    }
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-17T20:11:54.699Z",
+ "generatedAt": "2026-12-18T20:14:21.014Z",
  "codeSha": "01743298937143a17d1a0e3467a899a197bf8991",
  "versionsHash": "f1311796227ebfe5"
 }
