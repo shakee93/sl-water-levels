@@ -1,6 +1,6 @@
 {
  "day": "2026-12-18",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 667,
@@ -10,14 +10,26 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Manampitiya|alert": {
+    "5": 4.045,
+    "6": 3.94,
+    "7": 1.097,
+    "8": 1.041,
+    "9": 2.869,
+    "11": 1.963,
+    "13": 1.006,
+    "16": 1.06,
+    "59": 0.983
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 1,
+   "wrong": 1,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -68,21 +80,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     650,
+     0.6,
+     0
+    ],
+    "5+in10": [
+     1,
+     0.6,
+     0
+    ],
+    "1in10": [
+     9,
+     1,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     660,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     660,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -2009,7 +2049,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-18T20:14:21.014Z",
- "codeSha": "01743298937143a17d1a0e3467a899a197bf8991",
+ "generatedAt": "2026-12-19T20:13:31.855Z",
+ "codeSha": "60fe10e7323729d91273ed49ea2d0e810f143ed2",
  "versionsHash": "f1311796227ebfe5"
 }
