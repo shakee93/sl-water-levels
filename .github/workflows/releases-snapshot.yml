@@ -28,12 +28,26 @@ jobs:
 
       - name: Check out data branch
         run: |
-          if git ls-remote --exit-code --heads origin data >/dev/null; then
+          # ls-remote exits 2 when the branch is missing and something else (128, or 124 from timeout) when GitHub cannot be
+          # reached. Only 2 may start a new branch: on 19 Dec 2026 a 5-minute connection timeout was read as "no data branch",
+          # the job built an empty orphan archive and only the rejected push stopped it. Three short tries, then fail loudly.
+          rc=1
+          for i in 1 2 3; do
+            rc=0
+            timeout 30 git ls-remote --exit-code --heads origin data >/dev/null || rc=$?
+            if [ "$rc" = 0 ] || [ "$rc" = 2 ]; then break; fi
+            echo "git ls-remote failed (exit $rc, attempt $i)"
+            [ "$i" = 3 ] || sleep $((i * 5))
+          done
+          if [ "$rc" = 0 ]; then
             git fetch --depth=1 origin data
             git worktree add archive FETCH_HEAD
             git -C archive checkout -B data
-          else
+          elif [ "$rc" = 2 ]; then
             git worktree add --orphan -b data archive
+          else
+            echo "::error::could not reach GitHub to read the data branch (git ls-remote exit $rc), nothing archived this run"
+            exit 1
           fi
 
       - uses: actions/setup-node@v4
