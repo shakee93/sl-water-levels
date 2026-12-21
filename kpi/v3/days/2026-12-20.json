@@ -1,6 +1,6 @@
 {
  "day": "2026-12-20",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 648,
@@ -10,7 +10,40 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Manampitiya|alert": {
+    "5": 3.033,
+    "7": 1.994,
+    "8": 2.998,
+    "9": 2.916,
+    "10": 0.949,
+    "11": 0.997,
+    "14": 0.989,
+    "15": 0.972,
+    "16": 1.061
+   },
+   "Panadugama|alert": {
+    "5": 5.021,
+    "6": 1.407,
+    "12": 0.967,
+    "13": 0.604
+   },
+   "Thanamalwila|alert": {
+    "7": 2.981,
+    "8": 1.932,
+    "9": 1.996
+   },
+   "Thawalama|alert": {
+    "32": 1.198,
+    "33": 0.779
+   },
+   "Thawalama|minor": {
+    "14": 1.977
+   },
+   "Thawalama|major": {
+    "6": 1.977
+   }
+  },
   "floods": []
  },
  "p1": {},
@@ -68,21 +101,44 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     623,
+     0.7,
+     0
+    ],
+    "1in10": [
+     17,
+     1.85,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     640,
+     0.05,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     640,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,15 +146,15 @@
   }
  },
  "nh": {
-  "hours": 1104,
+  "hours": 1105,
   "fast": 28,
   "fastRising": 20,
   "rising": 217,
   "risingRight": 97,
-  "still": 923,
+  "still": 924,
   "stillRising": 120,
   "archiveWords": 558,
-  "rebuiltWords": 546,
+  "rebuiltWords": 547,
   "catch": {
    "Thaldena": {
     "0": [
@@ -2064,7 +2120,7 @@
      0
     ],
     "-73": [
-     1,
+     2,
      0
     ],
     "-77": [
@@ -2193,7 +2249,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-20T20:11:57.708Z",
+ "generatedAt": "2026-12-21T20:12:07.046Z",
  "codeSha": "60fe10e7323729d91273ed49ea2d0e810f143ed2",
  "versionsHash": "f1311796227ebfe5"
 }
