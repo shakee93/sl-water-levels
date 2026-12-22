@@ -1,6 +1,6 @@
 {
  "day": "2026-12-21",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 637,
@@ -10,14 +10,19 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Moraketiya|alert": {
+    "7": 2.07,
+    "23": 1.007
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 1,
+   "wrong": 1,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -68,21 +73,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     630,
+     0.2,
+     0
+    ],
+    "2-4in10": [
+     1,
+     0.25,
+     0
+    ],
+    "1in10": [
+     1,
+     0.1,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     632,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     632,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,15 +123,15 @@
   }
  },
  "nh": {
-  "hours": 1055,
+  "hours": 1050,
   "fast": 12,
   "fastRising": 7,
   "rising": 115,
   "risingRight": 46,
-  "still": 936,
+  "still": 931,
   "stillRising": 69,
   "archiveWords": 544,
-  "rebuiltWords": 511,
+  "rebuiltWords": 506,
   "catch": {
    "Panadugama": {
     "-3": [
@@ -330,15 +363,15 @@
    },
    "Nakkala": {
     "0": [
-     5,
+     2,
      0
     ],
     "-3": [
-     10,
+     8,
      0
     ],
     "-7": [
-     8,
+     7,
      0
     ]
    },
@@ -482,7 +515,7 @@
      0
     ],
     "-70": [
-     1,
+     2,
      0
     ],
     "-17": [
@@ -1871,7 +1904,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-21T20:12:07.046Z",
+ "generatedAt": "2026-12-22T20:11:56.548Z",
  "codeSha": "60fe10e7323729d91273ed49ea2d0e810f143ed2",
  "versionsHash": "f1311796227ebfe5"
 }
