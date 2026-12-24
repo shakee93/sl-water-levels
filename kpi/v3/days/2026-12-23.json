@@ -1,6 +1,6 @@
 {
  "day": "2026-12-23",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 655,
@@ -10,7 +10,16 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Magura|alert": {
+    "23": 0.901,
+    "40": 1.035
+   },
+   "Panadugama|alert": {
+    "5": 0.707,
+    "6": 2.052
+   }
+  },
   "floods": [
    {
     "s": "Pitabeddara",
@@ -84,8 +93,8 @@
  },
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 2,
+   "wrong": 2,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -136,21 +145,44 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     648,
+     0,
+     2
+    ],
+    "2-4in10": [
+     2,
+     0.65,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     650,
+     0.1,
+     2
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     650,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -2239,7 +2271,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-23T20:11:57.872Z",
+ "generatedAt": "2026-12-24T20:12:01.783Z",
  "codeSha": "60fe10e7323729d91273ed49ea2d0e810f143ed2",
  "versionsHash": "f1311796227ebfe5"
 }
