@@ -1,6 +1,6 @@
 {
  "day": "2026-12-24",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 672,
@@ -10,14 +10,33 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Panadugama|alert": {
+    "7": 2.131,
+    "9": 2.351,
+    "10": 2.603
+   },
+   "Magura|alert": {
+    "6": 1.076,
+    "12": 0.967,
+    "16": 0.785,
+    "18": 1.063,
+    "23": 1.111,
+    "27": 2.169,
+    "32": 0.768,
+    "41": 1.102
+   },
+   "Magura|minor": {
+    "6": 1.102
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 12,
+   "wrong": 5,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -68,21 +87,54 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     651,
+     0.3,
+     16
+    ],
+    "2-4in10": [
+     9,
+     2.7,
+     4
+    ],
+    "5+in10": [
+     3,
+     1.85,
+     3
+    ],
+    "1in10": [
+     2,
+     0.25,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     665,
+     0.25,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     665,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,19 +142,19 @@
   }
  },
  "nh": {
-  "hours": 1142,
-  "fast": 58,
-  "fastRising": 48,
+  "hours": 1133,
+  "fast": 59,
+  "fastRising": 49,
   "rising": 359,
-  "risingRight": 227,
-  "still": 807,
-  "stillRising": 132,
-  "archiveWords": 579,
-  "rebuiltWords": 563,
+  "risingRight": 228,
+  "still": 797,
+  "stillRising": 131,
+  "archiveWords": 580,
+  "rebuiltWords": 553,
   "catch": {
    "Wellawaya": {
     "0": [
-     6,
+     7,
      0
     ],
     "2": [
@@ -858,11 +910,7 @@
    },
    "Yaka Wewa": {
     "0": [
-     16,
-     0
-    ],
-    "3": [
-     3,
+     9,
      0
     ]
    },
@@ -1099,6 +1147,10 @@
      0,
      1
     ],
+    "173": [
+     0,
+     1
+    ],
     "193": [
      0,
      1
@@ -1238,10 +1290,6 @@
      0
     ],
     "20": [
-     1,
-     0
-    ],
-    "23": [
      1,
      0
     ],
@@ -2427,7 +2475,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-24T20:12:01.783Z",
+ "generatedAt": "2026-12-25T20:15:50.474Z",
  "codeSha": "60fe10e7323729d91273ed49ea2d0e810f143ed2",
  "versionsHash": "f1311796227ebfe5"
 }
