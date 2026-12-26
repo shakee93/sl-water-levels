@@ -65,9 +65,16 @@ const KEEP_MS = 100 * 3_600_000; // 99 h of history + the anchor step (the v4 st
 const NEED_MS = 76 * 3_600_000; // first run: enough for the 72 h wetness window + the newest hours
 const HOUR = 3_600_000;
 
+/**
+ * Seconds one try may take to connect AND log in (curl counts the FTP greeting and login too). Without it a server that drops packets
+ * holds each of the 3 tries for the system's ~135 s, and this job sits on the `snapshot` lock for ~8 min while the HMIS and release
+ * snapshots queued behind it are cancelled (25 Dec 2026). When JAXA is up the whole step takes 2-7 s, so 30 s only cuts off a dead one.
+ */
+const CONNECT_TIMEOUT_S = 30;
+
 function curl(args) {
   const cfg = `user = "${`${user}:${pass}`.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"\n`;
-  return execFileSync("curl", ["-K", "-", "-sS", "--fail", "--max-time", "180", "--retry", "2", ...args], {
+  return execFileSync("curl", ["-K", "-", "-sS", "--fail", "--connect-timeout", String(CONNECT_TIMEOUT_S), "--max-time", "180", "--retry", "2", ...args], {
     input: cfg,
     maxBuffer: 64 * 1024 * 1024,
   });

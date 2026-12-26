@@ -737,6 +737,9 @@ impressions and clicks of `/rivers`; the Sinhala and Tamil script queries; Pages
   then every 12th. The rule is the inline step at the end of each of those workflows (it reads the run history with `gh run list`).
 - **Heavy writers** (curw-snapshot, store-forecasts, gsmap-snapshot) share the job-level concurrency group `d1-writes`
   (`cancel-in-progress: false`; GitHub keeps one waiting run per group, so a third queued run replaces the older waiting one).
+- **A dead JAXA server must not hold the `snapshot` lock**: every data-branch job shares that group, so a slow failing run gets the jobs
+  queued behind it cancelled. `gsmap-snapshot.mjs` gives each of its 3 tries 30 s to connect and log in (about 1.5 min in all, was ~7);
+  the run still fails. Test: `node --experimental-strip-types --no-warnings scripts/gsmap-connect-timeout.test.mts`.
 - **Size**: `dbstat` is not available on D1. `curw_raw` (base64 chart PNGs, 48 KB per row) was ~95% of the 214 MB file. It is now
   kept 3 days, captured at most once an hour (daily 06:00 Colombo; "high level" only every 3rd hour), and trimmed by
   `DELETE ... WHERE rowid IN (SELECT rowid ... LIMIT 60)` slices (index `idx_curw_raw_stored`). D1 does not return freed pages to the
