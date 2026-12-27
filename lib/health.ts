@@ -21,6 +21,7 @@ import { WEEKLY_PDF, getWeeklyOutcome } from "./wmsWeekly";
 import { d1Query, d1Configured } from "./d1";
 import { getHmisLevels, getHmisRain, getHmisWarnings, hmisDirect, RAIN_MAX_AGE_MIN } from "./hmis";
 import { newestRowProblem } from "./sheetFreshness.mjs";
+import { openMeteoProblem } from "./openMeteoError.mjs";
 import { colomboDay as archiveDay, newestRainLive, newestDayPts, judgeArchive, LIMITS as ARCHIVE_LIMITS } from "./archiveFreshness.mjs";
 import { getRivernetLevels, rivernetDirect, RIVERNET_READ, type RivernetDevice } from "./rivernet";
 
@@ -393,7 +394,7 @@ async function checkWeather(deep: boolean): Promise<HealthCheck[]> {
   const one = (id: string, name: string, url: string, key: "hourly" | "daily", impact: string) =>
     run(id, name, impact, async () => {
       const res = await fetch(url, fetchOpts(deep, 600));
-      if (!res.ok) return { ok: false, detail: `HTTP ${res.status}` };
+      if (!res.ok) return { ok: false, detail: await openMeteoProblem(res) };
       const j = (await res.json()) as Record<string, Record<string, unknown[]> | undefined>;
       const cols = j[key];
       const n = cols?.time?.length ?? 0;
