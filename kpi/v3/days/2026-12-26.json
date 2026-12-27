@@ -1,24 +1,68 @@
 {
  "day": "2026-12-26",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
-  "runs": 665,
-  "shownArchive": 1972,
+  "runs": 649,
+  "shownArchive": 1924,
   "shownRecomputed": 0,
-  "chancePModel": 1972,
+  "chancePModel": 1924,
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Nawalapitiya|alert": {
+    "48": 0.986
+   },
+   "Nawalapitiya|minor": {
+    "30": 0.986
+   },
+   "Nawalapitiya|major": {
+    "21": 0.986
+   },
+   "Manampitiya|minor": {
+    "6": 1.03,
+    "7": 1.696,
+    "8": 2.045,
+    "9": 3.192,
+    "10": 1.033,
+    "12": 4.026
+   },
+   "Panadugama|alert": {
+    "6": 2.12,
+    "7": 1.83,
+    "8": 1.974,
+    "10": 1.926,
+    "11": 1.387,
+    "12": 1.68,
+    "13": 1.961,
+    "14": 2.881,
+    "15": 0.962,
+    "17": 0.918,
+    "18": 2.236,
+    "19": 1.953
+   },
+   "Rathnapura|alert": {
+    "5": 1.018
+   },
+   "Magura|alert": {
+    "5": 0.999,
+    "6": 0.706,
+    "7": 1.992,
+    "9": 0.998,
+    "11": 1.345,
+    "12": 0.99,
+    "19": 1.08
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
-   "unknown": 0,
+   "warn": 2,
+   "wrong": 1,
+   "unknown": 1,
    "gauges": [
     "Badalgama",
     "Baddegama",
@@ -40,8 +84,8 @@
    ]
   },
   "fast": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 1,
+   "wrong": 1,
    "unknown": 0,
    "gauges": [
     "Deraniyagala",
@@ -68,36 +112,69 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     592,
+     0.65,
+     0
+    ],
+    "2-4in10": [
+     2,
+     0.55,
+     0
+    ],
+    "1in10": [
+     4,
+     0.45,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     608,
+     0.1,
+     0
+    ],
+    "1in10": [
+     13,
+     1.45,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     620,
+     0,
+     0
+    ]
+   },
    "atLimit": [
-    0,
+    1,
     0
    ]
   }
  },
  "nh": {
-  "hours": 1130,
+  "hours": 1112,
   "fast": 38,
   "fastRising": 27,
-  "rising": 299,
+  "rising": 298,
   "risingRight": 165,
-  "still": 892,
-  "stillRising": 134,
-  "archiveWords": 569,
+  "still": 874,
+  "stillRising": 133,
+  "archiveWords": 551,
   "rebuiltWords": 561,
   "catch": {
    "Nakkala": {
@@ -279,12 +356,8 @@
      1,
      0
     ],
-    "221": [
-     1,
-     0
-    ],
     "-1": [
-     3,
+     1,
      0
     ],
     "-10": [
@@ -292,28 +365,8 @@
      0
     ],
     "-4": [
-     1,
+     0,
      1
-    ],
-    "-3": [
-     4,
-     0
-    ],
-    "-7": [
-     1,
-     0
-    ],
-    "-6": [
-     1,
-     0
-    ],
-    "-5": [
-     1,
-     0
-    ],
-    "-2": [
-     1,
-     0
     ]
    },
    "Dunamale": {
@@ -1972,18 +2025,6 @@
     "-10": [
      1,
      0
-    ],
-    "-14": [
-     1,
-     0
-    ],
-    "-3": [
-     3,
-     0
-    ],
-    "-4": [
-     2,
-     0
     ]
    },
    "Kalawellawa (Millakanda)": {
@@ -2599,7 +2640,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-26T20:11:52.149Z",
+ "generatedAt": "2026-12-27T20:11:58.079Z",
  "codeSha": "5f329ebf489bbe6cda436374d372db6ddc0e561a",
  "versionsHash": "f1311796227ebfe5"
 }
