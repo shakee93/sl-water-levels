@@ -760,6 +760,8 @@ the site watches itself and tells the owner.
   - Mahaweli WMS PDF (reachable, >= 30 rows, Last-Modified under 48 h), DMC bulletin list, OpenAI key
     (a free `GET /v1/models`, cached 24 h, so at most one call a day), Open-Meteo rain / ensemble /
     GloFAS, the two news RSS feeds. All warn.
+    A refused Open-Meteo request reports the reason Open-Meteo sends with it (minute, hour or day limit), not only `HTTP 429`: `lib/openMeteoError.mjs`, test
+    `scripts/open-meteo-error.test.mts`.
   - Our pipelines via the public GitHub API (cached 10 min; 60 requests/hour unauthenticated, and a
     rate-limited answer counts as "not checked", never a failure): newest gauge-archive commit on
     `data` under 14 h; last successful `releases-snapshot.yml` run under 2 h (3 h overnight; the
