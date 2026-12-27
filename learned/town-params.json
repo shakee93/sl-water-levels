@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T22:30:44.769Z",
-  "asOf": "2026-12-27",
+  "updatedAt": "2026-12-27T18:51:38.716Z",
+  "asOf": "2026-12-28",
   "minimums": {
     "answers": 3,
     "days": 2,
@@ -13,8 +13,8 @@
     "momentumGainPct": 5
   },
   "totals": {
-    "answers": 526,
-    "people": 521,
+    "answers": 528,
+    "people": 523,
     "streetReports": 45,
     "days": 60
   },
@@ -586,12 +586,21 @@
     },
     "Baddegama": {
       "answers": {
-        "n": 1,
-        "days": 1,
-        "yes": 0,
+        "n": 2,
+        "days": 2,
+        "yes": 1,
         "worse": 0,
         "better": 0,
         "unsure": 1
+      },
+      "falling": {
+        "n": 1,
+        "days": 1,
+        "yes": 1,
+        "worse": 0,
+        "better": 0,
+        "errN": 1,
+        "meanErrFt": -0.07
       }
     },
     "Mahiyangana Bridge": {
@@ -779,12 +788,18 @@
     },
     "Lavanai Aru Bridge": {
       "answers": {
-        "n": 3,
-        "days": 1,
+        "n": 4,
+        "days": 2,
         "yes": 2,
-        "worse": 0,
+        "worse": 1,
         "better": 0,
         "unsure": 1
+      },
+      "seen": {
+        "n": 1,
+        "higher": 1,
+        "same": 0,
+        "lower": 0
       }
     },
     "Karawanella Bridge": {
@@ -1092,17 +1107,25 @@
       "days": 1,
       "needN": 3,
       "needDays": 2
+    },
+    {
+      "kind": "streetLevel",
+      "station": "Lavanai Aru Bridge",
+      "n": 1,
+      "days": 1,
+      "needN": 3,
+      "needDays": 2
     }
   ],
   "forecast": {
     "window": {
-      "from": "2026-12-18",
+      "from": "2026-12-19",
       "to": "2026-12-27",
-      "points": 15270
+      "points": 15183
     },
     "horizons": {
       "1": {
-        "n": 4526,
+        "n": 4426,
         "maeBase": 0.09,
         "maeFit": 0.09,
         "gainPct": 0,
@@ -1110,19 +1133,19 @@
         "pooledGainPct": 0
       },
       "3": {
-        "n": 4476,
-        "maeBase": 0.19,
-        "maeFit": 0.19,
+        "n": 5013,
+        "maeBase": 0.2,
+        "maeFit": 0.2,
         "gainPct": 0,
-        "maePooled": 0.19,
-        "pooledGainPct": 1
+        "maePooled": 0.2,
+        "pooledGainPct": 0
       },
       "6": {
-        "n": 5028,
-        "maeBase": 0.29,
-        "maeFit": 0.29,
+        "n": 4920,
+        "maeBase": 0.31,
+        "maeFit": 0.31,
         "gainPct": -1,
-        "maePooled": 0.29,
+        "maePooled": 0.31,
         "pooledGainPct": 1
       }
     },
