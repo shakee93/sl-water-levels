@@ -1,23 +1,66 @@
 {
  "day": "2026-12-27",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
-  "runs": 647,
-  "shownArchive": 1929,
+  "runs": 641,
+  "shownArchive": 1911,
   "shownRecomputed": 0,
-  "chancePModel": 1929,
+  "chancePModel": 1911,
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Thawalama|alert": {
+    "28": 1.055,
+    "31": 0.997,
+    "36": 0.99
+   },
+   "Thawalama|minor": {
+    "11": 1.055,
+    "13": 0.997,
+    "16": 0.99
+   },
+   "Thawalama|major": {
+    "5": 0.997,
+    "7": 0.99
+   },
+   "Manampitiya|alert": {
+    "5": 1.013,
+    "7": 0.987,
+    "9": 0.971,
+    "10": 1.094,
+    "11": 0.997,
+    "13": 1.984,
+    "15": 0.985,
+    "21": 1.013,
+    "25": 0.851
+   },
+   "Norwood|alert": {
+    "6": 1.075,
+    "7": 0.908,
+    "10": 1.063
+   },
+   "Rathnapura|alert": {
+    "27": 0.929
+   },
+   "Magura|alert": {
+    "6": 1.008,
+    "16": 1.022,
+    "19": 1.164,
+    "22": 0.989
+   },
+   "Panadugama|alert": {
+    "14": 1.024
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 5,
+   "wrong": 5,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -40,8 +83,8 @@
    ]
   },
   "fast": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 1,
+   "wrong": 1,
    "unknown": 0,
    "gauges": [
     "Deraniyagala",
@@ -68,21 +111,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     592,
+     0.35,
+     0
+    ],
+    "1in10": [
+     8,
+     1,
+     0
+    ],
+    "2-4in10": [
+     6,
+     1.35,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     617,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     617,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,15 +161,15 @@
   }
  },
  "nh": {
-  "hours": 1132,
+  "hours": 1120,
   "fast": 51,
   "fastRising": 43,
   "rising": 184,
   "risingRight": 107,
-  "still": 966,
+  "still": 954,
   "stillRising": 77,
-  "archiveWords": 554,
-  "rebuiltWords": 578,
+  "archiveWords": 547,
+  "rebuiltWords": 573,
   "catch": {
    "Moragaswewa": {
     "3": [
@@ -1606,11 +1677,11 @@
    },
    "Miriswatta": {
     "0": [
-     7,
+     5,
      0
     ],
     "3": [
-     6,
+     3,
      0
     ],
     "-3": [
@@ -2156,10 +2227,6 @@
    },
    "Moraketiya": {
     "0": [
-     3,
-     0
-    ],
-    "1": [
      1,
      0
     ],
@@ -2172,7 +2239,7 @@
      0
     ],
     "-3": [
-     2,
+     1,
      0
     ],
     "-1": [
@@ -2180,7 +2247,7 @@
      0
     ],
     "-2": [
-     2,
+     1,
      0
     ],
     "-76": [
@@ -2196,14 +2263,6 @@
      0
     ],
     "-33": [
-     1,
-     0
-    ],
-    "-25": [
-     1,
-     0
-    ],
-    "-8": [
      1,
      0
     ]
@@ -2395,7 +2454,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-27T20:11:58.079Z",
- "codeSha": "5f329ebf489bbe6cda436374d372db6ddc0e561a",
+ "generatedAt": "2026-12-28T20:12:08.133Z",
+ "codeSha": "0e82e669e22aa90ac7951aa14a9af7c8bba8439b",
  "versionsHash": "f1311796227ebfe5"
 }
