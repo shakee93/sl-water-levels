@@ -1,13 +1,13 @@
 // Satellite rainfall per river catchment from JAXA GSMaP_NOW, written to the `data` branch.
 //
-// Usage: JAXA_FTP_USER=... JAXA_FTP_PASSWORD=... node scripts/gsmap-snapshot.mjs <outDir>
+// Usage: node scripts/gsmap-snapshot.mjs <outDir>   (FTP: GSMAP_BASE=ftp://hokusai.eorc.jaxa.jp JAXA_FTP_USER=... JAXA_FTP_PASSWORD=...)
 //
 // Why this exists: ground rain gauges are often null at the places that matter, and the site's only
 // other rain source is a weather MODEL (Open-Meteo). GSMaP is satellite-OBSERVED rain, available with
 // almost no delay. The site has no JAXA credentials, so this runs in GitHub Actions and publishes
 // plain JSON that the site reads from the data branch (lib/gsmap.ts).
 //
-// Source: ftp://hokusai.eorc.jaxa.jp/now/latest/gsmap_now.YYYYMMDD.HHNN.dat.gz (GSMaP_NOW, UTC).
+// Source: <HOST>/now/latest/gsmap_now.YYYYMMDD.HHNN.dat.gz (GSMaP_NOW, UTC); HOST below is JAXA's HTTPS mirror or ftp://hokusai.eorc.jaxa.jp.
 // One file per 30 minutes, ~1.8 MB gzipped: a global 0.1 degree grid, 3600 x 1200 float32 little-endian,
 // row 0 = 59.95N going south, column 0 = 0.05E going east, value = rain RATE in mm/h for the hour
 // starting at the file's time (negative = missing). The file stamped 12:00 shows up on the server at
@@ -53,12 +53,17 @@ if (!outDir) {
   console.error("usage: node scripts/gsmap-snapshot.mjs <outDir>");
   process.exit(1);
 }
-if (!user || !pass) {
+// Where the files come from. Since JAXA took its FTP offline after the 18 Nov 2026 break-in (earth.jaxa.jp/service-status), the GSMaP
+// Real-Time Office serves the same /now/latest/ directory over HTTPS with no login, as a temporary mirror (mailing list notice of
+// 10 Dec 2026; it keeps about a week, the listing about 24 h). Set GSMAP_BASE=ftp://hokusai.eorc.jaxa.jp to go back to the FTP once
+// JAXA restores it (with the FTP login; JAXA advises changing that password after the leak).
+const HOST = process.env.GSMAP_BASE || "https://ghrsst.jaxa.jp/nrt/gsmap/rainmap";
+const FTP = HOST.startsWith("ftp://");
+if (FTP && (!user || !pass)) {
   console.error("JAXA_FTP_USER and JAXA_FTP_PASSWORD are not set. Add both as GitHub repository secrets (Settings > Secrets and variables > Actions); the login comes from the JAXA G-Portal / GSMaP registration.");
   process.exit(1);
 }
 
-const HOST = "ftp://hokusai.eorc.jaxa.jp";
 const DIR = "/now/latest/";
 const NX = 3600, NY = 1200, STEP = 0.1, LAT0 = 59.95, LON0 = 0.05;
 const KEEP_MS = 100 * 3_600_000; // 99 h of history + the anchor step (the v4 storm model reads 96 whole hours)
@@ -73,7 +78,8 @@ const HOUR = 3_600_000;
 const CONNECT_TIMEOUT_S = 30;
 
 function curl(args) {
-  const cfg = `user = "${`${user}:${pass}`.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"\n`;
+  // The login only goes to the FTP, never to the HTTPS mirror.
+  const cfg = FTP ? `user = "${`${user}:${pass}`.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"\n` : "";
   return execFileSync("curl", ["-K", "-", "-sS", "--fail", "--connect-timeout", String(CONNECT_TIMEOUT_S), "--max-time", "180", "--retry", "2", ...args], {
     input: cfg,
     maxBuffer: 64 * 1024 * 1024,
@@ -174,15 +180,16 @@ if (existsSync(gridFile)) {
 // freshness check still reports it. A refused login (67) or anything else still fails the run.
 let listing;
 try {
-  listing = curl(["--list-only", `${HOST}${DIR}`]);
+  listing = curl(FTP ? ["--list-only", `${HOST}${DIR}`] : [`${HOST}${DIR}`]);
 } catch (e) {
   if ([6, 7, 28, 35, 56].includes(e.status)) {
-    console.error(`JAXA FTP unreachable (curl exit ${e.status}): nothing to do this run.`);
+    console.error(`JAXA GSMaP server unreachable (curl exit ${e.status}): nothing to do this run.`);
     process.exit(75);
   }
   throw e;
 }
-const names = listing.toString().split(/\r?\n/);
+// FTP lists one name per line; the HTTPS mirror returns an HTML index, so pick the names out of the text either way.
+const names = [...new Set(listing.toString().match(/gsmap_now\.\d{8}\.\d{4}\.dat\.gz/g) ?? [])];
 const files = [];
 for (const n of names) {
   const m = /^gsmap_now\.(\d{4})(\d{2})(\d{2})\.(\d{2})(00|30)\.dat\.gz$/.exec(n.trim());
