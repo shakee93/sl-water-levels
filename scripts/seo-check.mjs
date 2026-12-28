@@ -66,7 +66,16 @@ async function page(label, path, { faq = false, answer = false, noHreflang = fal
 const robots = await get("/robots.txt");
 check(robots.status === 200, "robots.txt 200");
 for (const bot of ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot"]) check(robots.text.includes(`User-Agent: ${bot}`) || new RegExp(`User-Agent: ${bot}\\b`, "i").test(robots.text), `robots.txt names ${bot}`);
-check(!/Disallow:\s*\/\s*$/m.test(robots.text), "robots.txt does not disallow /");
+// Only the crawlers blocked on purpose in app/robots.ts (BLOCKED) may be shut out of the whole site: name any other that is.
+const BLOCKED_ON_PURPOSE = new Set(["exasearchbot", "exasearchbot-images"]);
+const shutOut = [];
+let agents = [], inRules = false;
+for (const line of robots.text.split(/\r?\n/)) {
+  const [, field, value] = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i.exec(line) || [];
+  if (/^user-agent$/i.test(field)) { if (inRules) agents = []; inRules = false; agents.push(value); }
+  else if (/^(dis)?allow$/i.test(field)) { inRules = true; if (/^disallow$/i.test(field) && value === "/") shutOut.push(...agents.filter((a) => !BLOCKED_ON_PURPOSE.has(a.toLowerCase()))); }
+}
+check(shutOut.length === 0, `robots.txt does not disallow / for a welcome crawler${shutOut.length ? `: ${shutOut.join(", ")}` : ""}`);
 check(/Sitemap: .*sitemap\.xml/.test(robots.text), "robots.txt lists the sitemap");
 
 for (const f of ["/llms.txt", "/llms-full.txt"]) {
