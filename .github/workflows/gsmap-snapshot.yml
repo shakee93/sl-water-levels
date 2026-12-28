@@ -65,7 +65,12 @@ jobs:
         env:
           JAXA_FTP_USER: ${{ secrets.JAXA_FTP_USER }}
           JAXA_FTP_PASSWORD: ${{ secrets.JAXA_FTP_PASSWORD }}
-        run: node scripts/gsmap-snapshot.mjs archive
+        # exit 75 = JAXA's FTP not answering (an outage at the source): a warning, not a failed run; the health check reports stale rain.
+        run: |
+          rc=0
+          node scripts/gsmap-snapshot.mjs archive || rc=$?
+          if [ "$rc" = "75" ]; then echo "::warning::JAXA FTP unreachable; reported by the health check, not failing the run"; exit 0; fi
+          exit $rc
 
       # Daily rain from rain GAUGES (Met Dept SYNOP via OGIMET + Irrigation Dept rain_fall) -> rain-gauges/YYYY.jsonl on the
       # data branch. Feeds the SHADOW street-flood rule (scripts/street-rain-log.mjs) and is a valuable archive on its own.

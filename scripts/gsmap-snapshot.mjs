@@ -169,7 +169,20 @@ if (existsSync(gridFile)) {
 }
 
 // ---- find new files ---------------------------------------------------------------------------
-const names = curl(["--list-only", `${HOST}${DIR}`]).toString().split(/\r?\n/);
+// JAXA's FTP not answering at all (curl 6 resolve, 7 connect, 28 timeout, 35 TLS, 56 receive) is an outage at the source: exit 75 and the
+// workflow passes with a warning (28 Dec 2026: weeks of timeouts failed 1,000+ runs, one email each); the health check's "Satellite rain"
+// freshness check still reports it. A refused login (67) or anything else still fails the run.
+let listing;
+try {
+  listing = curl(["--list-only", `${HOST}${DIR}`]);
+} catch (e) {
+  if ([6, 7, 28, 35, 56].includes(e.status)) {
+    console.error(`JAXA FTP unreachable (curl exit ${e.status}): nothing to do this run.`);
+    process.exit(75);
+  }
+  throw e;
+}
+const names = listing.toString().split(/\r?\n/);
 const files = [];
 for (const n of names) {
   const m = /^gsmap_now\.(\d{4})(\d{2})(\d{2})\.(\d{2})(00|30)\.dat\.gz$/.exec(n.trim());

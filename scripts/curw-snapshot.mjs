@@ -459,19 +459,23 @@ SELECT station, MAX(grp), json_group_array(json_array(ms, m)), ${nowMs} FROM (
   }
   await writeFile(sqlFile, sql.join("\n") + "\n");
 
+  const newest = Math.max(0, ...stations.filter((r) => r.status === "ok").map((r) => r.obs));
+  const stale = stations.some((r) => r.status === "ok") && nowMs - newest > 2 * 3600_000;
   if (statusFile) {
-    // Operational counts only (no levels, no names): how many gauges work. The workflow publishes it for the health check.
+    // Operational counts only (no levels, no names): how many gauges work, and whether the source has stopped updating (yes/no, so the
+    // file changes only when that does). The workflow publishes it for the health check, which reports the outage once.
     const n = (st) => stations.filter((r) => r.status === st).length;
-    await writeFile(statusFile, JSON.stringify({ total: stations.length, ok: n("ok"), offline: n("offline"), unreadable: n("parse_error") }) + "\n");
+    await writeFile(statusFile, JSON.stringify({ total: stations.length, ok: n("ok"), offline: n("offline"), unreadable: n("parse_error"), stale }) + "\n");
   }
   const counts = stations.reduce((m, r) => ((m[r.status] = (m[r.status] ?? 0) + 1), m), {});
   const offline = stations.filter((r) => r.status === "offline").map((r) => r.station);
   console.log(`CUrW: ${stations.length} stations ${JSON.stringify(counts)}, ${rows.length} rows${offline.length ? `, offline: ${offline.join(", ")}` : ""}${bad.length ? `, doubtful: ${bad.map((r) => `${r.station} (${r.detail ?? r.flag})`).join("; ")}` : ""}${errors.length ? `, errors: ${errors.join("; ")}` : ""}`);
   // Fail the run (so the health check and Slack notice) when nothing could be read, a page is missing, or the
   // source has stopped updating (newest observation of every working gauge older than 2 h).
-  const newest = Math.max(0, ...stations.filter((r) => r.status === "ok").map((r) => r.obs));
   if (!stations.some((r) => r.status === "ok")) { console.error("No station could be read."); process.exitCode = 1; }
-  else if (nowMs - newest > 2 * 3600_000) { console.error(`Newest CUrW reading is ${Math.round((nowMs - newest) / 60000)} min old: the source has stopped updating.`); process.exitCode = 1; }
+  // exit 3 = the charts read fine but CUrW stopped updating them: an outage at the source. The workflow passes with a warning
+  // (28 Dec 2026: 26 days of stale charts failed 1,000+ runs, one email each); the health check reports it from status.json.
+  else if (stale) { console.error(`Newest CUrW reading is ${Math.round((nowMs - newest) / 60000)} min old: the source has stopped updating.`); process.exitCode = 3; }
   else if (errors.length) { console.error(`Some pages failed: ${errors.join("; ")}`); process.exitCode = 1; }
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `CUrW: ${stations.length} stations, ${counts.ok ?? 0} ok, ${offline.length} offline (${offline.join(", ") || "none"})\n`);
 }

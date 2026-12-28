@@ -676,12 +676,13 @@ async function checkCurwGauges(deep: boolean): Promise<HealthCheck> {
     const res = await fetch(`https://raw.githubusercontent.com/${REPO}/data/curw/status.json`, fetchOpts(deep, 300));
     if (res.status === 404) return { ok: true, detail: "not set up yet (no curw/status.json on the data branch)" };
     if (!res.ok) return unchecked(`raw.githubusercontent.com HTTP ${res.status}`);
-    const j = (await res.json()) as { total?: number; ok?: number; offline?: number; unreadable?: number };
+    const j = (await res.json()) as { total?: number; ok?: number; offline?: number; unreadable?: number; stale?: boolean };
     if (typeof j.total !== "number" || typeof j.ok !== "number") return { ok: false, detail: "curw/status.json has no gauge counts" };
     const offline = j.offline ?? 0, unreadable = j.unreadable ?? 0;
     const base = `${j.ok} of ${j.total} gauges reporting${offline ? `, ${offline} offline at the source (not an alarm)` : ""}`;
     if (unreadable > 0) return { ok: false, detail: `${base}; ${unreadable} chart${unreadable === 1 ? "" : "s"} could not be read (the chart layout may have changed)` };
     if (j.ok === 0) return { ok: false, detail: `${base}; no gauge is reporting` };
+    if (j.stale) return { ok: false, detail: `${base}; CUrW has stopped updating its charts (newest reading over 2 h old)` };
     return { ok: true, detail: base };
   });
 }

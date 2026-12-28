@@ -140,8 +140,13 @@ jobs:
 
       # Source problems (nothing readable, a page missing, readings older than 2 h) fail the run so the health
       # check shows it; offline gauges alone never do.
+      # rc 3 = the charts read fine but CUrW stopped updating them: a warning only (the health check reports the outage from status.json).
+      - name: Warn when the source has stopped updating
+        if: steps.read.outputs.rc == '3'
+        run: echo "::warning::CUrW has stopped updating its charts; reported by the health check, not failing the run"
+
       - name: Fail if the source looked unhealthy
-        if: steps.read.outputs.rc != '0'
+        if: steps.read.outputs.rc != '0' && steps.read.outputs.rc != '3'
         run: |
           echo "::error::curw-snapshot.mjs exited with ${{ steps.read.outputs.rc }} (see the 'Read the charts' step)"
           exit 1
