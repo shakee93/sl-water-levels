@@ -85,7 +85,7 @@ jobs:
         run: |
           [ -z "$SLACK_WEBHOOK_URL" ] && exit 0
           MSG="❌ Tests failed on ${{ github.ref_name }} (${FAILED:-the job itself}) — ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          if [ -f scripts/notify-cli.mjs ] && node scripts/notify-cli.mjs --source "workflow:tests" --kind tests-failed --severity error "$MSG"; then exit 0; fi
+          if [ -f scripts/notify-cli.mjs ] && node scripts/notify-cli.mjs --source "workflow:${{ github.workflow }}" --kind workflow-failed --severity error "$MSG"; then exit 0; fi
           curl -sS -o /dev/null --max-time 20 -X POST -H 'Content-Type: application/json' \
             --data "{\"text\":\"$MSG\"}" \
             "$SLACK_WEBHOOK_URL" || true
