@@ -1,6 +1,6 @@
 {
  "day": "2026-12-28",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 635,
@@ -10,15 +10,32 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Norwood|alert": {
+    "19": 2.956
+   },
+   "Magura|alert": {
+    "5": 1.93,
+    "6": 3.033,
+    "8": 1.022,
+    "9": 0.939,
+    "13": 0.82,
+    "16": 1.002,
+    "19": 1.045,
+    "24": 0.985,
+    "30": 0.882,
+    "33": 1.061,
+    "39": 2.038
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
-   "unknown": 0,
+   "warn": 6,
+   "wrong": 5,
+   "unknown": 1,
    "gauges": [
     "Badalgama",
     "Baddegama",
@@ -68,21 +85,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     624,
+     0.35,
+     0
+    ],
+    "1in10": [
+     4,
+     0.5,
+     0
+    ],
+    "2-4in10": [
+     5,
+     1.5,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     633,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     633,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -2395,7 +2440,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-28T20:12:08.133Z",
+ "generatedAt": "2026-12-29T20:11:58.456Z",
  "codeSha": "0e82e669e22aa90ac7951aa14a9af7c8bba8439b",
  "versionsHash": "f1311796227ebfe5"
 }

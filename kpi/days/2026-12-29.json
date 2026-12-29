@@ -1,0 +1,2880 @@
+{
+ "day": "2026-12-29",
+ "complete": true,
+ "storm": true,
+ "hasReadings": true,
+ "summary": {
+  "met": 3,
+  "assessable": 7,
+  "total": 10,
+  "notJudged": 3
+ },
+ "kpis": [
+  {
+   "id": 1,
+   "key": "warned",
+   "value": null,
+   "unit": "%",
+   "target": 80,
+   "met": null,
+   "n": 0,
+   "parts": [
+    {
+     "key": "caught",
+     "value": null,
+     "target": 80,
+     "n": 0,
+     "met": null
+    }
+   ],
+   "detail": {
+    "events": 0,
+    "caught": 0,
+    "medianLeadH": null,
+    "medianLeadWhenCaughtH": null,
+    "byStep": {
+     "alert": {
+      "n": 0,
+      "caught": 0
+     },
+     "minor": {
+      "n": 0,
+      "caught": 0
+     },
+     "major": {
+      "n": 0,
+      "caught": 0
+     }
+    },
+    "leadNeeded": {
+     "bigAlertH": 6,
+     "bigOtherH": 12,
+     "fastH": 2
+    },
+    "list": []
+   },
+   "targetText": "at least 80% warned in time"
+  },
+  {
+   "id": 2,
+   "key": "falseAlarms",
+   "value": null,
+   "unit": "%",
+   "target": 60,
+   "met": null,
+   "n": 0,
+   "parts": [
+    {
+     "key": "possible",
+     "value": null,
+     "target": 60,
+     "n": 0,
+     "met": null
+    },
+    {
+     "key": "likely",
+     "value": null,
+     "target": 25,
+     "n": 0,
+     "met": null
+    }
+   ],
+   "detail": {
+    "falseAlarms": 0,
+    "gaugeDays": 29,
+    "falseAlarmsPerGaugeDay": 0,
+    "possible": {
+     "n": 0,
+     "didNot": 0
+    },
+    "likely": {
+     "n": 0,
+     "didNot": 0
+    }
+   },
+   "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen"
+  },
+  {
+   "id": 3,
+   "key": "honest",
+   "value": 100,
+   "unit": "%",
+   "target": 10,
+   "met": true,
+   "n": 105,
+   "parts": [
+    {
+     "key": "0-10",
+     "value": 0,
+     "shown": 0,
+     "target": 10,
+     "n": 104,
+     "met": true
+    },
+    {
+     "key": "10-20",
+     "value": 0,
+     "shown": 15,
+     "target": 10,
+     "n": 1,
+     "met": null
+    },
+    {
+     "key": "20-30",
+     "value": null,
+     "shown": null,
+     "target": 10,
+     "n": 0,
+     "met": null
+    },
+    {
+     "key": "30-50",
+     "value": null,
+     "shown": null,
+     "target": 10,
+     "n": 0,
+     "met": null
+    },
+    {
+     "key": "50-70",
+     "value": null,
+     "shown": null,
+     "target": 10,
+     "n": 0,
+     "met": null
+    },
+    {
+     "key": "70-90",
+     "value": null,
+     "shown": null,
+     "target": 10,
+     "n": 0,
+     "met": null
+    },
+    {
+     "key": "90-100",
+     "value": null,
+     "shown": null,
+     "target": 10,
+     "n": 0,
+     "met": null
+    }
+   ],
+   "detail": {
+    "bins": [
+     {
+      "from": 0,
+      "to": 0.1,
+      "n": 104,
+      "shownPct": 0,
+      "observedPct": 0,
+      "met": true
+     },
+     {
+      "from": 0.1,
+      "to": 0.2,
+      "n": 1,
+      "shownPct": 15,
+      "observedPct": 0,
+      "met": null
+     },
+     {
+      "from": 0.2,
+      "to": 0.3,
+      "n": 0,
+      "shownPct": null,
+      "observedPct": null,
+      "met": null
+     },
+     {
+      "from": 0.3,
+      "to": 0.5,
+      "n": 0,
+      "shownPct": null,
+      "observedPct": null,
+      "met": null
+     },
+     {
+      "from": 0.5,
+      "to": 0.7,
+      "n": 0,
+      "shownPct": null,
+      "observedPct": null,
+      "met": null
+     },
+     {
+      "from": 0.7,
+      "to": 0.9,
+      "n": 0,
+      "shownPct": null,
+      "observedPct": null,
+      "met": null
+     },
+     {
+      "from": 0.9,
+      "to": 1,
+      "n": 0,
+      "shownPct": null,
+      "observedPct": null,
+      "met": null
+     }
+    ],
+    "groupsJudged": 1,
+    "groupsOk": 1
+   },
+   "targetText": "within 10 points in every group with 10+ cases"
+  },
+  {
+   "id": 4,
+   "key": "skill",
+   "value": 16,
+   "unit": "%",
+   "target": 30,
+   "met": false,
+   "n": 2003,
+   "parts": [
+    {
+     "key": "h1",
+     "value": 17.2,
+     "target": 30,
+     "n": 644,
+     "met": false
+    },
+    {
+     "key": "h3",
+     "value": 20.9,
+     "target": 30,
+     "n": 598,
+     "met": false
+    },
+    {
+     "key": "h6",
+     "value": 16,
+     "target": 30,
+     "n": 521,
+     "met": false
+    },
+    {
+     "key": "h12",
+     "value": 4,
+     "target": 20,
+     "n": 223,
+     "met": false
+    },
+    {
+     "key": "h24",
+     "value": 4.1,
+     "target": 10,
+     "n": 17,
+     "met": null
+    },
+    {
+     "key": "worstPhase",
+     "value": 5.9,
+     "target": 0,
+     "n": 1925,
+     "met": true
+    }
+   ],
+   "detail": {
+    "phases": {
+     "rising": {
+      "n": 213,
+      "skill": 16.7,
+      "horizons": 4
+     },
+     "slow rise": {
+      "n": 307,
+      "skill": 16.5,
+      "horizons": 4
+     },
+     "calm": {
+      "n": 655,
+      "skill": 5.9,
+      "horizons": 4
+     },
+     "slow fall": {
+      "n": 562,
+      "skill": 13.6,
+      "horizons": 4
+     },
+     "falling": {
+      "n": 188,
+      "skill": 13.7,
+      "horizons": 4
+     }
+    }
+   },
+   "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+  },
+  {
+   "id": 5,
+   "key": "bias",
+   "value": -0.13,
+   "unit": "ft",
+   "target": 0.25,
+   "met": false,
+   "n": 223,
+   "parts": [
+    {
+     "key": "rising",
+     "value": 0.27,
+     "target": 0.25,
+     "n": 17,
+     "met": false
+    },
+    {
+     "key": "slow rise",
+     "value": 0.04,
+     "target": 0.25,
+     "n": 30,
+     "met": true
+    },
+    {
+     "key": "calm",
+     "value": -0.16,
+     "target": 0.25,
+     "n": 81,
+     "met": true
+    },
+    {
+     "key": "slow fall",
+     "value": -0.33,
+     "target": 0.25,
+     "n": 60,
+     "met": false
+    },
+    {
+     "key": "falling",
+     "value": -0.26,
+     "target": 0.25,
+     "n": 19,
+     "met": false
+    }
+   ],
+   "detail": {},
+   "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+  },
+  {
+   "id": 6,
+   "key": "coverage",
+   "value": 78.9,
+   "unit": "%",
+   "target": "75-85",
+   "met": true,
+   "n": 2003,
+   "parts": [
+    {
+     "key": "h1",
+     "value": 79.8,
+     "target": "75-85",
+     "n": 644,
+     "met": true
+    },
+    {
+     "key": "h3",
+     "value": 78.9,
+     "target": "75-85",
+     "n": 598,
+     "met": true
+    },
+    {
+     "key": "h6",
+     "value": 78.1,
+     "target": "75-85",
+     "n": 521,
+     "met": true
+    },
+    {
+     "key": "h12",
+     "value": 78.9,
+     "target": "75-85",
+     "n": 223,
+     "met": true
+    },
+    {
+     "key": "h24",
+     "value": 70.6,
+     "target": "75-85",
+     "n": 17,
+     "met": null
+    }
+   ],
+   "detail": {},
+   "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+  },
+  {
+   "id": 7,
+   "key": "fastRises",
+   "value": 81.4,
+   "unit": "%",
+   "target": 95,
+   "met": false,
+   "n": 59,
+   "parts": [
+    {
+     "key": "called",
+     "value": 81.4,
+     "target": 95,
+     "n": 59,
+     "met": false
+    }
+   ],
+   "detail": {},
+   "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+  },
+  {
+   "id": 8,
+   "key": "risingRight",
+   "value": 61.9,
+   "unit": "%",
+   "target": 75,
+   "met": false,
+   "n": 336,
+   "parts": [
+    {
+     "key": "right",
+     "value": 61.9,
+     "target": 75,
+     "n": 336,
+     "met": false
+    }
+   ],
+   "detail": {},
+   "targetText": "at least 75% of Rising calls were followed by a rise"
+  },
+  {
+   "id": 9,
+   "key": "inputs",
+   "value": 24,
+   "unit": "hours",
+   "target": 24,
+   "met": true,
+   "n": 1,
+   "parts": [
+    {
+     "key": "hours",
+     "value": 24,
+     "target": 24,
+     "n": 1,
+     "met": true,
+     "worst": 24
+    },
+    {
+     "key": "gaugesPerHour",
+     "value": 56,
+     "target": null,
+     "n": 24,
+     "met": null
+    },
+    {
+     "key": "flaggedShare",
+     "value": 0.4,
+     "target": null,
+     "n": 1387,
+     "met": null
+    }
+   ],
+   "detail": {
+    "runs": 1387,
+    "flaggedRuns": 6
+   },
+   "targetText": "forecasts in all 24 hours of every day"
+  },
+  {
+   "id": 10,
+   "key": "people",
+   "value": 100,
+   "unit": "%",
+   "target": 70,
+   "met": null,
+   "n": 2,
+   "parts": [
+    {
+     "key": "agree",
+     "value": 100,
+     "target": 70,
+     "n": 2,
+     "met": null
+    }
+   ],
+   "detail": {
+    "yes": 2,
+    "worse": 0,
+    "better": 0,
+    "source": "answers"
+   },
+   "targetText": "at least 70% of people say the forecast matches what they see"
+  }
+ ],
+ "variants": {
+  "copy": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 16,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 2003,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 17.2,
+      "target": 30,
+      "n": 644,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 20.9,
+      "target": 30,
+      "n": 598,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 16,
+      "target": 30,
+      "n": 521,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 4,
+      "target": 20,
+      "n": 223,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 4.1,
+      "target": 10,
+      "n": 17,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": 5.9,
+      "target": 0,
+      "n": 1925,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 213,
+       "skill": 16.7,
+       "horizons": 4
+      },
+      "slow rise": {
+       "n": 307,
+       "skill": 16.5,
+       "horizons": 4
+      },
+      "calm": {
+       "n": 655,
+       "skill": 5.9,
+       "horizons": 4
+      },
+      "slow fall": {
+       "n": 562,
+       "skill": 13.6,
+       "horizons": 4
+      },
+      "falling": {
+       "n": 188,
+       "skill": 13.7,
+       "horizons": 4
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.13,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 223,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.27,
+      "target": 0.25,
+      "n": 17,
+      "met": false
+     },
+     {
+      "key": "slow rise",
+      "value": 0.04,
+      "target": 0.25,
+      "n": 30,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.16,
+      "target": 0.25,
+      "n": 81,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.33,
+      "target": 0.25,
+      "n": 60,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.26,
+      "target": 0.25,
+      "n": 19,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 78.9,
+    "unit": "%",
+    "target": "75-85",
+    "met": true,
+    "n": 2003,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 79.8,
+      "target": "75-85",
+      "n": 644,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 78.9,
+      "target": "75-85",
+      "n": 598,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 78.1,
+      "target": "75-85",
+      "n": 521,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 78.9,
+      "target": "75-85",
+      "n": 223,
+      "met": true
+     },
+     {
+      "key": "h24",
+      "value": 70.6,
+      "target": "75-85",
+      "n": 17,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 81.4,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 59,
+    "parts": [
+     {
+      "key": "called",
+      "value": 81.4,
+      "target": 95,
+      "n": 59,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 61.9,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 336,
+    "parts": [
+     {
+      "key": "right",
+      "value": 61.9,
+      "target": 75,
+      "n": 336,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "ground-rain": [
+   {
+    "id": 1,
+    "key": "warned",
+    "value": null,
+    "unit": "%",
+    "target": 80,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "caught",
+      "value": null,
+      "target": 80,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {
+     "events": 0,
+     "caught": 0,
+     "medianLeadH": null,
+     "medianLeadWhenCaughtH": null,
+     "byStep": {
+      "alert": {
+       "n": 0,
+       "caught": 0
+      },
+      "minor": {
+       "n": 0,
+       "caught": 0
+      },
+      "major": {
+       "n": 0,
+       "caught": 0
+      }
+     },
+     "leadNeeded": {
+      "bigAlertH": 6,
+      "bigOtherH": 12,
+      "fastH": 2
+     },
+     "list": []
+    },
+    "targetText": "at least 80% warned in time",
+    "baseline": {
+     "value": null,
+     "n": 0,
+     "met": null,
+     "parts": [
+      {
+       "key": "caught",
+       "value": null,
+       "n": 0,
+       "met": null
+      }
+     ],
+     "detail": {
+      "events": 0,
+      "caught": 0,
+      "medianLeadH": null,
+      "medianLeadWhenCaughtH": null,
+      "byStep": {
+       "alert": {
+        "n": 0,
+        "caught": 0
+       },
+       "minor": {
+        "n": 0,
+        "caught": 0
+       },
+       "major": {
+        "n": 0,
+        "caught": 0
+       }
+      },
+      "leadNeeded": {
+       "bigAlertH": 6,
+       "bigOtherH": 12,
+       "fastH": 2
+      },
+      "list": []
+     }
+    },
+    "runsLogged": 1365
+   },
+   {
+    "id": 2,
+    "key": "falseAlarms",
+    "value": null,
+    "unit": "%",
+    "target": 60,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "possible",
+      "value": null,
+      "target": 60,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "likely",
+      "value": null,
+      "target": 25,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {
+     "falseAlarms": 0,
+     "gaugeDays": 29,
+     "falseAlarmsPerGaugeDay": 0,
+     "possible": {
+      "n": 0,
+      "didNot": 0
+     },
+     "likely": {
+      "n": 0,
+      "didNot": 0
+     }
+    },
+    "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen",
+    "baseline": {
+     "value": null,
+     "n": 0,
+     "met": null,
+     "parts": [
+      {
+       "key": "possible",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "likely",
+       "value": null,
+       "n": 0,
+       "met": null
+      }
+     ],
+     "detail": {
+      "falseAlarms": 0,
+      "gaugeDays": 29,
+      "falseAlarmsPerGaugeDay": 0,
+      "possible": {
+       "n": 0,
+       "didNot": 0
+      },
+      "likely": {
+       "n": 0,
+       "didNot": 0
+      }
+     }
+    },
+    "runsLogged": 1365
+   },
+   {
+    "id": 3,
+    "key": "honest",
+    "value": 100,
+    "unit": "%",
+    "target": 10,
+    "met": true,
+    "n": 105,
+    "parts": [
+     {
+      "key": "0-10",
+      "value": 0,
+      "shown": 0,
+      "target": 10,
+      "n": 104,
+      "met": true
+     },
+     {
+      "key": "10-20",
+      "value": 0,
+      "shown": 15,
+      "target": 10,
+      "n": 1,
+      "met": null
+     },
+     {
+      "key": "20-30",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "30-50",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "50-70",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "70-90",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "90-100",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {
+     "bins": [
+      {
+       "from": 0,
+       "to": 0.1,
+       "n": 104,
+       "shownPct": 0,
+       "observedPct": 0,
+       "met": true
+      },
+      {
+       "from": 0.1,
+       "to": 0.2,
+       "n": 1,
+       "shownPct": 15,
+       "observedPct": 0,
+       "met": null
+      },
+      {
+       "from": 0.2,
+       "to": 0.3,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.3,
+       "to": 0.5,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.5,
+       "to": 0.7,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.7,
+       "to": 0.9,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.9,
+       "to": 1,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      }
+     ],
+     "groupsJudged": 1,
+     "groupsOk": 1
+    },
+    "targetText": "within 10 points in every group with 10+ cases",
+    "baseline": {
+     "value": 100,
+     "n": 105,
+     "met": true,
+     "parts": [
+      {
+       "key": "0-10",
+       "value": 0,
+       "n": 104,
+       "met": true
+      },
+      {
+       "key": "10-20",
+       "value": 0,
+       "n": 1,
+       "met": null
+      },
+      {
+       "key": "20-30",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "30-50",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "50-70",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "70-90",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "90-100",
+       "value": null,
+       "n": 0,
+       "met": null
+      }
+     ],
+     "detail": {
+      "bins": [
+       {
+        "from": 0,
+        "to": 0.1,
+        "n": 104,
+        "shownPct": 0,
+        "observedPct": 0,
+        "met": true
+       },
+       {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 1,
+        "shownPct": 15,
+        "observedPct": 0,
+        "met": null
+       },
+       {
+        "from": 0.2,
+        "to": 0.3,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.3,
+        "to": 0.5,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.5,
+        "to": 0.7,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.7,
+        "to": 0.9,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.9,
+        "to": 1,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       }
+      ],
+      "groupsJudged": 1,
+      "groupsOk": 1
+     }
+    },
+    "runsLogged": 1365
+   }
+  ],
+  "ground-rain-wide": [
+   {
+    "id": 1,
+    "key": "warned",
+    "value": null,
+    "unit": "%",
+    "target": 80,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "caught",
+      "value": null,
+      "target": 80,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {
+     "events": 0,
+     "caught": 0,
+     "medianLeadH": null,
+     "medianLeadWhenCaughtH": null,
+     "byStep": {
+      "alert": {
+       "n": 0,
+       "caught": 0
+      },
+      "minor": {
+       "n": 0,
+       "caught": 0
+      },
+      "major": {
+       "n": 0,
+       "caught": 0
+      }
+     },
+     "leadNeeded": {
+      "bigAlertH": 6,
+      "bigOtherH": 12,
+      "fastH": 2
+     },
+     "list": []
+    },
+    "targetText": "at least 80% warned in time",
+    "baseline": {
+     "value": null,
+     "n": 0,
+     "met": null,
+     "parts": [
+      {
+       "key": "caught",
+       "value": null,
+       "n": 0,
+       "met": null
+      }
+     ],
+     "detail": {
+      "events": 0,
+      "caught": 0,
+      "medianLeadH": null,
+      "medianLeadWhenCaughtH": null,
+      "byStep": {
+       "alert": {
+        "n": 0,
+        "caught": 0
+       },
+       "minor": {
+        "n": 0,
+        "caught": 0
+       },
+       "major": {
+        "n": 0,
+        "caught": 0
+       }
+      },
+      "leadNeeded": {
+       "bigAlertH": 6,
+       "bigOtherH": 12,
+       "fastH": 2
+      },
+      "list": []
+     }
+    },
+    "runsLogged": 1365
+   },
+   {
+    "id": 2,
+    "key": "falseAlarms",
+    "value": null,
+    "unit": "%",
+    "target": 60,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "possible",
+      "value": null,
+      "target": 60,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "likely",
+      "value": null,
+      "target": 25,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {
+     "falseAlarms": 0,
+     "gaugeDays": 29,
+     "falseAlarmsPerGaugeDay": 0,
+     "possible": {
+      "n": 0,
+      "didNot": 0
+     },
+     "likely": {
+      "n": 0,
+      "didNot": 0
+     }
+    },
+    "targetText": "at most 60% of \"possible\" and 25% of \"likely\" warnings fail to happen",
+    "baseline": {
+     "value": null,
+     "n": 0,
+     "met": null,
+     "parts": [
+      {
+       "key": "possible",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "likely",
+       "value": null,
+       "n": 0,
+       "met": null
+      }
+     ],
+     "detail": {
+      "falseAlarms": 0,
+      "gaugeDays": 29,
+      "falseAlarmsPerGaugeDay": 0,
+      "possible": {
+       "n": 0,
+       "didNot": 0
+      },
+      "likely": {
+       "n": 0,
+       "didNot": 0
+      }
+     }
+    },
+    "runsLogged": 1365
+   },
+   {
+    "id": 3,
+    "key": "honest",
+    "value": 100,
+    "unit": "%",
+    "target": 10,
+    "met": true,
+    "n": 105,
+    "parts": [
+     {
+      "key": "0-10",
+      "value": 0,
+      "shown": 0,
+      "target": 10,
+      "n": 104,
+      "met": true
+     },
+     {
+      "key": "10-20",
+      "value": 0,
+      "shown": 15,
+      "target": 10,
+      "n": 1,
+      "met": null
+     },
+     {
+      "key": "20-30",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "30-50",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "50-70",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "70-90",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "90-100",
+      "value": null,
+      "shown": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {
+     "bins": [
+      {
+       "from": 0,
+       "to": 0.1,
+       "n": 104,
+       "shownPct": 0,
+       "observedPct": 0,
+       "met": true
+      },
+      {
+       "from": 0.1,
+       "to": 0.2,
+       "n": 1,
+       "shownPct": 15,
+       "observedPct": 0,
+       "met": null
+      },
+      {
+       "from": 0.2,
+       "to": 0.3,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.3,
+       "to": 0.5,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.5,
+       "to": 0.7,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.7,
+       "to": 0.9,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      },
+      {
+       "from": 0.9,
+       "to": 1,
+       "n": 0,
+       "shownPct": null,
+       "observedPct": null,
+       "met": null
+      }
+     ],
+     "groupsJudged": 1,
+     "groupsOk": 1
+    },
+    "targetText": "within 10 points in every group with 10+ cases",
+    "baseline": {
+     "value": 100,
+     "n": 105,
+     "met": true,
+     "parts": [
+      {
+       "key": "0-10",
+       "value": 0,
+       "n": 104,
+       "met": true
+      },
+      {
+       "key": "10-20",
+       "value": 0,
+       "n": 1,
+       "met": null
+      },
+      {
+       "key": "20-30",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "30-50",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "50-70",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "70-90",
+       "value": null,
+       "n": 0,
+       "met": null
+      },
+      {
+       "key": "90-100",
+       "value": null,
+       "n": 0,
+       "met": null
+      }
+     ],
+     "detail": {
+      "bins": [
+       {
+        "from": 0,
+        "to": 0.1,
+        "n": 104,
+        "shownPct": 0,
+        "observedPct": 0,
+        "met": true
+       },
+       {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 1,
+        "shownPct": 15,
+        "observedPct": 0,
+        "met": null
+       },
+       {
+        "from": 0.2,
+        "to": 0.3,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.3,
+        "to": 0.5,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.5,
+        "to": 0.7,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.7,
+        "to": 0.9,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       },
+       {
+        "from": 0.9,
+        "to": 1,
+        "n": 0,
+        "shownPct": null,
+        "observedPct": null,
+        "met": null
+       }
+      ],
+      "groupsJudged": 1,
+      "groupsOk": 1
+     }
+    },
+    "runsLogged": 1365
+   }
+  ],
+  "live-v3": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 7.3,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 1317,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 21.6,
+      "target": 30,
+      "n": 397,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 16.6,
+      "target": 30,
+      "n": 369,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 7.3,
+      "target": 30,
+      "n": 321,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 0.3,
+      "target": 20,
+      "n": 214,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": -11,
+      "target": 10,
+      "n": 16,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": 1.2,
+      "target": 0,
+      "n": 1251,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 133,
+       "skill": 22.1,
+       "horizons": 4
+      },
+      "slow rise": {
+       "n": 175,
+       "skill": 8.1,
+       "horizons": 4
+      },
+      "calm": {
+       "n": 460,
+       "skill": 1.2,
+       "horizons": 4
+      },
+      "slow fall": {
+       "n": 376,
+       "skill": 4.9,
+       "horizons": 4
+      },
+      "falling": {
+       "n": 107,
+       "skill": 34.1,
+       "horizons": 4
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.23,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 214,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.14,
+      "target": 0.25,
+      "n": 17,
+      "met": true
+     },
+     {
+      "key": "slow rise",
+      "value": -0.12,
+      "target": 0.25,
+      "n": 27,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.25,
+      "target": 0.25,
+      "n": 80,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.44,
+      "target": 0.25,
+      "n": 56,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.36,
+      "target": 0.25,
+      "n": 18,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 75,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 1317,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 76.6,
+      "target": "75-85",
+      "n": 397,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 75.9,
+      "target": "75-85",
+      "n": 369,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 69.2,
+      "target": "75-85",
+      "n": 321,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 79.9,
+      "target": "75-85",
+      "n": 214,
+      "met": true
+     },
+     {
+      "key": "h24",
+      "value": 68.8,
+      "target": "75-85",
+      "n": 16,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 72.2,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 18,
+    "parts": [
+     {
+      "key": "called",
+      "value": 72.2,
+      "target": 95,
+      "n": 18,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 69.7,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 76,
+    "parts": [
+     {
+      "key": "right",
+      "value": 69.7,
+      "target": 75,
+      "n": 76,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "lvl-lin-d4": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 23.3,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 1739,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 19.5,
+      "target": 30,
+      "n": 574,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 23.8,
+      "target": 30,
+      "n": 524,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 23.3,
+      "target": 30,
+      "n": 448,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 5.2,
+      "target": 20,
+      "n": 178,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 4.3,
+      "target": 10,
+      "n": 15,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": 7.3,
+      "target": 0,
+      "n": 1714,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 203,
+       "skill": 19.7,
+       "horizons": 4
+      },
+      "slow rise": {
+       "n": 275,
+       "skill": 17.4,
+       "horizons": 4
+      },
+      "calm": {
+       "n": 545,
+       "skill": 7.3,
+       "horizons": 4
+      },
+      "slow fall": {
+       "n": 517,
+       "skill": 16.8,
+       "horizons": 4
+      },
+      "falling": {
+       "n": 174,
+       "skill": 26.3,
+       "horizons": 4
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.21,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 178,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.21,
+      "target": 0.25,
+      "n": 15,
+      "met": true
+     },
+     {
+      "key": "slow rise",
+      "value": 0.01,
+      "target": 0.25,
+      "n": 27,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.22,
+      "target": 0.25,
+      "n": 63,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.42,
+      "target": 0.25,
+      "n": 51,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.29,
+      "target": 0.25,
+      "n": 17,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 77.6,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 1739,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 80.3,
+      "target": "75-85",
+      "n": 574,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 76.7,
+      "target": "75-85",
+      "n": 524,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 77,
+      "target": "75-85",
+      "n": 448,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 74.2,
+      "target": "75-85",
+      "n": 178,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 66.7,
+      "target": "75-85",
+      "n": 15,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 82.1,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 28,
+    "parts": [
+     {
+      "key": "called",
+      "value": 82.1,
+      "target": 95,
+      "n": 28,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 61.7,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 162,
+    "parts": [
+     {
+      "key": "right",
+      "value": 61.7,
+      "target": 75,
+      "n": 162,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "lvl-lin-d4-deg": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 32.3,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 264,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 18.6,
+      "target": 30,
+      "n": 70,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 32.6,
+      "target": 30,
+      "n": 74,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 32.3,
+      "target": 30,
+      "n": 73,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": -2.4,
+      "target": 20,
+      "n": 45,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": -30,
+      "target": 10,
+      "n": 2,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": -2,
+      "target": 0,
+      "n": 187,
+      "met": false
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 10,
+       "skill": null,
+       "horizons": 0
+      },
+      "slow rise": {
+       "n": 32,
+       "skill": 19.5,
+       "horizons": 2
+      },
+      "calm": {
+       "n": 110,
+       "skill": -2,
+       "horizons": 4
+      },
+      "slow fall": {
+       "n": 45,
+       "skill": 42.7,
+       "horizons": 3
+      },
+      "falling": {
+       "n": 14,
+       "skill": null,
+       "horizons": 0
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": 0.16,
+    "unit": "ft",
+    "target": 0.25,
+    "met": true,
+    "n": 45,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.65,
+      "target": 0.25,
+      "n": 2,
+      "met": null
+     },
+     {
+      "key": "slow rise",
+      "value": 0.4,
+      "target": 0.25,
+      "n": 3,
+      "met": null
+     },
+     {
+      "key": "calm",
+      "value": 0.06,
+      "target": 0.25,
+      "n": 18,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": 0.15,
+      "target": 0.25,
+      "n": 9,
+      "met": null
+     },
+     {
+      "key": "falling",
+      "value": 0.15,
+      "target": 0.25,
+      "n": 2,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 85.2,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 264,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 81.4,
+      "target": "75-85",
+      "n": 70,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 82.4,
+      "target": "75-85",
+      "n": 74,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 86.3,
+      "target": "75-85",
+      "n": 73,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 93.3,
+      "target": "75-85",
+      "n": 45,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 100,
+      "target": "75-85",
+      "n": 2,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": null,
+    "unit": "%",
+    "target": 95,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "called",
+      "value": null,
+      "target": 95,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 55.6,
+    "unit": "%",
+    "target": 75,
+    "met": null,
+    "n": 9,
+    "parts": [
+     {
+      "key": "right",
+      "value": 55.6,
+      "target": 75,
+      "n": 9,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "lvl-lin-d4-tod": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 51.5,
+    "unit": "%",
+    "target": 30,
+    "met": true,
+    "n": 65,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 27.7,
+      "target": 30,
+      "n": 24,
+      "met": null
+     },
+     {
+      "key": "h3",
+      "value": 32.9,
+      "target": 30,
+      "n": 22,
+      "met": null
+     },
+     {
+      "key": "h6",
+      "value": 51.5,
+      "target": 30,
+      "n": 19,
+      "met": null
+     },
+     {
+      "key": "h12",
+      "value": null,
+      "target": 20,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "h24",
+      "value": null,
+      "target": 10,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": 28.5,
+      "target": 0,
+      "n": 53,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 23,
+       "skill": 35.8,
+       "horizons": 1
+      },
+      "slow rise": {
+       "n": 6,
+       "skill": null,
+       "horizons": 0
+      },
+      "calm": {
+       "n": 0,
+       "skill": null,
+       "horizons": 0
+      },
+      "slow fall": {
+       "n": 6,
+       "skill": null,
+       "horizons": 0
+      },
+      "falling": {
+       "n": 30,
+       "skill": 28.5,
+       "horizons": 3
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": null,
+    "unit": "ft",
+    "target": 0.25,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "rising",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "slow rise",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "calm",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "slow fall",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "falling",
+      "value": null,
+      "target": 0.25,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 83.1,
+    "unit": "%",
+    "target": "75-85",
+    "met": null,
+    "n": 65,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 79.2,
+      "target": "75-85",
+      "n": 24,
+      "met": null
+     },
+     {
+      "key": "h3",
+      "value": 81.8,
+      "target": "75-85",
+      "n": 22,
+      "met": null
+     },
+     {
+      "key": "h6",
+      "value": 89.5,
+      "target": "75-85",
+      "n": 19,
+      "met": null
+     },
+     {
+      "key": "h12",
+      "value": null,
+      "target": "75-85",
+      "n": 0,
+      "met": null
+     },
+     {
+      "key": "h24",
+      "value": null,
+      "target": "75-85",
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": null,
+    "unit": "%",
+    "target": 95,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "called",
+      "value": null,
+      "target": 95,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": null,
+    "unit": "%",
+    "target": 75,
+    "met": null,
+    "n": 0,
+    "parts": [
+     {
+      "key": "right",
+      "value": null,
+      "target": 75,
+      "n": 0,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "recession-v1": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 16,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 2003,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 17.2,
+      "target": 30,
+      "n": 644,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 20.9,
+      "target": 30,
+      "n": 598,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 16,
+      "target": 30,
+      "n": 521,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": -3.1,
+      "target": 20,
+      "n": 223,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": -6.1,
+      "target": 10,
+      "n": 17,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": -2.1,
+      "target": 0,
+      "n": 1925,
+      "met": false
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 213,
+       "skill": 16.7,
+       "horizons": 4
+      },
+      "slow rise": {
+       "n": 307,
+       "skill": 16.5,
+       "horizons": 4
+      },
+      "calm": {
+       "n": 655,
+       "skill": 5.9,
+       "horizons": 4
+      },
+      "slow fall": {
+       "n": 562,
+       "skill": 12.2,
+       "horizons": 4
+      },
+      "falling": {
+       "n": 188,
+       "skill": -2.1,
+       "horizons": 4
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.2,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 223,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.27,
+      "target": 0.25,
+      "n": 17,
+      "met": false
+     },
+     {
+      "key": "slow rise",
+      "value": 0.04,
+      "target": 0.25,
+      "n": 30,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.16,
+      "target": 0.25,
+      "n": 81,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.45,
+      "target": 0.25,
+      "n": 60,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.64,
+      "target": 0.25,
+      "n": 19,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 78.2,
+    "unit": "%",
+    "target": "75-85",
+    "met": false,
+    "n": 2003,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 79.8,
+      "target": "75-85",
+      "n": 644,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 78.9,
+      "target": "75-85",
+      "n": 598,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 78.1,
+      "target": "75-85",
+      "n": 521,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 72.2,
+      "target": "75-85",
+      "n": 223,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 70.6,
+      "target": "75-85",
+      "n": 17,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 81.4,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 59,
+    "parts": [
+     {
+      "key": "called",
+      "value": 81.4,
+      "target": 95,
+      "n": 59,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 61.9,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 336,
+    "parts": [
+     {
+      "key": "right",
+      "value": 61.9,
+      "target": 75,
+      "n": 336,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ],
+  "wet-core": [
+   {
+    "id": 4,
+    "key": "skill",
+    "value": 16,
+    "unit": "%",
+    "target": 30,
+    "met": false,
+    "n": 2003,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 17.2,
+      "target": 30,
+      "n": 644,
+      "met": false
+     },
+     {
+      "key": "h3",
+      "value": 20.9,
+      "target": 30,
+      "n": 598,
+      "met": false
+     },
+     {
+      "key": "h6",
+      "value": 16,
+      "target": 30,
+      "n": 521,
+      "met": false
+     },
+     {
+      "key": "h12",
+      "value": 4,
+      "target": 20,
+      "n": 223,
+      "met": false
+     },
+     {
+      "key": "h24",
+      "value": 4.1,
+      "target": 10,
+      "n": 17,
+      "met": null
+     },
+     {
+      "key": "worstPhase",
+      "value": 5.9,
+      "target": 0,
+      "n": 1925,
+      "met": true
+     }
+    ],
+    "detail": {
+     "phases": {
+      "rising": {
+       "n": 213,
+       "skill": 16.7,
+       "horizons": 4
+      },
+      "slow rise": {
+       "n": 307,
+       "skill": 16.5,
+       "horizons": 4
+      },
+      "calm": {
+       "n": 655,
+       "skill": 5.9,
+       "horizons": 4
+      },
+      "slow fall": {
+       "n": 562,
+       "skill": 13.6,
+       "horizons": 4
+      },
+      "falling": {
+       "n": 188,
+       "skill": 13.7,
+       "horizons": 4
+      }
+     }
+    },
+    "targetText": "beats \"no change\" by 30% at 1-6 h, 20% at 12 h, 10% at 24 h, and in every kind of river movement"
+   },
+   {
+    "id": 5,
+    "key": "bias",
+    "value": -0.13,
+    "unit": "ft",
+    "target": 0.25,
+    "met": false,
+    "n": 223,
+    "parts": [
+     {
+      "key": "rising",
+      "value": 0.27,
+      "target": 0.25,
+      "n": 17,
+      "met": false
+     },
+     {
+      "key": "slow rise",
+      "value": 0.04,
+      "target": 0.25,
+      "n": 30,
+      "met": true
+     },
+     {
+      "key": "calm",
+      "value": -0.16,
+      "target": 0.25,
+      "n": 81,
+      "met": true
+     },
+     {
+      "key": "slow fall",
+      "value": -0.33,
+      "target": 0.25,
+      "n": 60,
+      "met": false
+     },
+     {
+      "key": "falling",
+      "value": -0.26,
+      "target": 0.25,
+      "n": 19,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "12 h forecast within 0.25 ft of reality on average, in every kind of river movement"
+   },
+   {
+    "id": 6,
+    "key": "coverage",
+    "value": 78.9,
+    "unit": "%",
+    "target": "75-85",
+    "met": true,
+    "n": 2003,
+    "parts": [
+     {
+      "key": "h1",
+      "value": 79.8,
+      "target": "75-85",
+      "n": 644,
+      "met": true
+     },
+     {
+      "key": "h3",
+      "value": 78.9,
+      "target": "75-85",
+      "n": 598,
+      "met": true
+     },
+     {
+      "key": "h6",
+      "value": 78.1,
+      "target": "75-85",
+      "n": 521,
+      "met": true
+     },
+     {
+      "key": "h12",
+      "value": 78.9,
+      "target": "75-85",
+      "n": 223,
+      "met": true
+     },
+     {
+      "key": "h24",
+      "value": 70.6,
+      "target": "75-85",
+      "n": 17,
+      "met": null
+     }
+    ],
+    "detail": {},
+    "targetText": "the stated 80% range holds the real level 75-85% of the time at every horizon"
+   },
+   {
+    "id": 7,
+    "key": "fastRises",
+    "value": 81.4,
+    "unit": "%",
+    "target": 95,
+    "met": false,
+    "n": 59,
+    "parts": [
+     {
+      "key": "called",
+      "value": 81.4,
+      "target": 95,
+      "n": 59,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 95% of rises of 10 cm or more in an hour were called Rising"
+   },
+   {
+    "id": 8,
+    "key": "risingRight",
+    "value": 61.9,
+    "unit": "%",
+    "target": 75,
+    "met": false,
+    "n": 336,
+    "parts": [
+     {
+      "key": "right",
+      "value": 61.9,
+      "target": 75,
+      "n": 336,
+      "met": false
+     }
+    ],
+    "detail": {},
+    "targetText": "at least 75% of Rising calls were followed by a rise"
+   }
+  ]
+ },
+ "generatedAt": "2026-12-29T20:11:58.456Z",
+ "nowUsed": "2026-12-29T20:11:58.456Z",
+ "codeSha": "0e82e669e22aa90ac7951aa14a9af7c8bba8439b",
+ "kpiSpec": 1,
+ "versionsHash": "f1311796227ebfe5",
+ "daysRequested": 30,
+ "daysFound": 30,
+ "daysMissing": [],
+ "outcomesFinal": false,
+ "coverage": {
+  "stationsWithRuns": 59,
+  "stationsWithReadings": 58,
+  "stationsWithSteps": 29,
+  "stationsExpected": 60,
+  "gaugeHoursPresent": 1330,
+  "gaugeHoursExpected": 1440,
+  "gaugeHourShare": 92.4,
+  "duplicateStationHours": 57
+ }
+}
