@@ -8,6 +8,7 @@
 // the real message shapes and the senders' real kinds / keys / fingerprints, then runs the whole job every 30 minutes through it.
 // Dates are from the history; counts of the very chatty families are approximate there and approximate here.
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { fingerprint } from "../lib/notify.mjs";
 import { RULES, HEARTBEATS, dailySummary, workflowRunRows, findSilence, isInformational, renderBody, sanitise, triage, titleFor, summarise, dayNum } from "../lib/opsTriage.mjs";
@@ -772,6 +773,36 @@ test("job: a data-health issue for the same source is linked instead of repeatin
   const g2 = fakeGh(); g2.listDataHealth = async () => [{ number: 22, title: "Data source down: Open-Meteo" }];
   await run({ now: NOWJ, force: true, d1: fakeD1(rows), gh: g2, env: envJ, log: quiet, notify: async () => ({}) });
   assert.match(g2.items.get(101).body, /Latest message/);
+});
+
+test("runs: every workflow's own failure alert names the workflow as GitHub does, so a later green run closes its issue", () => {
+  // 28 Dec 2026: tests.yml logged "workflow:tests" / tests-failed while the runs read from GitHub are "workflow:Tests" / workflow-failed. Two
+  // fingerprints: the issue never saw the green run, and a longer red spell would have opened a second one.
+  const dir = new URL("../.github/workflows/", import.meta.url);
+  const alerts = readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).flatMap((f) => {
+    const text = readFileSync(new URL(f, dir), "utf8");
+    const name = /^name:\s*(.+?)\s*$/m.exec(text)?.[1] ?? f;
+    return [...text.matchAll(/notify-cli\.mjs --source "(workflow:[^"]*)" --kind (\S+)/g)].map((m) => ({ f, name, source: m[1].replace("${{ github.workflow }}", name), kind: m[2] }));
+  });
+  assert.ok(alerts.length > 15, "alert steps found");
+  for (const a of alerts) assert.deepEqual([a.source, a.kind], [`workflow:${a.name}`, "workflow-failed"], `${a.f}: the alert must share the fingerprint of the runs`);
+  // the real episode, with what tests.yml sends: red, red, then green
+  const t = alerts.find((a) => a.f === "tests.yml")!;
+  const at = (m: number) => T("12-28 21:29") + m * MIN;
+  const reds = [run1(1, t.name, "failure", at(0)), run1(2, t.name, "failure", at(2))];
+  // green pushes earlier that day make Tests a "frequent" job, as it is in production (median gap about 2 h)
+  const runs = [run1(4, t.name, "success", at(-220)), run1(5, t.name, "success", at(-112)), ...reds, run1(3, t.name, "success", at(238))];
+  const logged = reds.map((r: any) => row(r.ts, t.source, t.kind, "error", "Tests failed on main (gsmap-connect-timeout.test.mts)", t.kind === "workflow-failed" ? t.source : "", r.url));
+  const pass = (now: number, issues: any) => {
+    const seen = runs.filter((r: any) => r.ts <= now);
+    const w = workflowRunRows({ runs: seen, notifications: logged, now });
+    return triage({ notifications: [...logged, ...w.rows], issues, now, workflowCadence: w.cadence });
+  };
+  assert.equal(workflowRunRows({ runs, now: at(240) }).cadence[t.name], "frequent");
+  assert.equal(pass(at(9), {}).actions.length, 0, "two quick failures are not yet an hour without a success");
+  const red = pass(at(90), {});
+  assert.deepEqual(red.actions.map((a: any) => a.type), ["open"], "red: one issue, not two");
+  assert.deepEqual(pass(at(240), red.issues).actions.map((a: any) => [a.type, a.why]), [["resolve", "recovered"]], "green: the issue closes");
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
