@@ -1,6 +1,6 @@
 {
  "day": "2026-12-29",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 668,
@@ -10,13 +10,27 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Manampitiya|alert": {
+    "7": 0.993,
+    "9": 1.063,
+    "11": 0.939
+   },
+   "Magura|alert": {
+    "5": 0.923,
+    "6": 1.078,
+    "7": 0.961
+   },
+   "Norwood|alert": {
+    "17": 1.986
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
+   "warn": 3,
    "wrong": 0,
    "unknown": 0,
    "gauges": [
@@ -68,21 +82,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     650,
+     0.7,
+     24
+    ],
+    "1in10": [
+     8,
+     1,
+     6
+    ],
+    "2-4in10": [
+     3,
+     0.75,
+     3
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     661,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     661,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,14 +132,14 @@
   }
  },
  "nh": {
-  "hours": 1147,
+  "hours": 1148,
   "fast": 58,
   "fastRising": 47,
   "rising": 324,
   "risingRight": 197,
   "still": 845,
   "stillRising": 127,
-  "archiveWords": 579,
+  "archiveWords": 580,
   "rebuiltWords": 568,
   "catch": {
    "Siyambalanduwa": {
@@ -2387,7 +2429,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-29T20:11:58.456Z",
+ "generatedAt": "2026-12-30T20:12:01.126Z",
  "codeSha": "0e82e669e22aa90ac7951aa14a9af7c8bba8439b",
  "versionsHash": "f1311796227ebfe5"
 }
