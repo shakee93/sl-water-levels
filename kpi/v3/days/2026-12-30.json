@@ -1,6 +1,6 @@
 {
  "day": "2026-12-30",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
   "runs": 653,
@@ -10,7 +10,42 @@
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Thaldena|alert": {
+    "8": 1.01
+   },
+   "Dunamale|alert": {
+    "5": 0.989,
+    "19": 1.972
+   },
+   "Thawalama|alert": {
+    "31": 1.066,
+    "34": 0.998
+   },
+   "Thawalama|minor": {
+    "13": 1.066,
+    "15": 0.998
+   },
+   "Thawalama|major": {
+    "5": 1.066,
+    "6": 0.998
+   },
+   "Manampitiya|minor": {
+    "5": 2.952,
+    "6": 1.122,
+    "9": 0.987,
+    "10": 0.979,
+    "11": 2.022,
+    "12": 1.07,
+    "13": 0.947,
+    "22": 1.017
+   },
+   "Norwood|alert": {
+    "6": 0.992,
+    "13": 0.929,
+    "20": 0.993
+   }
+  },
   "floods": [
    {
     "s": "Moraketiya",
@@ -72,8 +107,8 @@
  },
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 4,
+   "wrong": 2,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -124,21 +159,64 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     605,
+     0.2,
+     10
+    ],
+    "1in10": [
+     4,
+     0.45,
+     0
+    ],
+    "2-4in10": [
+     2,
+     0.5,
+     1
+    ],
+    "5+in10": [
+     1,
+     0.85,
+     1
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     637,
+     0.45,
+     0
+    ],
+    "1in10": [
+     6,
+     0.7,
+     0
+    ],
+    "2-4in10": [
+     1,
+     0.2,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     644,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -3019,7 +3097,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-30T20:12:01.126Z",
+ "generatedAt": "2026-12-31T20:12:01.715Z",
  "codeSha": "0e82e669e22aa90ac7951aa14a9af7c8bba8439b",
  "versionsHash": "f1311796227ebfe5"
 }
