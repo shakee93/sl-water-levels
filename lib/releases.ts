@@ -25,6 +25,7 @@ import { matchGateStoryWith } from "./gateStory";
 import { articleCached, articleTimeCached, getFeeds, type Outlet } from "./newsFeeds";
 import { reportedFigures, type ReportedFigure } from "./newsFigures";
 import { RESERVOIRS, matchReservoir, reservoirsForStation, type Reservoir } from "./reservoirs";
+import { parseSheetDay } from "./sheetDay";
 
 // ---------------------------------------------------------------- types
 
@@ -137,8 +138,6 @@ const COLOMBO_MS = 5.5 * 3_600_000;
 /** A spill below this is routine tank overflow, not a warning. */
 export const MIN_NOTABLE_CUSECS = 500;
 
-const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-
 const colomboDay = (ms: number) => new Date(ms + COLOMBO_MS).toISOString().slice(0, 10);
 const dayStartMs = (day: string) => Date.parse(`${day}T00:00:00+05:30`);
 const num = (s: string | undefined | null): number | null => {
@@ -184,22 +183,6 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-/** "23-Oct", "22-Oct-26", "10/22/2026", "23-October-2026" -> YYYY-MM-DD, using the sheet's year if none given. */
-export function parseSheetDay(raw: string, fallbackYear: number): string | null {
-  const s = raw.trim();
-  let m = /^(\d{1,2})[-\s/]([A-Za-z]{3,9})[-\s/,]*(\d{2,4})?$/.exec(s);
-  if (m) {
-    const mon = MONTHS.indexOf(m[2].slice(0, 3).toLowerCase());
-    if (mon < 0) return null;
-    let y = m[3] ? Number(m[3]) : fallbackYear;
-    if (y < 100) y += 2000;
-    return `${y}-${String(mon + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
-  }
-  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s); // US order, as the IDAT tab writes it
-  if (m) return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
-  return null;
-}
-
 /**
  * Spill gates open from remarks like GO=22400(60"@2, 48"@4, 36"@2) or GO (RB)=1332(28"@2) GO(LB)=400(12"@3).
  * Only the GO parts count (SD= is the sluice outlet); a gate counts as open when its opening is above 0.
@@ -236,14 +219,14 @@ export function parseSheetTab(csv: string, tab: "Major" | "Medium"): { sheetDate
   if (c.name < 0 || c.date < 0 || c.spilling < 0 || c.spill < 0) throw new Error(`${tab}: expected columns missing (sheet layout changed?)`);
 
   // "23-October-2026" somewhere in the title rows.
+  const today = colomboDay(Date.now()); // rows carry no year
   let sheetDate: string | null = null;
   for (const r of grid.slice(0, hi)) {
     for (const cell of r) {
       const m = /(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s](20\d\d)/.exec(cell);
-      if (m) sheetDate = parseSheetDay(`${m[1]}-${m[2]}-${m[3]}`, 0);
+      if (m) sheetDate = parseSheetDay(`${m[1]}-${m[2]}-${m[3]}`, today);
     }
   }
-  const year = sheetDate ? Number(sheetDate.slice(0, 4)) : new Date().getFullYear();
 
   const rows: SheetRow[] = [];
   for (const r of grid.slice(hi + 1)) {
@@ -254,7 +237,7 @@ export function parseSheetTab(csv: string, tab: "Major" | "Medium"): { sheetDate
       name,
       tab,
       reservoirId: matchReservoir(name.replace(/\b(tank|wewa|reservoir)\b/gi, ""))?.id ?? matchReservoir(name)?.id ?? null,
-      day: parseSheetDay(r[c.date], year),
+      day: parseSheetDay(r[c.date], today),
       spilling: /^y/i.test((r[c.spilling] ?? "").trim()),
       spillCusecs: num(r[c.spill]),
       sluiceCusecs: c.sluice >= 0 ? num(r[c.sluice]) : null,
@@ -309,7 +292,7 @@ async function loadWms(): Promise<WmsData> {
   const pdf = await getDocumentProxy(new Uint8Array(await res.arrayBuffer()));
   const rows: WmsRow[] = [];
   let reportDate: string | null = null;
-  let year = new Date().getFullYear();
+  const today = colomboDay(Date.now()); // rows carry no year
   let cols = { ...WMS_COLS };
 
   for (let p = 1; p <= pdf.numPages; p++) {
@@ -332,7 +315,6 @@ async function loadWms(): Promise<WmsData> {
       const title = /LATEST STATUS OF RESERVOIRS\s+(20\d\d)\/(\d{2})\/(\d{2})/i.exec(text);
       if (title) {
         reportDate = `${title[1]}-${title[2]}-${title[3]}`;
-        year = Number(title[1]);
       }
       const m3 = line.find((c) => c.s === "m3/s");
       const ft3 = line.find((c) => c.s === "ft3/s");
@@ -353,7 +335,7 @@ async function loadWms(): Promise<WmsData> {
       rows.push({
         name,
         reservoirId: matchReservoir(name)?.id ?? null,
-        day: parseSheetDay(dateCell.s, year),
+        day: parseSheetDay(dateCell.s, today),
         levelMsl: num(level?.s),
         storagePct: pct ? Number(pct.s.replace("%", "")) : null,
         rainMm: num(at(cols.rain)?.s),
