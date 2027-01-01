@@ -1,7 +1,8 @@
 // @ts-nocheck (node strip-types test)
 // node --experimental-strip-types --no-warnings scripts/archive-freshness.test.mts
 import assert from "node:assert/strict";
-import { colomboDay, newestRainLive, newestDayPts, judgeArchive, fmt, LIMITS } from "../lib/archiveFreshness.mjs";
+import { readFileSync } from "node:fs";
+import { colomboDay, newestRainLive, newestDayPts, newestYearCommit, judgeArchive, fmt, LIMITS } from "../lib/archiveFreshness.mjs";
 
 const H = 3_600_000, MIN = 60_000;
 const now = Date.parse("2026-11-09T02:00:00Z");
@@ -39,4 +40,26 @@ assert.equal(judgeArchive("RiverNet", now - (2 * H + 25 * MIN + 40 * MIN + 30 * 
 assert.equal(judgeArchive("RiverNet", now - 4.5 * H, now, LIMITS.rivernet).ok, false);
 
 assert.equal(fmt(45 * MIN), "45 min"); assert.equal(fmt(3 * H), "3 h"); assert.equal(fmt(60 * H), "2.5 days");
+// gauge archive: the newest commit comes from this Colombo year's folder. 1 Jan 2027: 2027/ was written at 07:32Z, 2026/ last at 19:31Z the night before
+const commits = { "2026": ["2026-12-31T19:31:49Z"], "2027": ["2027-01-01T07:32:11Z"] };
+const ask = async (at, folders) => {
+  const asked = [];
+  const r = await newestYearCommit(async (f) => { asked.push(f); return { ok: true, json: folders[f] ?? [] }; }, Date.parse(at));
+  return [asked.join(), r.json[0] ?? null];
+};
+assert.deepEqual(await ask("2027-01-01T10:07:00Z", commits), ["2027", "2027-01-01T07:32:11Z"]);
+// either side of Colombo midnight (18:30Z); an empty new folder falls back to last year's, only then is a second request made
+assert.deepEqual(await ask("2026-12-31T18:29:59Z", commits), ["2026", "2026-12-31T19:31:49Z"]);
+assert.deepEqual(await ask("2026-12-31T18:30:00Z", { "2026": ["2026-12-31T15:37:44Z"] }), ["2027,2026", "2026-12-31T15:37:44Z"]);
+assert.deepEqual(await ask("2027-01-01T10:07:00Z", {}), ["2027,2026", null]);
+// a refused request stays "not checked": no second request
+let calls = 0;
+assert.equal((await newestYearCommit(async () => { calls++; return { ok: false, why: "GitHub API rate limit reached" }; }, now)).ok, false);
+assert.equal(calls, 1);
+// lib/health.ts cannot be imported here (next/cache), so check that the gauge-archive check uses it and names no year itself
+const src = readFileSync(new URL("../lib/health.ts", import.meta.url), "utf8");
+const check = src.slice(src.indexOf("async function checkGaugeArchive"), src.indexOf("async function checkGsmap"));
+assert.ok(check.includes("newestYearCommit("));
+assert.doesNotMatch(check, /path=20\d\d/);
+
 console.log("archive-freshness ok");

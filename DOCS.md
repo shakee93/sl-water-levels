@@ -764,7 +764,7 @@ the site watches itself and tells the owner.
     `scripts/open-meteo-error.test.mts`.
   - Our pipelines via the public GitHub API (cached 10 min; 60 requests/hour unauthenticated, and a
     rate-limited answer counts as "not checked", never a failure): newest gauge-archive commit on
-    `data` under 14 h; last successful `releases-snapshot.yml` run under 2 h (3 h overnight; the
+    `data` under 14 h (in this Colombo year's folder, or last year's while the new one is still empty: `newestYearCommit` in `lib/archiveFreshness.mjs`); last successful `releases-snapshot.yml` run under 2 h (3 h overnight; the
     run is used instead of a `releases/*.jsonl` commit because the snapshot only commits when
     something changed); last successful `store-forecasts.yml` run under 2 h; the last run of
     `snapshot.yml` / `export-predictions.yml` must not have failed; last successful

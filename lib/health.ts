@@ -22,7 +22,7 @@ import { d1Query, d1Configured } from "./d1";
 import { getHmisLevels, getHmisRain, getHmisWarnings, hmisDirect, RAIN_MAX_AGE_MIN } from "./hmis";
 import { newestRowProblem } from "./sheetFreshness.mjs";
 import { openMeteoProblem } from "./openMeteoError.mjs";
-import { colomboDay as archiveDay, newestRainLive, newestDayPts, judgeArchive, LIMITS as ARCHIVE_LIMITS } from "./archiveFreshness.mjs";
+import { colomboDay as archiveDay, newestRainLive, newestDayPts, newestYearCommit, judgeArchive, LIMITS as ARCHIVE_LIMITS } from "./archiveFreshness.mjs";
 import { getRivernetLevels, rivernetDirect, RIVERNET_READ, type RivernetDevice } from "./rivernet";
 
 /** Hours since `fromMs`, not counting Saturdays and Sundays in Sri Lanka time. */
@@ -572,7 +572,10 @@ async function checkScheduler(): Promise<HealthCheck> {
 
 async function checkGaugeArchive(): Promise<HealthCheck> {
   return run("pipe-gauge-archive", "Gauge archive (data branch)", "Nothing visible right away; the /history page and forecast tuning stop getting new data.", async () => {
-    const [commits, runs] = await Promise.all([ghGet("commits?sha=data&path=2026&per_page=1"), ghRuns("snapshot.yml")]);
+    const [commits, runs] = await Promise.all([
+      newestYearCommit((folder: string) => ghGet(`commits?sha=data&path=${folder}&per_page=1`), Date.now()),
+      ghRuns("snapshot.yml"),
+    ]);
     if (!commits.ok) return unchecked(commits.why);
     const c = (commits.json as { commit?: { committer?: { date?: string } } }[])[0];
     const ms = c?.commit?.committer?.date ? Date.parse(c.commit.committer.date) : NaN;
