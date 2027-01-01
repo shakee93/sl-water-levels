@@ -18,7 +18,8 @@
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { arcgis } from "./arcgis";
-import { getReleaseSources, getReleases, parseCsv, parseGatesOpen, parseSheetDay, type Release } from "./releases";
+import { getReleaseSources, getReleases, parseCsv, parseGatesOpen, type Release } from "./releases";
+import { parseSheetDay } from "./sheetDay";
 import { RESERVOIRS, matchReservoir, type GaugeLink } from "./reservoirs";
 import { RESERVOIR_COORDS } from "./reservoirCoords";
 import { slugify } from "./slug";
@@ -146,20 +147,20 @@ function parseTab(csv: string, tab: "Major" | "Medium"): { sheetDate: string | n
   };
   if (c.name < 0 || c.date < 0 || c.spilling < 0 || c.spill < 0) throw new Error(`${tab}: expected columns missing (sheet layout changed?)`);
 
+  const today = colomboDay(Date.now()); // rows carry no year
   let sheetDate: string | null = null;
   for (const r of grid.slice(0, hi)) {
     for (const cell of r) {
       const m = /(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s](20\d\d)/.exec(cell);
-      if (m) sheetDate = parseSheetDay(`${m[1]}-${m[2]}-${m[3]}`, 0);
+      if (m) sheetDate = parseSheetDay(`${m[1]}-${m[2]}-${m[3]}`, today);
     }
   }
-  const year = sheetDate ? Number(sheetDate.slice(0, 4)) : new Date().getFullYear();
   const at = (r: string[], i: number) => (i >= 0 ? r[i] : undefined);
 
   const rows: SheetRaw[] = [];
   for (const r of grid.slice(hi + 1)) {
     const name = (r[c.name] ?? "").replace(/\s+/g, " ").trim();
-    const day = parseSheetDay(r[c.date] ?? "", year);
+    const day = parseSheetDay(r[c.date] ?? "", today);
     if (!name || !day) continue;
     rows.push({
       name,
