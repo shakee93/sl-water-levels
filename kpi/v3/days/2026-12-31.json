@@ -1,23 +1,43 @@
 {
  "day": "2026-12-31",
- "final": false,
+ "final": true,
  "edge": false,
  "sources": {
-  "runs": 669,
-  "shownArchive": 1994,
+  "runs": 666,
+  "shownArchive": 1985,
   "shownRecomputed": 0,
-  "chancePModel": 1994,
+  "chancePModel": 1985,
   "chanceProbability": 0
  },
  "notice": {
-  "hours": {},
+  "hours": {
+   "Moraketiya|alert": {
+    "13": 1.004,
+    "14": 2.03,
+    "15": 0.969,
+    "30": 0.991
+   },
+   "Manampitiya|alert": {
+    "12": 0.978,
+    "13": 0.933,
+    "14": 3.122,
+    "17": 0.847,
+    "22": 1.15,
+    "24": 0.981,
+    "26": 0.996,
+    "31": 0.981,
+    "34": 0.94,
+    "41": 1.058,
+    "43": 1.713
+   }
+  },
   "floods": []
  },
  "p1": {},
  "p2": {
   "big": {
-   "warn": 0,
-   "wrong": 0,
+   "warn": 10,
+   "wrong": 10,
    "unknown": 0,
    "gauges": [
     "Badalgama",
@@ -68,21 +88,49 @@
  },
  "p3": {
   "alert": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     617,
+     0.25,
+     0
+    ],
+    "2-4in10": [
+     10,
+     3.2,
+     0
+    ],
+    "1in10": [
+     9,
+     1.35,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "minor": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     648,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
    ]
   },
   "major": {
-   "tiers": {},
+   "tiers": {
+    "<1in10": [
+     648,
+     0,
+     0
+    ]
+   },
    "atLimit": [
     0,
     0
@@ -90,14 +138,14 @@
   }
  },
  "nh": {
-  "hours": 1139,
+  "hours": 1134,
   "fast": 33,
   "fastRising": 18,
   "rising": 173,
   "risingRight": 91,
-  "still": 982,
+  "still": 977,
   "stillRising": 82,
-  "archiveWords": 575,
+  "archiveWords": 570,
   "rebuiltWords": 564,
   "catch": {
    "Siyambalanduwa": {
@@ -564,7 +612,7 @@
      0
     ],
     "-6": [
-     1,
+     0,
      1
     ],
     "-44": [
@@ -776,7 +824,7 @@
      0
     ],
     "-13": [
-     2,
+     1,
      0
     ],
     "-10": [
@@ -792,7 +840,7 @@
      0
     ],
     "-4": [
-     2,
+     1,
      0
     ],
     "-8": [
@@ -800,7 +848,7 @@
      0
     ],
     "-5": [
-     2,
+     1,
      0
     ],
     "-11": [
@@ -812,10 +860,6 @@
      0
     ],
     "-12": [
-     1,
-     0
-    ],
-    "-1": [
      1,
      0
     ]
@@ -2599,7 +2643,7 @@
   }
  },
  "kpiSpec": 3,
- "generatedAt": "2026-12-31T20:12:01.715Z",
+ "generatedAt": "2027-01-01T20:11:53.710Z",
  "codeSha": "0e82e669e22aa90ac7951aa14a9af7c8bba8439b",
  "versionsHash": "f1311796227ebfe5"
 }
